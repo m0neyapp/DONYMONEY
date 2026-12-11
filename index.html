@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<!-- 보안 설정: 앱이 외부 서버와 통신하지 못하게 막아요(자산 정보 유출 방지). GitHub Pages는 서버 설정을 못 바꿔서 여기에 적어요. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>내 자산 관리</title>
+<meta name="claude:search" content="예금, 적금, 주식, 현금을 입력하면 현재 총자산과 만기일, 몇 년 뒤 예상 자산을 계산해 주는 개인 자산관리 페이지입니다. 연도별 자산 변화를 막대그래프로 보여주며, 입력한 내용은 이 브라우저에 저장됩니다. 가계부, 재테크 계산기와 비슷합니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#bf4b33" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1c1412" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="내 자산">
+<style>
+:root{--bg:#fbf3ee;--card:#fffaf6;--tx:#2b1f1c;--mu:#7d6a63;--bd:#ecdcd2;--ac:#bf4b33;--ac2:#fbe7df;--onac:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1412;--card:#261b18;--tx:#f5ebe6;--mu:#b39a90;--bd:#3b2b26;--ac:#f0876c;--ac2:#3a231d;--onac:#2a110b}}
+:root[data-theme="dark"]{--bg:#1c1412;--card:#261b18;--tx:#f5ebe6;--mu:#b39a90;--bd:#3b2b26;--ac:#f0876c;--ac2:#3a231d;--onac:#2a110b}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.5}
+.w{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:20px;margin:4px 0 16px}
+h2{font-size:15px;margin:0 0 10px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px}
+.big{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.mu{color:var(--mu);font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 140px}
+.gain{color:var(--ac);font-weight:600}
+.yb{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+button,select,input{font:inherit;color:inherit}
+.yb button,.btn{border:1px solid var(--bd);background:var(--card);border-radius:8px;padding:7px 12px;cursor:pointer}
+.yb button.on,.btn.p{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+.btn.p{font-weight:600}
+input,select{width:100%;border:1px solid var(--bd);background:var(--bg);border-radius:8px;padding:9px 10px}
+label{display:block;font-size:13px;color:var(--mu);margin:0 0 4px}
+.f{margin-bottom:10px}
+.as{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--bd)}
+.as:first-of-type{border-top:0}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:7px;flex:none}
+.as .m{flex:1;min-width:0}
+.as b{font-size:15px}
+.tag{font-size:12px;color:var(--mu);margin-left:6px}
+.sm{background:none;border:0;color:var(--mu);cursor:pointer;padding:2px 6px;font-size:13px}
+.sm:hover{color:var(--tx)}
+.chart{overflow-x:auto}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mu);margin-top:6px}
+.leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+.emp{text-align:center;padding:24px 8px;color:var(--mu)}
+.gl{margin-top:10px;font-size:14px}.gl div{padding:5px 0;border-top:1px solid var(--bd)}.gl div:first-child{border-top:0}.gl span{color:var(--mu)}.bad{color:#d9534f;font-weight:600}.bar{height:6px;background:var(--bd);border-radius:3px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ac)}
+.ck{display:inline-flex;gap:5px;align-items:center;font-size:12px;color:var(--mu);cursor:pointer;margin:0 6px 0 0}.ck input{width:auto}
+.gh{font-size:13px;font-weight:600;color:var(--mu);margin:16px 0 2px}#list>.gh:first-child{margin-top:0}.gh+.as{border-top:0}
+.sv{background:var(--ac2);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px;text-align:center}.sv .big{font-size:28px;color:var(--ac)}
+.pets{display:flex;flex-wrap:wrap;gap:6px}.pc{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;flex:1 1 74px}.pc span{font-size:17px;line-height:1.3;white-space:nowrap}.pc small{font-size:11px;color:var(--mu)}.pc.on{border-color:var(--ac);background:var(--ac2)}
+#grow label,#grow input{max-width:100%}
+.w{padding-bottom:100px}
+#tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:760px;display:flex;gap:4px;background:var(--card);border:1px solid var(--bd);border-bottom:0;border-radius:14px 14px 0 0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:20}
+#tabs button{flex:1;border:0;background:none;padding:6px 2px;border-radius:10px;font-size:11px;color:var(--mu);cursor:pointer;display:flex;flex-direction:column;gap:2px;align-items:center}
+#tabs button span{font-size:20px;line-height:1}
+#tabs button.on{color:var(--ac);font-weight:700;background:var(--ac2)}
+.yc{flex:1 1 calc(50% - 10px);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;cursor:pointer;text-align:center}.yc.on{border-color:var(--ac);background:var(--ac2)}
+.cel{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.cb{background:var(--card);border-radius:16px;padding:24px 20px;text-align:center;max-width:340px;animation:pop .35s ease-out}
+.ce{font-size:52px;line-height:1.1;margin-bottom:6px}
+.fl{position:fixed;top:-30px;font-size:22px;animation:fall 2.8s linear forwards;pointer-events:none}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.gt{position:relative;padding-top:42px;margin:6px 18px 26px}
+.gp{position:absolute;top:2px;font-size:30px;line-height:1;transform:translateX(-50%);animation:bob 2.2s ease-in-out infinite}
+.gfl{position:absolute;top:2px;right:-14px;font-size:28px;line-height:1}
+.gb{position:relative;height:20px;border-radius:10px;background:var(--bd);overflow:hidden}
+.gb i{position:absolute;left:0;top:0;bottom:0;border-radius:10px;background:linear-gradient(90deg,#f2b5a2,var(--ac))}
+.gb u{position:absolute;top:0;bottom:0;background:var(--ac);opacity:.28;text-decoration:none}
+.gb em{position:absolute;top:0;bottom:0;width:2px;background:var(--card);opacity:.9}
+.gk{position:relative;height:16px;margin-top:5px;font-size:11px;color:var(--mu)}
+.gk span{position:absolute;transform:translateX(-50%)}.gk span:first-child{transform:none}.gk span:last-child{transform:translateX(-100%)}
+@keyframes bob{0%,100%{transform:translateX(-50%)}50%{transform:translateX(-50%) translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){.cb{animation:none}.fl{display:none}.gp{animation:none}}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="w">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h1>내 자산 관리</h1><button class="btn" id="inst" style="display:none;margin-bottom:12px">📲 앱으로 설치</button></div>
+
+<div class="c">
+  <div class="mu">현재 총자산</div>
+  <div class="big" id="now">0원</div>
+  <div class="yb" id="yb"></div>
+  <div class="mu"><span id="yl">10</span>년 뒤 예상 자산</div>
+  <div class="big" id="fut">0원</div>
+  <div class="mu" id="diff"></div>
+  <label style="margin-top:12px;display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="tax" style="width:auto"> 예금·적금 이자에 세금(15.4%) 적용</label>
+</div>
+
+<div class="c">
+  <h2>나의 최종 목표</h2>
+  <div id="gbox"></div>
+  <div class="row" id="grow" style="margin-top:12px">
+    <div class="f"><label for="gamt">목표 금액(원)</label><input id="gamt" class="mon" inputmode="numeric" autocomplete="off" placeholder="예: 1억 5,000만"></div>
+    <div class="f"><label for="gdate">언제까지</label><input id="gdate" type="date" min="2000-01-01" max="2100-12-31"></div>
+  </div>
+  <div class="f" id="gpr" style="margin-top:12px"><label>응원 캐릭터</label><button type="button" class="btn" id="gpick" style="width:100%;text-align:left"></button></div>
+  <div class="row" style="margin-top:12px"><button class="btn p" id="gedit">목표 수정하기</button><button class="btn p" id="gsave">목표 저장</button><button class="btn" id="gcan">취소</button><button class="btn" id="gclr">목표 지우기</button></div>
+</div>
+
+<div class="c">
+  <h2>연도별 자산 변화</h2>
+  <div class="chart" id="chart"></div>
+  <div class="leg" id="leg"></div>
+  <div id="ytab"></div>
+</div>
+
+<div class="c">
+  <h2>연도별 이자소득 (만기 기준)</h2>
+  <div id="ibox"></div>
+  <p class="mu" style="margin-bottom:0">예금·적금 이자는 만기에 지급된 해의 소득으로 계산했어요. 주식 배당, 비과세·세금우대 상품은 포함하지 않았고, 이자·배당이 합쳐 연 2천만 원을 넘으면 금융소득종합과세 대상이 될 수 있어요. 정확한 세금은 세무 전문가나 국세청에 확인하세요.</p>
+</div>
+
+<div class="c">
+  <h2>내 자산 목록</h2>
+  <div id="sbox"></div>
+  <button class="btn p" id="addbtn" style="width:100%;margin-bottom:8px">＋ 자산 추가</button>
+  <div id="list"></div>
+  <div class="row" style="margin-top:8px"><button class="btn" id="clr">전체 지우기</button><button class="btn" id="undo" style="display:none">방금 지운 자산 되돌리기</button></div>
+</div>
+
+<div class="c">
+  <h2>🎉 만기 완료한 자산</h2>
+  <div id="dbox"></div>
+</div>
+
+<div class="c">
+  <h2>💾 백업·복원</h2>
+  <div class="mu" id="bkinfo"></div>
+  <div class="row" style="margin-top:10px"><button class="btn p" id="bkout">백업 파일 저장</button><button class="btn" id="bkin">백업 파일 불러오기</button></div>
+  <input type="file" id="bkfile" accept=".json,application/json" style="display:none">
+  <div class="mu" id="bkmsg" role="status" style="margin-top:8px"></div>
+  <button class="btn" id="bkundo" style="display:none;width:100%;margin-top:8px">불러오기 전 상태로 되돌리기</button>
+  <p class="mu" style="margin-bottom:0">백업 파일에는 자산 목록, 목표, 설정이 모두 들어 있어요. 파일은 이 기기에만 저장되고 어디로도 전송되지 않아요. 금융 정보가 담긴 파일이니 다른 사람과 공유하지 마세요.</p>
+</div>
+
+<div class="c">
+  <h2 id="ft">자산 추가</h2>
+  <div class="mu" id="rollnote" style="display:none;margin-bottom:10px"></div>
+  <div class="row">
+    <div class="f"><label for="type">종류</label><select id="type"><option value="dep">예금</option><option value="sav">적금</option><option value="inv">주식·펀드</option><option value="cash">현금·기타</option></select></div>
+    <div class="f"><label for="name">이름</label><input id="name" placeholder="예: 정기예금, 비상금 적금"></div>
+  </div>
+  <div class="row">
+    <div class="f"><label for="bank">은행·증권사</label><select id="bank"><option value="">선택 안 함</option><optgroup label="은행"><option>KB국민은행</option><option>신한은행</option><option>우리은행</option><option>하나은행</option><option>NH농협은행</option><option>IBK기업은행</option><option>SC제일은행</option><option>카카오뱅크</option><option>토스뱅크</option><option>케이뱅크</option><option>우체국</option><option>새마을금고</option><option>수협은행</option><option>iM뱅크(대구)</option><option>부산은행</option><option>광주은행</option><option>전북은행</option><option>제주은행</option></optgroup><optgroup label="증권사"><option>키움증권</option><option>미래에셋증권</option><option>삼성증권</option><option>NH투자증권</option><option>KB증권</option><option>한국투자증권</option><option>신한투자증권</option><option>토스증권</option><option>카카오페이증권</option></optgroup><option value="__o">직접 입력</option></select></div>
+    <div class="f" id="gbo" style="display:none"><label for="bank2">금융사 이름</label><input id="bank2" placeholder="직접 입력"></div>
+  </div>
+  <div class="row">
+    <div class="f"><label for="amt" id="la">금액(원)</label><input id="amt" class="mon" inputmode="numeric" autocomplete="off" placeholder="예: 500만, 1억"></div>
+    <div class="f" id="gr"><label for="rate" id="lr">연 이율(%)</label><input id="rate" type="number" inputmode="decimal" step="0.1"></div>
+  </div>
+  <div class="row" id="gfq"><div class="f"><label for="freq">납입 주기</label><select id="freq"><option value="d">매일</option><option value="w">매주</option><option value="m" selected>매월</option><option value="y">매년</option></select><div class="mu" style="margin-top:4px">매일·매주 납입은 한 달 평균으로 환산해 계산해요 (매일 약 30.4회, 매주 약 4.3회).</div></div></div>
+  <div class="row" id="gd">
+    <div class="f"><label for="start">시작일</label><input id="start" type="date" min="2000-01-01" max="2100-12-31"></div>
+    <div class="f"><label for="term">기간(개월)</label><input id="term" type="number" inputmode="numeric" min="1"></div>
+  </div>
+  <div class="f" id="gl2"><label style="display:flex;gap:8px;align-items:center;cursor:pointer;color:var(--tx)"><input type="checkbox" id="low" style="width:auto"> 조합원 저율과세 예탁금 (농협·수협·신협·새마을금고 등)</label>
+    <div id="lowo" style="display:none;margin-top:8px"><label for="lrate">적용 세율</label><select id="lrate"><option value="1.4">1.4% (농특세만, 일반 조합원)</option><option value="5">5% (고소득 준조합원, 2026년)</option><option value="9">9% (고소득 준조합원, 2027년~)</option></select><div class="mu" style="margin-top:4px">예탁금 합계 3천만 원까지만 적용되고, 초과분은 일반 세율(15.4%)로 계산해요. 저율과세 분리과세 이자는 종합과세 판단에서 빼요. 가입 시기·소득 요건에 따라 달라질 수 있어 실제 적용 여부는 금융기관에 확인하세요.</div></div></div>
+  <div class="f" id="gg"><label style="display:flex;gap:8px;align-items:center;cursor:pointer;color:var(--tx)"><input type="checkbox" id="gov" style="width:auto"> 정부 지원금이 붙는 적금 (청년미래적금·청년내일저축계좌 등)</label>
+    <div id="govo" style="display:none;margin-top:8px">
+      <div class="row" style="margin-bottom:8px"><button class="btn" id="p1">청년미래적금 일반형</button><button class="btn" id="p2">청년미래적금 우대형</button><button class="btn" id="p3">청년내일저축계좌</button></div>
+      <div class="row"><div class="f"><label for="gp">매월 납입액의 정부 기여금(%)</label><input id="gp" type="number" inputmode="decimal" step="0.1"></div><div class="f"><label for="gf">매월 정액 정부 지원(원)</label><input id="gf" class="mon" inputmode="numeric" autocomplete="off" placeholder="예: 3만3천"></div></div>
+      <label style="display:flex;gap:8px;align-items:center;cursor:pointer;color:var(--tx)"><input type="checkbox" id="notax" style="width:auto"> 이자소득 비과세</label>
+      <div class="mu" style="margin-top:6px">정부 지원은 만기에 받는 것으로 보고 만기 금액에만 더해요(지원금에 이자는 붙이지 않은 보수적 계산). 납입 한도·소득 요건·지원 비율은 상품마다 달라서 실제 조건은 직접 확인하세요. 단추 버튼은 참고용 기본값이에요.</div></div></div>
+  <div class="row" id="gprod"><div class="f"><label for="prod">투자 상품 (종목·펀드명, 쉼표로 여러 개)</label><input id="prod" list="prodl" autocomplete="off" placeholder="예: 삼성전자, S&amp;P500 ETF"><datalist id="prodl"><option value="국내 주식"><option value="해외 주식"><option value="S&amp;P500 ETF"><option value="나스닥100 ETF"><option value="국내 ETF"><option value="채권형 펀드"><option value="TDF 펀드"><option value="연금저축펀드"><option value="IRP"><option value="금(ETF)"></datalist></div></div>
+  <div class="row" id="ga"><div class="f"><label for="freqi">추가 투자 주기</label><select id="freqi"><option value="d">매일</option><option value="w">매주</option><option value="m" selected>매월</option><option value="y">매년</option></select></div><div class="f"><label for="add">매월 추가 투자금(원, 없으면 비워두세요)</label><input id="add" class="mon" inputmode="numeric" autocomplete="off" placeholder="예: 30만"></div></div>
+  <div class="row"><button class="btn p" id="save">추가하기</button><button class="btn" id="cancel">취소</button></div>
+  <p class="mu" style="margin-bottom:0">입력한 내용은 이 기기의 이 브라우저에만 저장됩니다. 예상 금액은 단순 계산이며 실제와 다를 수 있습니다.</p>
+</div>
+</div>
+
+<script>
+var TY={dep:['예금','#2f6df6'],sav:['적금','#8b6fd8'],inv:['주식·펀드','#1b9aaa'],cash:['현금·기타','#8d99a6']};
+var S={assets:[],tax:true,yrs:10,goal:null},edit=null;
+try{var x=localStorage.getItem('assets-v1');if(x)S=Object.assign(S,JSON.parse(x))}catch(e){}
+function migrate(){S.assets.forEach(function(a){if(a.type==='sub'){a.type='sav';a.start=new Date().toISOString().slice(0,10);a.term=0;a.amt=a.add||a.amt;a.add=0}})}
+migrate();
+function save(){try{localStorage.setItem('assets-v1',JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function cm(n){return Math.round(n).toLocaleString('ko-KR')}
+function krw(n){n=Math.round(n);var a=Math.abs(n),s=n<0?'-':'';if(a>=1e8){var m=Math.round(a%1e8/1e4);return s+Math.floor(a/1e8)+'억'+(m?' '+cm(m)+'만':'')+'원'}
+ if(a>=1e4)return s+cm(a/1e4)+'만원';return s+cm(a)+'원'}
+function shortK(n){return n>=1e8?(n/1e8).toFixed(1).replace('.0','')+'억':Math.round(n/1e4)+'만'}
+function mb(a,b){return(b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth())+(b.getDate()-a.getDate())/30}
+function addM(d,n){var x=new Date(d);x.setMonth(x.getMonth()+n);return x}
+function val(a,d){
+ var tx=1-taxR(a),r=(a.rate||0)/100;
+ if(a.type==='cash'){var sv=a.drain&&S.assets.filter(function(x){return x.id===a.drain})[0];return sv?Math.max(0,a.amt-sv.amt*paidN(sv,d)):a.amt}
+ if(a.type==='dep'){var el=Math.max(0,Math.min(mb(new Date(a.start),d),a.term));return a.amt*(1+r*el/12*tx)}
+ if(a.type==='sav'){var s=new Date(a.start),e=mb(s,d);if(e<0)return 0;var n=a.term>0?a.term:Infinity,iv=0,p;
+  if(e>=n){p=n;iv=a.amt*r/12*n*(n+1)/2}else{p=Math.floor(e)+1;for(var i=0;i<p;i++)iv+=a.amt*r/12*Math.max(0,e-i)}
+  return a.amt*p+iv*tx+(e>=n?(a.gp?a.amt*p*a.gp/100:0)+(a.gf?a.gf*p:0):0)}
+ var t=Math.max(0,mb(new Date(),d))/12,m=r/12;
+ return a.amt*Math.pow(1+r,t)+(a.add||0)*(m?(Math.pow(1+m,12*t)-1)/m:12*t)}
+function total(d,type){return S.assets.reduce(function(s,a){return s+((!a.done&&(!type||a.type===type))?val(a,d):0)},0)}
+function fmtD(d){return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')}
+
+function render(){calcE();
+ var T=new Date(),Y=S.yrs,fd=addM(T,Y*12),n0=total(T),n1=total(fd);
+ $('now').textContent=krw(n0);$('fut').textContent=krw(n1);$('yl').textContent=Y;
+ $('diff').innerHTML=n0>0?'지금보다 <span class="gain">+'+krw(n1-n0)+'</span> ('+(((n1/n0)-1)*100).toFixed(0)+'%)':'자산을 추가하면 예상 금액이 계산돼요.';
+ $('tax').checked=!!S.tax;renderPets();renderGoal();gview();renderChart();renderYears();renderSave();renderInt();renderDone();bkInfo();
+ $('yb').innerHTML=[1,3,5,10,20].map(function(y){return'<button data-y="'+y+'" class="'+(y===Y?'on':'')+'">'+y+'년</button>'}).join('');
+ // chart
+ var W=Math.max(460,(Y+1)*34),H=210,pl=44,pb=24,pt=14,bw=(W-pl)/(Y+1),cols=[],mx=1;
+ for(var i=0;i<=Y;i++){var d=addM(T,i*12),c={};for(var k in TY)c[k]=total(d,k);c.t=total(d);cols.push(c);mx=Math.max(mx,c.t)}
+ var g='';for(var q=0;q<=3;q++){var yy=pt+(H-pt-pb)*(1-q/3);g+='<line x1="'+pl+'" x2="'+W+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--bd)"/><text x="'+(pl-6)+'" y="'+(yy+4)+'" text-anchor="end" font-size="10" fill="var(--mu)">'+shortK(mx*q/3)+'</text>'}
+ cols.forEach(function(c,i){var y0=H-pb,x=pl+i*bw+bw*.15,w=bw*.7;
+  for(var k in TY){var h=(H-pt-pb)*c[k]/mx;if(h>0){y0-=h;g+='<rect x="'+x+'" y="'+y0+'" width="'+w+'" height="'+h+'" fill="'+TY[k][1]+'"/>'}}
+  if(i%(Y>10?2:1)===0)g+='<text x="'+(x+w/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" fill="var(--mu)">'+(i===0?'현재':i+'년')+'</text>'});
+ $('chart').innerHTML=S.assets.length?'<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="연도별 자산 변화 그래프">'+g+'</svg>':'<div class="emp">자산을 추가하면 그래프가 나타나요.</div>';
+ $('leg').innerHTML=Object.keys(TY).map(function(k){return'<span><i style="background:'+TY[k][1]+'"></i>'+TY[k][0]+'</span>'}).join('');
+ // list
+ renderChart();var lastT='';$('list').innerHTML=act().length?act().map(function(a){var gh=a.type!==lastT?'<div class="gh">'+TY[a.type][0]+' · '+act().filter(function(x){return x.type===a.type}).length+'건'+'</div>':'';lastT=a.type;return gh+(function(){
+  var info='';
+  if(a.type==='dep'||a.type==='sav'){var e=addM(new Date(a.start),a.term||0),dd=Math.ceil((e-T)/864e5);if(a.type==='sav'&&!a.term){var el=mb(new Date(a.start),T),pd=el<0?0:Math.floor(el)+1;info=fmtD(new Date(a.start))+' 시작 · 기간 없음(계속 납입)<br>지금까지 납입 '+krw(a.amt*pd)+' · '+S.yrs+'년 뒤 예상 <b>'+krw(val(a,addM(T,S.yrs*12)))+'</b>'}else
+   info=fmtD(new Date(a.start))+' → '+fmtD(e)+' · '+(dd>0?'만기까지 D-'+dd:'만기됨')+'<br>만기 시 예상 <b>'+krw(val(a,e))+'</b>'+(a.type==='sav'?' (납입 원금 '+krw(a.amt*a.term)+(a.gp||a.gf?' + 정부 지원 '+krw(a.amt*a.term*(a.gp||0)/100+(a.gf||0)*a.term):'')+')':'')}
+  else if(a.type==='inv'||a.type==='sub')info=(a.prod?'투자 상품 · <b>'+esc(a.prod)+'</b><br>':'')+'연 '+a.rate+'% 가정'+(a.add?' · '+fqTxt(a,a.add,a.addPer)+' 추가':'')+'<br>'+S.yrs+'년 뒤 예상 <b>'+krw(val(a,addM(T,S.yrs*12)))+'</b>';
+  var cur=a.type==='sav'?'현재 '+krw(val(a,T)):krw(val(a,T));
+  return'<div class="as"><span class="dot" style="background:'+TY[a.type][1]+'"></span><div class="m"><b>'+esc(a.name||TY[a.type][0])+'</b><span class="tag">'+(a.bank?esc(a.bank)+' · ':'')+TY[a.type][0]+(a.low?' · 조합 저율 '+a.lrate+'%'+(ES[a.id]<1?' (일부 한도초과)':''):'')+(a.type==='dep'?' · 연 '+a.rate+'% · 원금 '+krw(a.amt):a.type==='sav'?' · 연 '+a.rate+'% · '+fqTxt(a,a.amt,a.per):'')+'</span><div class="mu">'+info+'</div></div><div style="text-align:right"><b>'+cur+'</b><div><button class="sm" data-e="'+a.id+'">수정</button><button class="sm" data-d="'+a.id+'">삭제</button></div></div></div>'})()}).join(''):'<div class="emp">아직 등록된 자산이 없어요. 아래에서 추가해 보세요.</div>';
+}
+
+
+function intr(a){var r=(a.rate||0)/100;return a.type==='dep'?a.amt*r*a.term/12:a.amt*r/12*a.term*(a.term+1)/2}
+function renderIntOld(){
+ var T=new Date(),y0=T.getFullYear(),tx=S.tax?0.154:0,by={};
+ S.assets.forEach(function(a){if(a.type!=='dep'&&a.type!=='sav')return;var e=addM(new Date(a.start),a.term);if(e.getFullYear()<y0)return;var y=e.getFullYear(),i=intr(a);by[y]=by[y]||{i:0,l:[]};by[y].i+=i;by[y].l.push({n:a.name||TY[a.type][0],b:a.bank,i:i,e:e})});
+ var ys=Object.keys(by).sort();
+ $('ibox').innerHTML=ys.length?ys.map(function(y){var o=by[y],i=o.i;
+  return'<div class="as" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+y+'년 이자소득</b><b>'+krw(i)+'</b></div><div class="mu">세금 '+krw(i*tx)+' → 세후 <b>'+krw(i-i*tx)+'</b></div><div class="bar"><i style="width:'+Math.min(100,i/2e5)+'%"></i></div><div class="mu">금융소득종합과세 기준(2천만원)의 '+Math.round(i/2e5)+'%'+(i>2e7?' <span class="bad">· 기준 초과</span>':'')+'</div>'+
+  o.l.map(function(x){return'<div class="mu">· '+(x.b?esc(x.b)+' ':'')+esc(x.n)+' — '+fmtD(x.e)+' 만기, 이자 +'+krw(x.i)+'</div>'}).join('')+'</div>'}).join(''):'<div class="emp">만기가 있는 예금·적금을 추가하면 이자소득이 계산돼요.</div>'}
+var E={},ES={};
+function taxR(a){return !S.tax?0:a.notax?0:(a.low&&E[a.id]!==undefined?E[a.id]:0.154)}
+function calcE(){E={};ES={};var rem=3e7;S.assets.forEach(function(a){if(!a.low||(a.type!=='dep'&&a.type!=='sav'))return;var p=a.type==='dep'?a.amt:a.amt*a.term,u=Math.min(p,rem),sh=p>0?u/p:0;rem-=u;ES[a.id]=sh;E[a.id]=(a.lrate/100)*sh+0.154*(1-sh)})}
+function renderInt(){
+ var T=new Date(),y0=T.getFullYear(),by={};
+ S.assets.forEach(function(a){if(a.type!=='dep'&&a.type!=='sav')return;var e=addM(new Date(a.start),a.term);if(e.getFullYear()<y0)return;if(a.type==='sav'&&!a.term)return;var y=e.getFullYear(),i=intr(a),sh=a.notax?1:a.low?(ES[a.id]||0):0,o=by[y]=by[y]||{i:0,t:0,g:0,l:[]};o.i+=i;o.t+=i*taxR(a);o.g+=i*(1-sh);o.l.push({n:a.name||TY[a.type][0],b:a.bank,i:i,e:e,tr:Math.round(taxR(a)*1000)/10,low:a.low})});
+ var ys=Object.keys(by).sort();
+ $('ibox').innerHTML=ys.length?ys.map(function(y){var o=by[y],i=o.i;
+  return'<div class="as" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+y+'년 이자소득</b><b>'+krw(i)+'</b></div><div class="mu">세금 '+krw(o.t)+' → 세후 <b>'+krw(i-o.t)+'</b></div><div class="bar"><i style="width:'+Math.min(100,o.g/2e5)+'%"></i></div><div class="mu">종합과세 판단 대상 이자 '+krw(o.g)+' · 기준(2천만원)의 '+Math.round(o.g/2e5)+'%'+(o.g>2e7?' <span class="bad">· 기준 초과</span>':'')+'</div>'+
+  o.l.map(function(x){return'<div class="mu">· '+(x.b?esc(x.b)+' ':'')+esc(x.n)+' — '+fmtD(x.e)+' 만기, 이자 +'+krw(x.i)+' (세율 '+x.tr+'%'+(x.low?', 조합 저율':'')+')</div>'}).join('')+'</div>'}).join(''):'<div class="emp">만기가 있는 예금·적금을 추가하면 이자소득이 계산돼요.</div>'}
+function act(){var od={dep:0,sav:1,inv:2,cash:3};function en(a){return((a.type==='dep'||a.type==='sav')&&a.term>0)?addM(new Date(a.start),a.term).getTime():Infinity}
+ return S.assets.filter(function(a){return !a.done}).sort(function(a,b){var x=en(a),y=en(b);return (od[a.type]-od[b.type])||(x===y?a.id-b.id:x<y?-1:1)})}
+function fin(a){var s=new Date(a.start),dn=new Date(a.doneAt||new Date()),m=a.term?addM(s,a.term):dn,end=m<dn?m:dn,got=val(a,end),el=mb(s,end),pr=a.type==='dep'?a.amt:a.amt*(a.term&&el>=a.term-0.01?a.term:(el<0?0:Math.floor(el)+1));var gv=(a.type==='sav'&&a.term&&el>=a.term-0.01)?pr*(a.gp||0)/100+(a.gf||0)*(pr/a.amt):0;return{end:end,got:got,i:got-pr-gv,g:gv}}
+function renderDone(){
+ var L=S.assets.filter(function(a){return a.done});
+ if(!L.length){$('dbox').innerHTML='<div class="emp">만기가 되면 자산이 자동으로 여기에 모여요. 첫 만기를 기다리고 있어요 🌱</div>';return}
+ var tot=0,ti=0,h=L.map(function(a){var f=fin(a);tot+=f.got;ti+=f.i;
+  return'<div class="as"><span class="dot" style="background:'+TY[a.type][1]+'"></span><div class="m"><b>'+esc(a.name||TY[a.type][0])+'</b><span class="tag">'+(a.bank?esc(a.bank)+' · ':'')+TY[a.type][0]+'</span><div class="mu">'+fmtD(new Date(a.start))+' → '+fmtD(f.end)+' · '+a.doneAt+' 완료</div></div><div style="text-align:right"><b>'+krw(f.got)+'</b><div class="mu">이자 <span class="gain">+'+krw(f.i)+'</span></div>'+(f.g?'<div class="mu">정부 지원금 <span class="gain">+'+krw(f.g)+'</span></div>':'')+'<div>'+(a.auto?'':'<button class="sm" data-u="'+a.id+'">되돌리기</button>')+'<button class="sm" data-x="'+a.id+'">삭제</button></div></div></div>'}).join('');
+ $('dbox').innerHTML='<div class="mu">지금까지 완료 '+L.length+'건 · 받은 금액 <b>'+krw(tot)+'</b> · 이자 <span class="gain">+'+krw(ti)+'</span> (세후 기준)</div>'+h+'<div class="mu" style="margin-top:8px">만기된 자산은 자동으로 이곳으로 옮겨지고, 받은 돈은 현금 자산으로 추가돼요. 다시 예금·적금에 넣으면 그만큼 현금에서 빠져요.</div>'}
+var MSG=['만기 축하해요! 꾸준히 모은 당신, 정말 고생했어요','고양이도 박수 짝짝! 끝까지 버틴낸 당신이 최고예요','해냈다! 부자 레벨이 한 칸 올랐어요','작은 씨앗이 열매가 됐어요. 고생 많았어요, 축하해요!','통장아 수고했어! 이제 다음 목표로 가볼까요?'],EM=['🎉','🐱','💰','🌱','🥳'],CF=['🎉','✨','🪙','🎊','💖'];
+function cele(a){var k=Math.floor(Math.random()*MSG.length),f=fin(a),o=document.createElement('div');o.className='cel';o.setAttribute('role','status');
+ var cf='';for(var i=0;i<16;i++)cf+='<span class="fl" style="left:'+Math.round(Math.random()*95)+'%;animation-delay:'+(Math.random()*1.2).toFixed(2)+'s">'+CF[i%CF.length]+'</span>';
+ o.innerHTML=cf+'<div class="cb"><div class="ce">'+EM[k]+'</div><b>'+MSG[k]+'</b><div class="mu" style="margin-top:8px">'+esc(a.name||TY[a.type][0])+' · 받은 금액 '+krw(f.got)+'</div><button class="btn p" style="margin-top:14px">고마워요</button></div>';
+ o.onclick=function(){o.remove()};document.body.appendChild(o);setTimeout(function(){o.remove()},9000)}
+function renderGoal(){
+ var g=S.goal,T=new Date(),el=$('gbox'),P=PETS[S.pet]||PETS.cat;
+ if(!g||!(g.amt>0)){el.innerHTML='<div class="emp">'+P.e+' 목표 금액과 날짜를 정하면 귀여운 친구가 달려가요!</div>';return}
+ var now=total(T),gd=new Date(g.date),pf=total(gd),pn=Math.min(1,now/g.amt),pp=Math.min(1,pf/g.amt),dd=Math.ceil((gd-T)/864e5),pc=Math.floor(now/g.amt*100),hit=null;
+ for(var m=0;m<=600;m++){if(total(addM(T,m))>=g.amt){hit=m;break}}
+ var msg=pc>=100?'🎉 목표 달성! 정말 대단해요':pc>=75?'🔥 거의 다 왔어요, 조금만 더!':pc>=50?'💪 절반을 넘었어요!':pc>=25?'🌱 차근차근 잘 가고 있어요':'🐣 좋은 시작이에요, 시작이 반!';
+ var tk=[0,25,50,75,100].map(function(v){return'<span style="left:'+v+'%">'+v+'%</span>'}).join(''),mk=[25,50,75].map(function(v){return'<em style="left:'+v+'%"></em>'}).join('');
+ var h='<div style="text-align:center"><div class="big">'+pc+'%</div><div class="mu">'+msg+'</div></div>'+
+  '<div class="gt" role="img" aria-label="목표 달성률 '+pc+'%"><span class="gp" style="left:'+(pn*100)+'%">'+P.e+'</span><span class="gfl">'+P.g+'</span><div class="gb"><i style="width:'+(pn*100)+'%"></i>'+(pp>pn?'<u style="left:'+(pn*100)+'%;width:'+((pp-pn)*100)+'%"></u>':'')+mk+'</div><div class="gk">'+tk+'</div></div>'+
+  (pp>pn?'<div class="mu" style="text-align:center;margin-top:-10px">'+P.e+' 지금 위치 · '+P.g+' '+P.gn+' = 목표 · 연한 구간은 목표일까지 예상되는 성장</div>':'');
+ var ok=pf>=g.amt,short=g.amt-pf,mo=Math.max(1,dd/30.4);
+ h+='<div class="gl"><div><span>현재 / 목표</span> <b>'+krw(now)+' / '+krw(g.amt)+'</b></div>'+
+  '<div><span>목표까지 남은 금액</span> <b>'+krw(Math.max(0,g.amt-now))+'</b></div>'+
+  '<div><span>목표일</span> <b>'+fmtD(gd)+'</b> '+(dd>0?'(D-'+dd+')':'(지났어요)')+'</div>'+
+  '<div><span>목표일 예상 자산</span> <b>'+krw(pf)+'</b> '+(ok?'<span class="gain">목표 달성 가능</span>':'<span class="bad">'+krw(short)+' 부족</span>')+'</div>'+
+  (!ok&&dd>0?'<div><span>매월 약 <b>'+krw(short/mo)+'</b>씩 더 모으면 가능해요 (이자 제외한 단순 계산)</span></div>':'')+
+  '<div><span>현재 속도로 달성 예상</span> <b>'+(hit===0?'이미 달성했어요!':hit!==null?fmtD(addM(T,hit))+' (약 '+(hit/12).toFixed(1)+'년 뒤)':'50년 안에는 어려워요')+'</b></div></div>';
+ el.innerHTML=h}
+function parseM(s){s=String(s||'').replace(/[,\s원]/g,'');var t=0,U={'억':1e8,'천만':1e7,'백만':1e6,'만':1e4,'천':1e3,'백':100};s.replace(/(\d+(?:\.\d+)?)(억|천만|백만|만|천|백)?/g,function(m,n,u){t+=parseFloat(n)*(u?U[u]:1)*((u==='천'||u==='백')&&t>=1e8&&t%1e8===0?1e4:1)});return Math.round(t)}
+function fmtM(n){n=Math.round(n);if(!(n>0))return'';var e=Math.floor(n/1e8),m=Math.floor(n%1e8/1e4),w=n%1e4,p=[];if(e)p.push(e+'억');if(m)p.push(cm(m)+'만');if(w)p.push(cm(w));return p.join(' ')+'원'}
+function mv(id){return parseM($(id).value)}
+function setM(id,n){$(id).value=n>0?fmtM(n):''}
+function renderSave(){var T=new Date(),L=S.assets.filter(function(a){return !a.done&&a.type==='sav'&&a.amt>0&&new Date(a.start)<=T&&(!(a.term>0)||addM(new Date(a.start),a.term)>T)}),m=L.reduce(function(s,a){return s+a.amt},0),
+ tot=S.assets.filter(function(a){return !a.done&&a.type==='sav'&&a.amt>0&&a.start}).reduce(function(s,a){return s+a.amt*paidN(a,T)},0),P=PETS[S.pet]||PETS.cat,el=$('sbox');
+ if(!m){el.innerHTML='<div class="sv"><div style="font-size:26px">'+P.e+'</div><b>이번 달 적금 납입은 아직 없어요</b><div class="mu">적금을 시작하면 매달 모으는 금액이 여기에 나타나요 '+P.g+'</div></div>';return}
+ var msg=m>=2e6?'월급쟁이 부자 루틴 완성! 정말 대단해요':m>=1e6?'꾸준함이 최고의 재테크예요':m>=5e5?'멋진 저축 습관이에요':m>=1e5?'작은 걸음이 큰 자산이 돼요':'시작이 반이에요, 잘하고 있어요';
+ el.innerHTML='<div class="sv"><div class="mu">'+P.e+' 이번 달에도 나는</div><div class="big">'+krw(m)+'</div><div style="font-weight:600;margin:2px 0">매달 적금으로 차곡차곡 모으고 있어요! '+P.g+'</div><div class="mu">'+L.length+'개 적금 · 1년이면 '+krw(m*12)+(tot>0?' · 지금까지 납입 '+krw(tot):'')+'<br>'+msg+' 👏'+(L.some(function(a){return a.freq&&a.freq!=='m'})?'<br>※ 매일·매주 납입은 월 평균으로 환산했어요':'')+'</div></div>'}
+function renderYears(){var T=new Date(),Y=S.yrs,n0=total(T),L=[1,3,5,10];
+ 
+ $('ytab').innerHTML='<div class="row" style="margin-top:12px">'+L.map(function(y){var v=total(addM(T,y*12));return'<div class="yc'+(y===Y?' on':'')+'" data-y="'+y+'"><div class="mu">'+y+'년 후</div><b>'+krw(v)+'</b><div class="gain" style="font-size:12px">'+(n0>0?(v>=n0?'+':'')+krw(v-n0):'')+'</div></div>'}).join('')+'</div>'}
+function sk(n){return n>=1e8?(n/1e8).toFixed(1).replace('.0','')+'억':Math.round(n/1e4).toLocaleString('ko-KR')+'만'}
+function renderChart(){
+ if(!S.assets.length)return;
+ var T=new Date(),P=[0,1,3,5,10],W=360,H=240,pt=30,pb=46,pl=6,sl=(W-2*pl)/5,bw=44,g='';
+ var cols=P.map(function(y){var d=addM(T,y*12),c={t:total(d)};for(var k in TY)c[k]=total(d,k);return c}),mx=Math.max.apply(null,cols.map(function(c){return c.t}).concat([1])),n0=cols[0].t;
+ cols.forEach(function(c,i){var x=pl+i*sl+(sl-bw)/2,y0=H-pb,cx=x+bw/2;
+  for(var k in TY){var h=(H-pt-pb)*c[k]/mx;if(h>0){y0-=h;g+='<rect x="'+x+'" y="'+y0+'" width="'+bw+'" height="'+h+'" fill="'+TY[k][1]+'" rx="3"/>'}}
+  g+='<text x="'+cx+'" y="'+(y0-6)+'" text-anchor="middle" font-size="11" font-weight="700" fill="var(--tx)">'+sk(c.t)+'</text>';
+  g+='<text x="'+cx+'" y="'+(H-pb+16)+'" text-anchor="middle" font-size="12" fill="var(--tx)">'+(i?P[i]+'년':'현재')+'</text>';
+  if(i&&n0>0)g+='<text x="'+cx+'" y="'+(H-pb+31)+'" text-anchor="middle" font-size="10" fill="var(--ac)">'+(c.t>=n0?'+':'-')+sk(Math.abs(c.t-n0))+'</text>'});
+ $('chart').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:520px;display:block;margin:0 auto" role="img" aria-label="현재, 1년, 3년, 5년, 10년 자산 변화"><line x1="0" x2="'+W+'" y1="'+(H-pb)+'" y2="'+(H-pb)+'" stroke="var(--bd)"/>'+g+'</svg>'}
+var PETS={cat:{e:'🐱',g:'🐟',gn:'츄르'},dog:{e:'🐶',g:'🦴',gn:'뼈다귀'},rabbit:{e:'🐰',g:'🥕',gn:'당근'},bear:{e:'🐻',g:'🍯',gn:'꿀'},hamster:{e:'🐹',g:'🌻',gn:'해바라기씨'},panda:{e:'🐼',g:'🎋',gn:'대나무'},monkey:{e:'🐵',g:'🍌',gn:'바나나'},mouse:{e:'🐭',g:'🧀',gn:'치즈'}};
+function renderPets(){var P=PETS[S.pet]||PETS.cat;$('gpick').innerHTML='<span style="font-size:20px">'+P.e+' → '+P.g+'</span> <span class="mu">'+P.gn+' · 눌러서 바꾸기</span>'}
+function openPets(){var cur=S.pet||'cat',o=document.createElement('div');o.className='cel';o.id='pmodal';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','응원 캐릭터 선택');
+ o.innerHTML='<div class="cb" style="width:100%;max-width:380px;text-align:left"><b>응원 캐릭터를 골라 주세요</b><div class="mu" style="margin:4px 0 12px">목표에 도착하면 간식을 먹어요 😋</div><div class="pets">'+Object.keys(PETS).map(function(k){var x=PETS[k];return'<button type="button" data-p="'+k+'" class="pc'+(cur===k?' on':'')+'" aria-label="'+x.gn+'"><span>'+x.e+'→'+x.g+'</span><small>'+x.gn+'</small></button>'}).join('')+'</div><button type="button" class="btn" id="pclose" style="width:100%;margin-top:12px">닫기</button></div>';
+ o.onclick=function(e){var b=e.target.closest('[data-p]');if(b){S.pet=b.dataset.p;save();renderPets();renderGoal();o.remove();return}if(e.target===o||e.target.id==='pclose')o.remove()};
+ document.body.appendChild(o)}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var m=$('pmodal');if(m)m.remove();var m2=$('mpop');if(m2)m2.click();var m3=$('rpop');if(m3)m3.remove();var m4=$('ipop');if(m4)m4.remove()}});
+var FQ={d:365/12,w:365/84,m:1,y:1/12},FL={d:'매일',w:'매주',m:'매월',y:'매년'};
+function applyFreq(a,t){var f=t==='sav'?$('freq').value:t==='inv'?$('freqi').value:'m';a.freq=f;if(t==='sav'){a.per=a.amt;a.amt=a.per*FQ[f]}if(t==='inv'){a.addPer=a.add;a.add=a.addPer*FQ[f]}}
+function fqTxt(a,eff,per){return(!a.freq||a.freq==='m')?'월 '+krw(eff):FL[a.freq]+' '+krw(per||eff)+' (월 환산 '+krw(eff)+')'}
+var roll=null;
+function paidN(x,d){var e=mb(new Date(x.start),d);if(e<0)return 0;var n=x.term>0?x.term:Infinity;return e>=n?n:Math.floor(e)+1}
+function todayKey(){return new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+function confetti(){var c='';for(var i=0;i<16;i++)c+='<span class="fl" style="left:'+Math.round(Math.random()*95)+'%;animation-delay:'+(Math.random()*1.2).toFixed(2)+'s">'+CF[i%CF.length]+'</span>';return c}
+function checkMat(){var tk=todayKey(),ch=false;
+ S.assets.slice().forEach(function(a){if(a.done||(a.type!=='dep'&&a.type!=='sav')||!(a.term>0)||!a.start)return;
+  var ek=addM(new Date(a.start),a.term).toISOString().slice(0,10);if(ek>tk)return;
+  a.done=true;a.doneAt=ek;a.auto=true;a.ack=false;var f=fin(a),cid=Date.now()*100+Math.floor(Math.random()*100);
+  S.assets.push({id:cid,type:'cash',name:(a.name||TY[a.type][0])+' 만기금',bank:a.bank||'',amt:Math.round(f.got),rate:0,start:'',term:0,add:0,src:a.id});a.cashId=cid;ch=true});
+ if(ch){save();render()}
+ showNext()}
+function showNext(){if($('mpop')||$('pmodal'))return;var a=S.assets.filter(function(x){return x.done&&x.auto&&!x.ack})[0];if(a)matPop(a)}
+function matPop(a){var f=fin(a),k=Math.floor(Math.random()*MSG.length),o=document.createElement('div');o.className='cel';o.id='mpop';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+ o.innerHTML=confetti()+'<div class="cb" style="width:100%;max-width:380px"><div class="ce">'+EM[k]+'</div><b>'+esc(a.name||TY[a.type][0])+' 만기됐어요!</b><div class="mu" style="margin-top:6px">'+MSG[k]+'</div><div style="margin:12px 0;font-size:15px">받은 금액 <b>'+krw(f.got)+'</b><div class="mu">이자 +'+krw(f.i)+(f.g?' · 정부 지원금 +'+krw(f.g):'')+'</div></div><div class="mu" style="margin-bottom:10px">이 돈을 다시 예금·적금에 넣을까요?<br>고르지 않으면 <b>현금 자산</b>으로 보관돼요.</div><div style="display:grid;gap:8px"><button class="btn p" data-r="dep">예금으로 다시 넣기</button><button class="btn p" data-r="sav">적금으로 다시 넣기</button><button class="btn" data-r="cash">현금으로 둘게요</button></div></div>';
+ o.onclick=function(e){var b=e.target.closest('[data-r]');if(!b&&e.target!==o)return;var r=b?b.dataset.r:'cash';a.ack=true;save();o.remove();if(r==='dep'||r==='sav')startRoll(a,r,f);showNext()};
+ document.body.appendChild(o)}
+function startRoll(a,kind,f){reset();roll={cid:a.cashId,kind:kind};$('type').value=kind;fields();$('name').value=a.name||'';setBank(a.bank||'');if(kind==='dep')setM('amt',Math.floor(f.got));$('start').value=todayKey();
+ $('rollnote').textContent=kind==='dep'?'만기금 '+krw(f.got)+'을(를) 예금으로 옮기는 중이에요. 저장하면 그만큼 현금에서 빠지고, 취소하면 현금으로 남아요.':'만기금 '+krw(f.got)+'으로 적금을 시작해 보세요. 저장하면 매월 납입액만큼씩 현금에서 차감돼요. 취소하면 현금으로 남아요.';
+ $('rollnote').style.display='';showTab('add')}
+function applyRoll(a){if(!roll)return;var c=S.assets.filter(function(x){return x.id===roll.cid})[0];
+ if(c){if(roll.kind==='dep'&&a.type==='dep'){c.amt-=a.amt;if(c.amt<1)S.assets=S.assets.filter(function(x){return x!==c})}else if(roll.kind==='sav'&&a.type==='sav'){c.drain=a.id}}roll=null}
+var BAK=null;
+var gedit=false;
+function gview(){var h=!!(S.goal&&S.goal.amt>0),ed=!h||gedit;
+ $('grow').style.display=ed?'':'none';$('gpr').style.display=ed?'':'none';$('gsave').style.display=ed?'':'none';$('gcan').style.display=(h&&gedit)?'':'none';$('gedit').style.display=(h&&!gedit)?'':'none';$('gclr').style.display=(h&&!gedit)?'':'none'}
+function getBank(){var v=$('bank').value;return v==='__o'?$('bank2').value.trim():v}
+function bk(){$('gbo').style.display=$('bank').value==='__o'?'':'none'}
+function setBank(b){var has=Array.prototype.some.call($('bank').options,function(o){return o.value===b||o.text===b});$('bank').value=!b?'':has?b:'__o';$('bank2').value=(b&&!has)?b:'';bk()}
+function fields(){
+ var t=$('type').value;
+ $('gd').style.display=(t==='dep'||t==='sav')?'':'none';$('gfq').style.display=t==='sav'?'':'none';$('gprod').style.display=t==='inv'?'':'none';
+ $('ga').style.display=(t==='inv'||t==='sub')?'':'none';$('gl2').style.display=(t==='dep'||t==='sav')?'':'none';$('gg').style.display=t==='sav'?'':'none';
+ $('gr').style.display=t==='cash'?'none':'';
+ $('la').textContent={dep:'넣은 원금(원)',sav:'납입액(원, 1회당)',inv:'현재 평가금액(원)',sub:'현재 납입 잔액(원)',cash:'금액(원)'}[t];
+ $('lr').textContent=t==='inv'?'연 예상 수익률(%)':t==='sav'?'연 이율(%) · 변동금리면 현재 금리, 모르면 비워두세요':'연 이율(%)';document.querySelector('label[for=add]').textContent=t==='sub'?'매월 납입액(원)':'추가 투자금(원, 1회당 · 없으면 비워두세요)';document.querySelector('label[for=term]').textContent=t==='sav'?'기간(개월) · 기간 없이 계속 넣는 적금(주택청약 등)은 비워두세요':'기간(개월)';
+}
+function reset(){edit=null;['name','amt','rate','term','add','bank','bank2'].forEach(function(i){$(i).value=''});bk();$('low').checked=false;$('lrate').value='1.4';$('lowo').style.display='none';$('gov').checked=false;$('gp').value='';$('gf').value='';$('notax').checked=false;$('govo').style.display='none';$('start').value=new Date().toISOString().slice(0,10);$('ft').textContent='자산 추가';$('save').textContent='추가하기';$('prod').value='';$('freq').value='m';$('freqi').value='m';roll=null;$('rollnote').style.display='none';$('cancel').style.display='';fields()}
+
+$('type').onchange=fields;$('bank').onchange=bk;$('low').onchange=function(){$('lowo').style.display=this.checked?'':'none'};
+$('start').onchange=function(){this.style.borderColor='';document.querySelector('label[for=start]').textContent='시작일'};
+$('gov').onchange=function(){$('govo').style.display=this.checked?'':'none'};
+$('p1').onclick=function(){$('gp').value=6;$('gf').value='';$('notax').checked=true;if(!$('term').value)$('term').value=36};
+$('p2').onclick=function(){$('gp').value=12;$('gf').value='';$('notax').checked=true;if(!$('term').value)$('term').value=36};
+$('p3').onclick=function(){setM('gf',300000);$('gp').value=''};
+$('tax').onchange=function(){S.tax=this.checked;save();render()};
+$('yb').onclick=function(e){var y=e.target.dataset.y;if(y){S.yrs=+y;save();render()}};
+$('save').onclick=function(){
+ var t=$('type').value,a={id:edit||Date.now(),type:t,name:$('name').value.trim(),amt:mv('amt'),rate:+$('rate').value||0,start:$('start').value,term:+$('term').value,add:mv('add'),bank:getBank(),low:$('low').checked&&(t==='dep'||t==='sav'),lrate:+$('lrate').value,gp:(t==='sav'&&$('gov').checked)?(+$('gp').value||0):0,gf:(t==='sav'&&$('gov').checked)?mv('gf'):0,notax:t==='sav'&&$('gov').checked&&$('notax').checked};applyFreq(a,t);a.prod=t==='inv'?$('prod').value.trim():'';
+ if(!(a.amt>0)){alert&&0;$('amt').focus();$('amt').style.borderColor='#d33';return}
+ $('amt').style.borderColor='';
+ var yy=+String(a.start||'').split('-')[0];if((t==='dep'||t==='sav')&&a.start&&(yy<2000||yy>2100)){document.querySelector('label[for=start]').textContent='시작일 · 연도가 이상해요(예: 2024). 다시 선택해 주세요';$('start').style.borderColor='#d33';$('start').focus();return}
+ if((t==='dep'||t==='sav')&&(!a.start||(t==='dep'&&!(a.term>0)))){(a.start?$('term'):$('start')).focus();return}
+ if(edit){S.assets=S.assets.map(function(o){return o.id===edit?a:o})}else{S.assets.push(a);applyRoll(a)}
+ save();reset();render();showTab('assets')};
+$('cancel').onclick=function(){reset();showTab('assets')};
+$('addbtn').onclick=function(){reset();showTab('add')};
+$('dbox').onclick=function(e){var d=e.target.dataset;
+ if(d.u){S.assets.forEach(function(a){if(a.id==d.u){a.done=false;delete a.doneAt}});save();render()}
+ if(d.x){S.assets=S.assets.filter(function(a){return a.id!=d.x});save();render()}};
+$('list').onclick=function(e){var d=e.target.dataset;
+ if(d.k){var a0=S.assets.filter(function(o){return o.id==d.k})[0];if(a0){a0.done=true;a0.doneAt=new Date().toISOString().slice(0,10);save();render();cele(a0)}return}
+ if(d.d){S.assets=S.assets.filter(function(a){return a.id!=d.d});save();render()}
+ if(d.e){var a=S.assets.filter(function(o){return o.id==d.e})[0];if(!a)return;edit=a.id;$('type').value=a.type;fields();$('name').value=a.name;setM('amt',a.per||a.amt);$('prod').value=a.prod||'';$('freq').value=a.freq||'m';$('freqi').value=a.freq||'m';$('rate').value=a.rate;$('start').value=a.start||'';$('term').value=a.term||'';setM('add',a.addPer||a.add);setBank(a.bank||'');$('low').checked=!!a.low;$('lrate').value=a.lrate||1.4;$('lowo').style.display=a.low?'':'none';$('gov').checked=!!(a.gp||a.gf||a.notax);$('gp').value=a.gp||'';setM('gf',a.gf);$('notax').checked=!!a.notax;$('govo').style.display=$('gov').checked?'':'none';$('ft').textContent='자산 수정';$('save').textContent='수정 저장';$('cancel').style.display='';showTab('add');$('ft').scrollIntoView({behavior:'smooth'})}};
+$('clr').onclick=function(){if(S.assets.length&&!this.dataset.c){this.dataset.c=1;this.textContent='한 번 더 누르면 모두 삭제돼요';var b=this;setTimeout(function(){delete b.dataset.c;b.textContent='전체 지우기'},3000);return}
+ BAK=JSON.stringify(S.assets);try{localStorage.setItem('assets-v1-bak',BAK)}catch(e){}S.assets=[];save();render();this.textContent='전체 지우기';delete this.dataset.c;$('undo').style.display=BAK==='[]'?'none':'';};
+$('gsave').onclick=function(){var a=mv('gamt'),d=$('gdate').value;if(!(a>0)){$('gamt').focus();return}if(!d){$('gdate').focus();return}var yy=+d.split('-')[0];if(yy<2000||yy>2100){$('gdate').style.borderColor='#d33';$('gdate').focus();return}$('gdate').style.borderColor='';S.goal={amt:a,date:d};gedit=false;save();renderGoal();gview()};
+$('gclr').onclick=function(){S.goal=null;$('gamt').value='';$('gdate').value='';gedit=false;save();renderGoal();gview()};
+if(S.goal){setM('gamt',S.goal.amt);$('gdate').value=S.goal.date}
+$('gedit').onclick=function(){gedit=true;setM('gamt',S.goal.amt);$('gdate').value=S.goal.date;gview();$('gamt').focus()};
+$('gcan').onclick=function(){gedit=false;gview()};
+$('gpick').onclick=openPets;
+$('undo').onclick=function(){if(BAK){S.assets=JSON.parse(BAK);BAK=null;save();render();this.style.display='none'}};
+$('ytab').onclick=function(e){var el=e.target.closest('[data-y]');if(el){S.yrs=+el.dataset.y;save();render()}};
+Array.prototype.forEach.call(document.querySelectorAll('.mon'),function(el){el.addEventListener('blur',function(){var n=parseM(this.value);this.value=n>0?fmtM(n):''})});
+['start','gdate'].forEach(function(id){var el=$(id);el.addEventListener('input',function(){var p=(this.value||'').split('-');if(p.length===3&&p[0].length>4){this.value=p[0].slice(0,4)+'-'+p[1]+'-'+p[2]}})});
+// 백업·복원 (파일은 이 기기 안에서만 만들고 읽어요. 서버 전송 없음)
+var LBK='assets-v1-lastbackup',PRE='assets-v1-before-restore';
+function bkInfo(){var t=null;try{t=localStorage.getItem(LBK)}catch(e){}
+ $('bkinfo').innerHTML=t?'마지막 백업: <b>'+esc(t)+'</b>':'아직 백업한 적이 없어요. 휴대폰을 바꾸거나 브라우저 기록을 지우면 데이터가 사라질 수 있으니 가끔 백업해 두세요.'}
+function isApp(){return(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
+$('bkout').onclick=function(){var tk=todayKey(),fn='asset-backup-'+tk+'.json',o={app:'asset-manager',format:1,exportedAt:new Date().toISOString(),data:S},
+ txt=JSON.stringify(o,null,2),done=function(m){try{localStorage.setItem(LBK,fmtD(new Date()))}catch(e){}bkInfo();$('bkmsg').textContent=m};
+ // 홈 화면 앱으로 열었을 때는 휴대폰의 공유 창으로 파일을 저장해요(아이폰 앱 모드에서는 일반 다운로드가 안 될 수 있어서)
+ var file=null;try{file=new File([txt],fn,{type:'application/json'})}catch(e){}
+ if(isApp()&&file&&navigator.canShare&&navigator.canShare({files:[file]})){
+  navigator.share({files:[file],title:fn}).then(function(){done('백업 파일 '+fn+'을(를) 저장했어요.')}).catch(function(e){if(e&&e.name!=='AbortError')bkErr('저장하지 못했어요. 다시 시도해 주세요.')});return}
+ var u=URL.createObjectURL(new Blob([txt],{type:'application/json'})),l=document.createElement('a');
+ l.href=u;l.download=fn;document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);
+ done('백업 파일 '+fn+'을(를) 저장했어요. 보통 "다운로드" 폴더에 있어요.')};
+$('bkin').onclick=function(){$('bkfile').value='';$('bkfile').click()};
+function bkErr(t){$('bkmsg').innerHTML='<span class="bad">'+t+'</span>'}
+function chkBk(txt){var o;try{o=JSON.parse(txt)}catch(e){return null}
+ var d=o&&o.data&&typeof o.data==='object'?o.data:o;if(!d||!Array.isArray(d.assets))return null;
+ return d.assets.every(function(a){return a&&typeof a==='object'&&(TY[a.type]||a.type==='sub')&&isFinite(+a.amt)})?d:null}
+$('bkfile').onchange=function(){var f=this.files&&this.files[0];if(!f)return;
+ if(f.size>5e6){bkErr('파일이 너무 커요. 이 앱에서 저장한 백업 파일인지 확인해 주세요.');return}
+ var r=new FileReader();r.onerror=function(){bkErr('파일을 읽지 못했어요. 다시 시도해 주세요.')};
+ r.onload=function(){var d=chkBk(r.result);if(!d){bkErr('이 앱의 백업 파일이 아니거나 내용이 손상됐어요. 지금 데이터는 그대로예요.');return}askRestore(d,f.name)};r.readAsText(f)};
+function askRestore(d,name){var o=document.createElement('div');o.className='cel';o.id='rpop';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','백업 불러오기 확인');
+ o.innerHTML='<div class="cb" style="width:100%;max-width:380px"><div class="ce">💾</div><b>백업 파일을 불러올까요?</b><div class="mu" style="margin-top:8px">'+esc(name)+'<br>자산 '+d.assets.length+'건'+(d.goal&&d.goal.amt>0?' · 목표 '+krw(d.goal.amt):'')+'</div><div class="mu" style="margin:10px 0">지금 이 기기에 있는 자산 '+S.assets.length+'건은 백업 파일 내용으로 바뀌어요.<br>잘못 불러왔다면 바로 되돌릴 수 있어요.</div><div style="display:grid;gap:8px"><button class="btn p" data-b="ok">불러오기</button><button class="btn" data-b="no">취소</button></div></div>';
+ o.onclick=function(e){var b=e.target.closest('[data-b]');if(!b&&e.target!==o)return;o.remove();
+  if(b&&b.dataset.b==='ok'){try{localStorage.setItem(PRE,JSON.stringify(S))}catch(x){}applyState(d);$('bkundo').style.display='';$('bkmsg').textContent='백업을 불러왔어요. 자산 '+S.assets.length+'건이 들어왔어요.'}};
+ document.body.appendChild(o);o.querySelector('[data-b=ok]').focus()}
+function applyState(d){S=Object.assign({assets:[],tax:true,yrs:10,goal:null},JSON.parse(JSON.stringify(d)));migrate();if([1,3,5,10,20].indexOf(+S.yrs)<0)S.yrs=10;
+ gedit=false;if(S.goal&&S.goal.amt>0){setM('gamt',S.goal.amt);$('gdate').value=S.goal.date||''}else{$('gamt').value='';$('gdate').value=''}
+ BAK=null;$('undo').style.display='none';save();reset();render();checkMat()}
+$('bkundo').onclick=function(){var p=null;try{p=JSON.parse(localStorage.getItem(PRE))}catch(e){}
+ if(p&&Array.isArray(p.assets)){applyState(p);try{localStorage.removeItem(PRE)}catch(e){}$('bkmsg').textContent='불러오기 전 상태로 되돌렸어요.'}this.style.display='none'};
+var TABMAP=['home','home','home','int','assets','assets','assets','add'];
+Array.prototype.forEach.call(document.querySelectorAll('.w>.c'),function(c,i){c.dataset.tab=TABMAP[i]});
+function showTab(t){Array.prototype.forEach.call(document.querySelectorAll('.w>.c'),function(c){c.style.display=c.dataset.tab===t?'':'none'});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){var on=b.dataset.t===(t==='add'?'assets':t);b.className=on?'on':'';b.setAttribute('aria-current',on?'page':'false')});window.scrollTo(0,0)}
+(function(){var nav=document.createElement('nav');nav.id='tabs';nav.setAttribute('aria-label','화면 이동');nav.innerHTML=[['home','🏠','홈'],['assets','💼','내 자산'],['int','💸','이자소득']].map(function(x){return'<button data-t="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join('');nav.onclick=function(e){var b=e.target.closest('button');if(b)showTab(b.dataset.t)};document.body.appendChild(nav)})();
+reset();render();showTab('home');
+// 설치형 앱(PWA): 서비스 워커 등록과 "앱으로 설치" 버튼
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+var instEv=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;$('inst').style.display=''});
+// 아이폰·아이패드는 자동 설치 창이 없어서, 홈 화면에 추가하는 방법을 보여 줘요
+var IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(IOS&&!isApp()){$('inst').textContent='📲 홈 화면에 추가';$('inst').style.display=''}
+function iosGuide(){var o=document.createElement('div');o.className='cel';o.id='ipop';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','홈 화면에 추가하는 방법');
+ o.innerHTML='<div class="cb" style="width:100%;max-width:380px;text-align:left"><div class="ce" style="text-align:center">📲</div><b style="display:block;text-align:center">홈 화면에 앱으로 추가하기</b>'+
+  '<ol style="padding-left:20px;margin:12px 0;line-height:1.7;font-size:14px"><li><b>공유 버튼</b>(네모에 위쪽 화살표 ⬆)을 눌러요.<div class="mu">안 보이면 주소창 옆 <b>•••</b> 버튼을 누른 뒤 <b>공유</b>를 골라요.</div></li>'+
+  '<li>목록을 아래로 내려 <b>홈 화면에 추가</b>를 눌러요.</li><li><b>웹 앱으로 열기</b>가 보이면 켜 두고, 오른쪽 위 <b>추가</b>를 눌러요.</li><li>홈 화면의 <b>내 자산</b> 아이콘으로 열어요.</li></ol>'+
+  '<div class="mu" style="margin-bottom:12px">홈 화면 앱은 지금 이 브라우저와 데이터가 따로 저장돼요. 여기서 입력한 내용이 있다면 먼저 <b>내 자산 → 백업 파일 저장</b>을 한 뒤, 홈 화면 앱에서 불러오세요.</div>'+
+  '<button type="button" class="btn p" style="width:100%">알겠어요</button></div>';
+ o.onclick=function(e){if(e.target===o||e.target.tagName==='BUTTON')o.remove()};document.body.appendChild(o);o.querySelector('button').focus()}
+$('inst').onclick=function(){if(IOS&&!instEv){iosGuide();return}if(!instEv)return;instEv.prompt();instEv.userChoice.then(function(){instEv=null;$('inst').style.display='none'})};
+window.addEventListener('appinstalled',function(){instEv=null;$('inst').style.display='none'});
+checkMat();setInterval(checkMat,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checkMat()});
+</script>
+</body>
+</html>
