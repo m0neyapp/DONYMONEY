@@ -203,6 +203,8 @@ input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px}
 .donut{position:relative;width:180px;height:180px;margin:6px auto 10px}.donut svg{width:100%;height:100%;display:block}
 .dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .dc span{font-size:12px;color:var(--mu)}.dc b{font-size:17px;letter-spacing:-.02em}
+.gdt{display:block;width:100%;background:none;border:0;color:var(--mu);font-size:13px;font-weight:600;padding:10px 0 2px;cursor:pointer}
+#gbox .emp+.btn{margin-top:4px}
 /* 목표 카드: 현재 | 목표 */
 .gnw{display:flex;align-items:center;background:var(--nw);border-radius:14px;padding:12px 4px;margin-top:4px}
 .gnw>div{flex:1;min-width:0;text-align:center}.gnw span{display:block;font-size:12px;color:var(--mu)}.gnw b{font-size:17px;letter-spacing:-.02em}
@@ -226,7 +228,7 @@ input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px}
   <label style="margin-top:12px;display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="tax" style="width:auto"> 예금·적금 이자에 세금(15.4%) 적용</label>
 </div>
 
-<div class="c">
+<div class="c" id="gcard">
   <h2>나의 최종 목표</h2>
   <div id="gbox"></div>
   <div class="gex" id="gex"></div>
@@ -235,7 +237,7 @@ input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px}
     <div class="f"><label for="gdate">언제까지</label><input id="gdate" type="date" min="2000-01-01" max="2100-12-31"></div>
   </div>
   <div class="f" id="gpr" style="margin-top:12px"><label>응원 캐릭터</label><button type="button" class="btn" id="gpick" style="width:100%;text-align:left"></button></div>
-  <div class="row" style="margin-top:12px"><button class="btn p" id="gedit">목표 수정하기</button><button class="btn p" id="gsave">목표 저장</button><button class="btn" id="gcan">취소</button><button class="btn" id="gclr">목표 지우기</button></div>
+  <div class="row" id="gbtn" style="margin-top:12px"><button class="btn p" id="gedit">목표 수정하기</button><button class="btn p" id="gsave">목표 저장</button><button class="btn" id="gcan">취소</button><button class="btn" id="gclr">목표 지우기</button></div>
 </div>
 
 <div class="c">
@@ -439,9 +441,11 @@ function cele(a){var k=Math.floor(Math.random()*MSG.length),f=fin(a),o=document.
  var cf='';for(var i=0;i<16;i++)cf+='<span class="fl" style="left:'+Math.round(Math.random()*95)+'%;animation-delay:'+(Math.random()*1.2).toFixed(2)+'s">'+CF[i%CF.length]+'</span>';
  o.innerHTML=cf+'<div class="cb"><div class="ce">'+EM[k]+'</div><b>'+MSG[k]+'</b><div class="mu" style="margin-top:8px">'+esc(a.name||TY[a.type][0])+' · 받은 금액 '+krw(f.got)+'</div><button class="btn p" style="margin-top:14px">고마워요</button></div>';
  o.onclick=function(){o.remove()};document.body.appendChild(o);setTimeout(function(){o.remove()},9000)}
+// 목표 카드: 평소엔 퍼센트·막대·현재|목표만 보이고, "자세히 보기"를 누르면 목표일·예상 자산·버튼이 펼쳐져요
+var GDET=false;
 function renderGoal(){
  var g=S.goal,T=new Date(),el=$('gbox'),P=PETS[S.pet]||PETS.cat;
- if(!g||!(g.amt>0)){el.innerHTML='<div class="emp">'+P.e+' 목표 금액과 날짜를 정하면 귀여운 친구가 달려가요!</div>';return}
+ if(!g||!(g.amt>0)){el.innerHTML='<div class="emp">'+P.e+' 목표 금액과 날짜를 정하면 귀여운 친구가 달려가요!</div>'+(gedit?'':'<button type="button" class="btn p" id="gstart" style="width:100%">🎯 목표 정하기</button>');return}
  var now=total(T),gd=new Date(g.date),pf=total(gd),pn=Math.min(1,now/g.amt),pp=Math.min(1,pf/g.amt),dd=Math.ceil((gd-T)/864e5),pc=Math.floor(now/g.amt*100),hit=null;
  for(var m=0;m<=600;m++){if(total(addM(T,m))>=g.amt){hit=m;break}}
  var msg=pc>=100?'🎉 목표 달성! 정말 대단해요':pc>=75?'🔥 거의 다 왔어요, 조금만 더!':pc>=50?'💪 절반을 넘었어요!':pc>=25?'🌱 차근차근 잘 가고 있어요':'🐣 좋은 시작이에요, 시작이 반!';
@@ -450,7 +454,8 @@ function renderGoal(){
   '<div class="gt" role="img" aria-label="목표 달성률 '+pc+'%"><span class="gp" style="left:'+(pn*100)+'%">'+P.e+'</span><span class="gfl">'+P.g+'</span><div class="gb"><i style="width:'+(pn*100)+'%"></i>'+(pp>pn?'<u style="left:'+(pn*100)+'%;width:'+((pp-pn)*100)+'%"></u>':'')+mk+'</div><div class="gk">'+tk+'</div></div>';
  var ok=pf>=g.amt,short=g.amt-pf,mo=Math.max(1,dd/30.4);
  h+='<div class="gnw"><div><span>현재</span><b>'+krw(now)+'</b></div><i></i><div><span>목표</span><b>'+krw(g.amt)+'</b></div></div>'+
-  '<div class="gl">'+
+  '<button type="button" class="gdt" id="gdt" aria-expanded="'+GDET+'" aria-controls="gdetail">'+(GDET?'접기 ▲':'자세히 보기 ▼')+'</button>'+
+  '<div class="gl" id="gdetail"'+(GDET?'':' hidden')+'>'+
   '<div><span>목표일</span> <b>'+fmtD(gd)+'</b> '+(dd>0?'(D-'+dd+')':'(지났어요)')+'</div>'+
   '<div><span>목표일 예상 자산</span> <b>'+krw(pf)+'</b> '+(ok?'<span class="gain">목표 달성 가능</span>':'<span class="bad">'+krw(short)+' 부족</span>')+'</div>'+
   (!ok&&dd>0?'<div><span>매월 약 <b>'+krw(short/mo)+'</b>씩 더 모으면 가능해요 (이자 제외한 단순 계산)</span></div>':'')+
@@ -553,8 +558,14 @@ $('gex').onclick=function(e){var b=e.target.closest('button');if(!b)return;
  if(b.dataset.gm){GEX_M=+b.dataset.gm;renderGex();return}
  if(b.dataset.ga){setM('gamt',+b.dataset.ga);$('gdate').value=b.dataset.gd;$('gdate').style.borderColor='';$('grow').scrollIntoView({behavior:'smooth',block:'center'});
   ['gamt','gdate'].forEach(function(i){$(i).style.borderColor='var(--ac)'});setTimeout(function(){['gamt','gdate'].forEach(function(i){$(i).style.borderColor=''})},2500)}};
-function gview(){var h=!!(S.goal&&S.goal.amt>0),ed=!h||gedit;
- $('grow').style.display=ed?'':'none';$('gpr').style.display=ed?'':'none';$('gex').style.display=ed?'':'none';if(ed)renderGex();$('gsave').style.display=ed?'':'none';$('gcan').style.display=(h&&gedit)?'':'none';$('gedit').style.display=(h&&!gedit)?'':'none';$('gclr').style.display=(h&&!gedit)?'':'none'}
+function gview(){var h=!!(S.goal&&S.goal.amt>0),ed=gedit;
+ $('grow').style.display=ed?'':'none';$('gpr').style.display=ed?'':'none';$('gex').style.display=ed?'':'none';if(ed)renderGex();$('gsave').style.display=ed?'':'none';$('gcan').style.display=ed?'':'none';
+ var sb=h&&!ed&&GDET;$('gedit').style.display=sb?'':'none';$('gclr').style.display=sb?'':'none';$('gbtn').style.display=(ed||sb)?'':'none';
+ // 자리: 목표가 있으면 총자산 바로 아래, 아직 없으면 홈 맨 아래(그래프 아래)
+ var gc=$('gcard'),cc=$('chart').closest('.c');if(h){if(gc.nextElementSibling!==cc)cc.parentNode.insertBefore(gc,cc)}else if(cc.nextElementSibling!==gc)cc.parentNode.insertBefore(gc,cc.nextElementSibling)}
+$('gbox').addEventListener('click',function(e){var t=e.target;
+ if(t.id==='gdt'){GDET=!GDET;renderGoal();gview();$('gdt').focus();return}
+ if(t.id==='gstart'){gedit=true;renderGoal();gview();$('gamt').focus()}});
 function getBank(){var v=$('bank').value;return v==='__o'?$('bank2').value.trim():v}
 function bk(){$('gbo').style.display=$('bank').value==='__o'?'':'none'}
 function setBank(b){var has=Array.prototype.some.call($('bank').options,function(o){return o.value===b||o.text===b});$('bank').value=!b?'':has?b:'__o';$('bank2').value=(b&&!has)?b:'';bk()}
@@ -601,11 +612,11 @@ $('list').onclick=function(e){var d=e.target.dataset;
  if(d.e){var a=S.assets.filter(function(o){return o.id==d.e})[0];if(!a)return;edit=a.id;$('type').value=a.type;fields();$('name').value=a.name;setM('amt',a.per||a.amt);$('prod').value=a.prod||'';$('pkind').value=a.pk||'isa';$('pstart').value=a.ps||'';$('freq').value=a.freq||'m';$('freqi').value=a.freq||'m';$('rate').value=a.rate;$('start').value=a.start||'';$('term').value=a.term||'';setM('add',a.addPer||a.add);setBank(a.bank||'');$('low').checked=!!a.low;$('lrate').value=a.lrate||1.4;$('lowo').style.display=a.low?'':'none';$('gov').checked=!!(a.gp||a.gf||a.notax);$('gp').value=a.gp||'';setM('gf',a.gf);$('notax').checked=!!a.notax;$('govo').style.display=$('gov').checked?'':'none';$('ft').textContent='자산 수정';$('save').textContent='수정 저장';$('cancel').style.display='';showTab('add');$('ft').scrollIntoView({behavior:'smooth'})}};
 $('clr').onclick=function(){if(S.assets.length&&!this.dataset.c){this.dataset.c=1;this.textContent='한 번 더 누르면 모두 삭제돼요';var b=this;setTimeout(function(){delete b.dataset.c;b.textContent='전체 지우기'},3000);return}
  BAK=JSON.stringify(S.assets);try{localStorage.setItem('assets-v1-bak',BAK)}catch(e){}S.assets=[];save();render();this.textContent='전체 지우기';delete this.dataset.c;$('undo').style.display=BAK==='[]'?'none':'';};
-$('gsave').onclick=function(){var a=mv('gamt'),d=$('gdate').value;if(!(a>0)){$('gamt').focus();return}if(!d){$('gdate').focus();return}var yy=+d.split('-')[0];if(yy<2000||yy>2100){$('gdate').style.borderColor='#d33';$('gdate').focus();return}$('gdate').style.borderColor='';S.goal={amt:a,date:d};msMark();gedit=false;save();renderGoal();gview()};
+$('gsave').onclick=function(){var a=mv('gamt'),d=$('gdate').value;if(!(a>0)){$('gamt').focus();return}if(!d){$('gdate').focus();return}var yy=+d.split('-')[0];if(yy<2000||yy>2100){$('gdate').style.borderColor='#d33';$('gdate').focus();return}$('gdate').style.borderColor='';S.goal={amt:a,date:d};msMark();gedit=false;save();renderGoal();gview();$('gcard').scrollIntoView({behavior:'smooth',block:'start'})};
 $('gclr').onclick=function(){S.goal=null;$('gamt').value='';$('gdate').value='';gedit=false;save();renderGoal();gview()};
 if(S.goal){setM('gamt',S.goal.amt);$('gdate').value=S.goal.date}
 $('gedit').onclick=function(){gedit=true;setM('gamt',S.goal.amt);$('gdate').value=S.goal.date;gview();$('gamt').focus()};
-$('gcan').onclick=function(){gedit=false;gview()};
+$('gcan').onclick=function(){gedit=false;renderGoal();gview()};
 $('gpick').onclick=openPets;
 $('undo').onclick=function(){if(BAK){S.assets=JSON.parse(BAK);BAK=null;save();render();this.style.display='none'}};
 Array.prototype.forEach.call(document.querySelectorAll('.mon'),function(el){el.addEventListener('blur',function(){var n=parseM(this.value);this.value=n>0?fmtM(n):''})});
