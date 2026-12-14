@@ -181,6 +181,7 @@ input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px}
 #splash.out{opacity:0;visibility:hidden}
 @keyframes spIn{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#splash img,#splash b,#splash span{animation:none}}
+.gxp{font-size:13px;color:var(--tx);margin-top:2px}.gx .gxp b{font-size:13px;color:var(--ac);white-space:nowrap}
 /* 홈 첫 카드: 금액 가리기 버튼, 지난달 대비 */
 .toph{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .eye{border:0;background:var(--nw);color:var(--mu);border-radius:999px;padding:0 12px;min-height:30px;font-size:13px;font-weight:600;cursor:pointer}
@@ -525,14 +526,15 @@ var GEX_M=500000,GEX_R=3,GEX_OPEN=false;
 function dkey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function gexCalc(m,y){var T=new Date(),n=y*12,r=GEX_R/100/12,fv=m*(Math.pow(1+r,n)-1)/r,p=m*n,it=(fv-p)*(S.tax?1-0.154:1),d=addM(T,n),base=total(d);return{d:d,p:p,it:it,base:base,sum:base+p+it}}
 function renderGex(){var T=new Date(),now=total(T);
- var head='<button type="button" class="gxh" data-gt="1" aria-expanded="'+GEX_OPEN+'"><span>💡 목표 정하기 어렵다면? 예시 보기</span><span class="gxa">'+(GEX_OPEN?'▲':'▼')+'</span></button>';
+ var head='<button type="button" class="gxh" data-gt="1" aria-expanded="'+GEX_OPEN+'"><span>💡 목표 정하기 어렵다면?</span><span class="gxa">'+(GEX_OPEN?'▲':'▼')+'</span></button>';
  if(!GEX_OPEN){$('gex').innerHTML=head;return}
  var h=head+'<div class="mu" style="margin-top:6px">매달 얼마씩 더 모을 수 있나요?</div>'+
-  '<div class="yb">'+[300000,500000,1000000,2000000].map(function(v){return'<button type="button" data-gm="'+v+'" class="'+(v===GEX_M?'on':'')+'">월 '+krw(v).replace('원','')+'</button>'}).join('')+'</div>';
- h+=[1,3,5,10].map(function(y){var c=gexCalc(GEX_M,y),goal=Math.floor(c.sum/1e6)*1e6;
-  return'<div class="gx"><div class="m"><div class="mu">'+y+'년 뒤 ('+fmtD(c.d)+')</div><b>약 '+krw(c.sum)+'</b><div class="mu">모은 돈 '+krw(c.p)+' + 이자 약 '+krw(c.it)+(c.base>0?' + 기존 자산 '+krw(c.base):'')+'</div></div>'+
+  '<div class="yb">'+[300000,500000,1000000,2000000].map(function(v){return'<button type="button" data-gm="'+v+'" class="'+(v===GEX_M?'on':'')+'">월 '+krwRaw(v).replace('원','')+'</button>'}).join('')+'</div>';
+ h+=[1,3,5].map(function(y){var c=gexCalc(GEX_M,y),s=c.p+c.it,goal=Math.floor((s+now)/1e6)*1e6;
+  return'<div class="gx"><div class="m"><div class="mu">'+y+'년 뒤 ('+fmtD(c.d)+')</div><b>약 '+krwRaw(s)+'</b><div class="mu">모은 돈 '+krwRaw(c.p)+' + 이자 약 '+krwRaw(c.it)+'</div>'+
+  (now>0?'<div class="gxp">+ 현재 내 자산 '+krw(now)+' = <b>약 '+krw(s+now)+'</b></div>':'')+'</div>'+
   '<button type="button" class="btn" data-ga="'+goal+'" data-gd="'+dkey(c.d)+'">이 목표로</button></div>'}).join('');
- h+='<div class="mu" style="margin-top:6px">연 '+GEX_R+'% 적금 이자'+(S.tax?'(세후)':'')+'로 단순 계산한 예시예요.'+(now>0?' 기존 자산은 그때까지의 예상 금액이에요.':'')+' <b>이 목표로</b>를 누르면 아래 칸이 채워져요.</div>';
+ h+='<div class="mu" style="margin-top:6px">연 '+GEX_R+'% 적금 이자'+(S.tax?'(세후)':'')+'로 단순 계산한 예시예요.'+(now>0?' 큰 글씨는 새로 모으는 돈이고, 아래 줄은 현재 내 자산을 더한 금액이에요.':'')+' <b>이 목표로</b>를 누르면 아래 칸이 채워져요.</div>';
  $('gex').innerHTML=h}
 $('gex').onclick=function(e){var b=e.target.closest('button');if(!b)return;
  if(b.dataset.gt){GEX_OPEN=!GEX_OPEN;renderGex();$('gex').querySelector('.gxh').focus();return}
