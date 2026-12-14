@@ -81,7 +81,9 @@ label{display:block;font-size:13px;color:var(--mu);margin:0 0 4px}
 .emp{text-align:center;padding:24px 8px;color:var(--mu)}
 .gl{margin-top:10px;font-size:14px}.gl div{padding:5px 0;border-top:1px solid var(--bd)}.gl div:first-child{border-top:0}.gl span{color:var(--mu)}.bad{color:#d9534f;font-weight:600}.bar{height:6px;background:var(--bd);border-radius:3px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ac)}
 .ck{display:inline-flex;gap:5px;align-items:center;font-size:12px;color:var(--mu);cursor:pointer;margin:0 6px 0 0}.ck input{width:auto}
-.gh{font-size:13px;font-weight:600;color:var(--mu);margin:16px 0 2px}#list>.gh:first-child{margin-top:0}.gh+.as{border-top:0}
+.gh{display:flex;align-items:center;gap:10px;width:100%;background:var(--nw);border:0;border-radius:14px;padding:14px;margin:8px 0 0;color:var(--tx);font:inherit;text-align:left;cursor:pointer}
+ .gh .cdot{width:10px;height:10px;border-radius:50%;flex:none}.gh .ghn{flex:1;font-weight:700;font-size:15px}.gh small{font-weight:500;color:var(--mu);font-size:12px;margin-left:4px}.gh b{font-size:15px}.gh i{font-style:normal;font-size:11px;color:var(--mu);width:14px;text-align:center}
+ .as[hidden]{display:none!important}#list>.gh:first-child{margin-top:0}.gh+.as{border-top:0}
 .sv{background:var(--ac2);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px;text-align:center}.sv .big{font-size:28px;color:var(--ac)}
 .pets{display:flex;flex-wrap:wrap;gap:6px}.pc{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;flex:1 1 74px}.pc span{font-size:17px;line-height:1.3;white-space:nowrap}.pc small{font-size:11px;color:var(--mu)}.pc.on{border-color:var(--ac);background:var(--ac2)}
 #grow label,#grow input{max-width:100%}
@@ -198,6 +200,8 @@ input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px}
 .iab .bkrb .btn{white-space:nowrap;padding:0 8px;flex:1 1 auto}.iab .bkrb .btn.p{flex:2 1 auto}.bkr.offtab{display:none!important}
 /* 내 자산 목록: 이름 아래 줄의 은행·이율 정보 */
 .tag2{font-size:13px;color:var(--mu);margin:2px 0 4px}
+.matx{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;background:var(--ac2);border-radius:10px;padding:8px 10px;margin:6px 0 2px;color:var(--tx)}
+.matx span{font-size:12px;color:var(--mu);width:100%}.matx b{font-size:17px;color:var(--ac);letter-spacing:-.02em}.matx em{font-style:normal;font-size:12px;color:var(--mu)}
 .csub>div{padding:1px 0}.cmd{display:inline-block;font-size:11px;font-weight:600;color:var(--ac);background:var(--ac2);border-radius:4px;padding:0 5px;margin-left:2px}
 /* 자산 구성 비율 도넛 */
 .donut{position:relative;width:180px;height:180px;margin:6px auto 10px}.donut svg{width:100%;height:100%;display:block}
@@ -398,14 +402,18 @@ function render(){calcE();
  $('chart').innerHTML=S.assets.length?'<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="연도별 자산 변화 그래프">'+g+'</svg>':'<div class="emp">자산을 추가하면 그래프가 나타나요.</div>';
  $('leg').innerHTML=Object.keys(TY).map(function(k){return'<span><i style="background:'+TY[k][1]+'"></i>'+TY[k][0]+'</span>'}).join('');
  // list
- renderChart();var lastT='';$('list').innerHTML=act().length?act().map(function(a){var gh=a.type!==lastT?'<div class="gh">'+TY[a.type][0]+' · '+act().filter(function(x){return x.type===a.type}).length+'건'+'</div>':'';lastT=a.type;return gh+(function(){
+ // 내 자산 목록: 종류별로 접고 펼칠 수 있어요(기본은 접힘). 접혀 있어도 종류별 합계가 보여요
+ renderChart();var lastT='';S.gopen=S.gopen||{};$('list').innerHTML=act().length?act().map(function(a){var op=!!S.gopen[a.type],gh='';
+  if(a.type!==lastT){var L=act().filter(function(x){return x.type===a.type}),sm=L.reduce(function(s,x){return s+(x.type==='dep'?x.amt:val(x,T))},0);
+   gh='<button type="button" class="gh" data-gt="'+a.type+'" aria-expanded="'+op+'"><span class="cdot" style="background:'+TY[a.type][1]+'"></span><span class="ghn">'+TY[a.type][0]+' <small>'+L.length+'건</small></span><b>'+krw(sm)+'</b><i>'+(op?'▲':'▼')+'</i></button>'}
+  lastT=a.type;return gh+(function(){
   var info='';
   if(a.type==='dep'||a.type==='sav'){var e=addM(new Date(a.start),a.term||0),dd=Math.ceil((e-T)/864e5);if(a.type==='sav'&&!a.term){var el=mb(new Date(a.start),T),pd=el<0?0:Math.floor(el)+1;info=fmtD(new Date(a.start))+' 시작 · 기간 없음(계속 납입)<br>지금까지 납입 '+krw(a.amt*pd)+' · '+S.yrs+'년 뒤 예상 <b>'+krw(val(a,addM(T,S.yrs*12)))+'</b>'}else
-   info=fmtD(new Date(a.start))+' → '+fmtD(e)+' · '+(dd>0?'만기까지 D-'+dd:'만기됨')+'<br>만기 시 예상 <b>'+krw(val(a,e))+'</b>'+(a.type==='sav'?' (납입 원금 '+krw(a.amt*a.term)+(a.gp||a.gf?' + 정부 지원 '+krw(a.amt*a.term*(a.gp||0)/100+(a.gf||0)*a.term):'')+')':'')}
+   info=fmtD(new Date(a.start))+' → '+fmtD(e)+' · '+(dd>0?'만기까지 D-'+dd:'만기됨')+'<div class="matx"><span>만기 시 예상</span><b>'+krw(val(a,e))+'</b><em>이자 +'+krw(val(a,e)-(a.type==='sav'?a.amt*a.term+(a.amt*a.term*(a.gp||0)/100+(a.gf||0)*a.term):a.amt))+'</em></div>'+(a.type==='sav'?'<div class="mu">납입 원금 '+krw(a.amt*a.term)+(a.gp||a.gf?' + 정부 지원 '+krw(a.amt*a.term*(a.gp||0)/100+(a.gf||0)*a.term):'')+'</div>':'')}
   else if(a.type==='inv'||a.type==='sub')info=(a.prod?'투자 상품 · <b>'+esc(a.prod)+'</b><br>':'')+'연 '+a.rate+'% 가정'+(a.add?' · '+fqTxt(a,a.add,a.addPer)+' 추가':'')+'<br>'+S.yrs+'년 뒤 예상 <b>'+krw(val(a,addM(T,S.yrs*12)))+'</b>';
   else if(a.type==='pen')info=penInfo(a,T);
-  var cur=a.type==='sav'?'현재 '+krw(val(a,T)):krw(val(a,T));
-  return'<div class="as"><span class="dot" style="background:'+TY[a.type][1]+'"></span><div class="m"><b>'+esc(a.name||TY[a.type][0])+'</b>'+(function(){var p=[];if(a.bank)p.push(esc(a.bank));if(a.type==='pen'&&PK[a.pk])p.push(PK[a.pk][0]);if(a.type==='dep')p.push('연 '+a.rate+'%','원금 '+krw(a.amt));if(a.type==='sav')p.push('연 '+a.rate+'%',fqTxt(a,a.amt,a.per));if(a.low)p.push('조합 저율 '+a.lrate+'%'+(ES[a.id]<1?' (일부 한도초과)':''));return p.length?'<div class="tag2">'+p.join(' · ')+'</div>':''})()+'<div class="mu">'+info+'</div></div><div style="text-align:right"><b>'+cur+'</b><div><button class="sm" data-e="'+a.id+'">수정</button><button class="sm" data-d="'+a.id+'">삭제</button></div></div></div>'})()}).join(''):'<div class="emp">아직 등록된 자산이 없어요. 아래에서 추가해 보세요.</div>';
+  var cur=a.type==='sav'?'현재 '+krw(val(a,T)):a.type==='dep'?krw(a.amt):krw(val(a,T));
+  return'<div class="as" data-g="'+a.type+'"'+(op?'':' hidden')+'><span class="dot" style="background:'+TY[a.type][1]+'"></span><div class="m"><b>'+esc(a.name||TY[a.type][0])+'</b>'+(function(){var p=[];if(a.bank)p.push(esc(a.bank));if(a.type==='pen'&&PK[a.pk])p.push(PK[a.pk][0]);if(a.type==='dep')p.push('연 '+a.rate+'%');if(a.type==='sav')p.push('연 '+a.rate+'%',fqTxt(a,a.amt,a.per));if(a.low)p.push('조합 저율 '+a.lrate+'%'+(ES[a.id]<1?' (일부 한도초과)':''));return p.length?'<div class="tag2">'+p.join(' · ')+'</div>':''})()+'<div class="mu">'+info+'</div></div><div style="text-align:right"><b>'+cur+'</b><div><button class="sm" data-e="'+a.id+'">수정</button><button class="sm" data-d="'+a.id+'">삭제</button></div></div></div>'})()}).join(''):'<div class="emp">아직 등록된 자산이 없어요. 아래에서 추가해 보세요.</div>';
 }
 
 
@@ -606,7 +614,8 @@ $('addbtn').onclick=function(){reset();showTab('add')};
 $('dbox').onclick=function(e){var d=e.target.dataset;
  if(d.u){S.assets.forEach(function(a){if(a.id==d.u){a.done=false;delete a.doneAt}});save();render()}
  if(d.x){S.assets=S.assets.filter(function(a){return a.id!=d.x});save();render()}};
-$('list').onclick=function(e){var d=e.target.dataset;
+$('list').onclick=function(e){var gb=e.target.closest('.gh');if(gb){var t=gb.dataset.gt,op=!S.gopen[t];S.gopen[t]=op;save();gb.setAttribute('aria-expanded',op);gb.querySelector('i').textContent=op?'▲':'▼';[].forEach.call($('list').querySelectorAll('.as[data-g="'+t+'"]'),function(r){r.hidden=!op});return}
+ var d=e.target.dataset;
  if(d.k){var a0=S.assets.filter(function(o){return o.id==d.k})[0];if(a0){a0.done=true;a0.doneAt=new Date().toISOString().slice(0,10);save();render();cele(a0)}return}
  if(d.d){S.assets=S.assets.filter(function(a){return a.id!=d.d});save();render()}
  if(d.e){var a=S.assets.filter(function(o){return o.id==d.e})[0];if(!a)return;edit=a.id;$('type').value=a.type;fields();$('name').value=a.name;setM('amt',a.per||a.amt);$('prod').value=a.prod||'';$('pkind').value=a.pk||'isa';$('pstart').value=a.ps||'';$('freq').value=a.freq||'m';$('freqi').value=a.freq||'m';$('rate').value=a.rate;$('start').value=a.start||'';$('term').value=a.term||'';setM('add',a.addPer||a.add);setBank(a.bank||'');$('low').checked=!!a.low;$('lrate').value=a.lrate||1.4;$('lowo').style.display=a.low?'':'none';$('gov').checked=!!(a.gp||a.gf||a.notax);$('gp').value=a.gp||'';setM('gf',a.gf);$('notax').checked=!!a.notax;$('govo').style.display=$('gov').checked?'':'none';$('ft').textContent='자산 수정';$('save').textContent='수정 저장';$('cancel').style.display='';showTab('add');$('ft').scrollIntoView({behavior:'smooth'})}};
