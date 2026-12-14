@@ -181,6 +181,16 @@ input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px}
 #splash.out{opacity:0;visibility:hidden}
 @keyframes spIn{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#splash img,#splash b,#splash span{animation:none}}
+/* 홈 첫 카드: 금액 가리기 버튼, 지난달 대비 */
+.toph{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.eye{border:0;background:var(--nw);color:var(--mu);border-radius:999px;padding:0 12px;min-height:30px;font-size:13px;font-weight:600;cursor:pointer}
+.eye[aria-pressed="true"]{background:var(--ac2);color:var(--ac)}
+.momc{margin-top:10px;background:var(--nw);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5}
+.momc b{display:block;font-size:16px}.momc.up b{color:var(--ac)}.momc.dn b{color:var(--mu)}
+/* 백업 알림 */
+.bkr{display:flex;flex-direction:column;gap:10px;background:var(--ac2);border-radius:16px;padding:14px 16px;margin-bottom:12px;font-size:14px}
+.bkrb{display:flex;gap:8px}.bkrb .btn{flex:1;min-height:40px;font-size:14px}.bkrb .btn.p{min-height:40px;font-size:14px;border-radius:10px}
+.bkrb .btn:not(.p){background:var(--card)}.bkr.offtab{display:none!important}
 /* 내 자산 목록: 이름 아래 줄의 은행·이율 정보 */
 .tag2{font-size:13px;color:var(--mu);margin:2px 0 4px}
 /* 자산 구성 비율 도넛 */
@@ -201,13 +211,11 @@ input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px}
 <div class="w">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h1>내 자산 관리</h1><button class="btn" id="inst" style="display:none;margin-bottom:12px">📲 앱으로 설치</button></div>
 
+<div id="bkr" class="bkr" role="status" style="display:none"></div>
 <div class="c">
-  <div class="mu">현재 총자산</div>
+  <div class="toph"><span class="mu">현재 총자산</span><button type="button" class="eye" id="eye" aria-pressed="false" aria-label="금액 가리기">👁 가리기</button></div>
   <div class="big" id="now">0원</div>
-  <div class="yb" id="yb"></div>
-  <div class="mu"><span id="yl">10</span>년 뒤 예상 자산</div>
-  <div class="big" id="fut">0원</div>
-  <div class="mu" id="diff"></div>
+  <div id="mom"></div>
   <label style="margin-top:12px;display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="tax" style="width:auto"> 예금·적금 이자에 세금(15.4%) 적용</label>
 </div>
 
@@ -316,9 +324,9 @@ function save(){try{localStorage.setItem('assets-v1',JSON.stringify(S))}catch(e)
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function cm(n){return Math.round(n).toLocaleString('ko-KR')}
-function krw(n){n=Math.round(n);var a=Math.abs(n),s=n<0?'-':'';if(a>=1e8){var m=Math.round(a%1e8/1e4);return s+Math.floor(a/1e8)+'억'+(m?' '+cm(m)+'만':'')+'원'}
+function krw(n){if(S.hide)return'•••••원';n=Math.round(n);var a=Math.abs(n),s=n<0?'-':'';if(a>=1e8){var m=Math.round(a%1e8/1e4);return s+Math.floor(a/1e8)+'억'+(m?' '+cm(m)+'만':'')+'원'}
  if(a>=1e4)return s+cm(a/1e4)+'만원';return s+cm(a)+'원'}
-function shortK(n){return n>=1e8?(n/1e8).toFixed(1).replace('.0','')+'억':Math.round(n/1e4)+'만'}
+function shortK(n){if(S.hide)return'•••';return n>=1e8?(n/1e8).toFixed(1).replace('.0','')+'억':Math.round(n/1e4)+'만'}
 function mb(a,b){return(b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth())+(b.getDate()-a.getDate())/30}
 function addM(d,n){var x=new Date(d);x.setMonth(x.getMonth()+n);return x}
 function val(a,d){
@@ -336,14 +344,37 @@ function penInfo(a,T){var k=PK[a.pk]?a.pk:'isa',s=(a.prod?'투자 상품 · <b>'
  if(k==='isa'&&a.ps){var e=addM(new Date(a.ps),36),dd=Math.ceil((e-T)/864e5);s+='<br>의무 가입 3년 · '+fmtD(e)+(dd>0?'까지 D-'+dd:' 지남 (해지·연금 전환 가능)')}
  if(PK[k][1]&&a.add>0){var y=Math.min(a.add*12,PK[k][1]);s+='<br>연 납입 약 '+krw(a.add*12)+' → 세액공제 약 <b>'+krw(y*0.132)+'~'+krw(y*0.165)+'</b> (소득에 따라 달라요, 참고용)'}
  return s}
+// ── 지난달보다 얼마 늘었나: 달마다 총자산을 이 기기에 기록해 두고(S.hist), 지난 기록과 비교해요
+function mkey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+function renderMom(n0){var T=new Date(),k=mkey(T);S.hist=S.hist||{};
+ if(n0>0||S.hist[k]!==undefined){if(S.hist[k]!==Math.round(n0)){S.hist[k]=Math.round(n0);save()}}
+ var prev=Object.keys(S.hist).filter(function(x){return x<k}).sort().pop(),el=$('mom');
+ if(!(n0>0)&&!prev){el.innerHTML='<div class="mu">자산을 추가하면 매달 얼마나 모았는지 보여 드려요.</div>';return}
+ if(!prev){el.innerHTML='<div class="momc">📒 이번 달부터 기록을 시작했어요<br><span class="mu">다음 달부터 "지난달보다 얼마 늘었는지" 보여 드려요</span></div>';return}
+ var pv=S.hist[prev],d=n0-pv,pk=mkey(addM(new Date(T.getFullYear(),T.getMonth(),1),-1)),lab=prev===pk?'지난달':(+prev.slice(5))+'월';
+ var y0=Object.keys(S.hist).filter(function(x){return x.slice(0,4)===k.slice(0,4)&&x<k}).sort()[0],yr=(y0&&y0!==prev)?' · 올해 '+(n0-S.hist[y0]>=0?'+':'')+krw(n0-S.hist[y0]):'';
+ el.innerHTML='<div class="momc '+(d>=0?'up':'dn')+'"><b>'+lab+'보다 '+(d>=0?'+':'')+krw(d)+' '+(d>0?'↑':d<0?'↓':'')+'</b><span class="mu">'+lab+' '+krw(pv)+yr+'</span></div>'}
+// ── 금액 가리기
+function eyeBtn(){var b=$('eye');b.textContent=S.hide?'👁 보이기':'👁 가리기';b.setAttribute('aria-pressed',S.hide?'true':'false');b.setAttribute('aria-label',S.hide?'금액 보이기':'금액 가리기')}
+// ── 중간 기록 축하: 총자산 1천만·3천만·5천만·1억… 돌파, 목표 25·50·75·100% 도달 때 한 번씩
+var MS_T=[1e7,3e7,5e7,1e8,2e8,3e8,5e8,1e9];
+function msNow(){var n=total(new Date()),out=[];MS_T.forEach(function(v){if(n>=v)out.push({k:'t'+v,e:'💰',t:'총자산 '+krwRaw(v)+' 돌파!',m:'차곡차곡 모은 돈이 '+krwRaw(v)+'을 넘었어요. 정말 대단해요!'})});
+ var g=S.goal;if(g&&g.amt>0){var p=n/g.amt*100,gk='g'+g.amt+'_'+g.date+'_';[25,50,75,100].forEach(function(q){if(p>=q)out.push({k:gk+q,e:q===100?'🏆':'🚩',t:q===100?'목표 달성!':'목표의 '+q+'% 도착!',m:q===100?'드디어 해냈어요! 다음 목표도 함께 정해 봐요.':q===75?'거의 다 왔어요. 조금만 더 힘내요!':q===50?'벌써 절반! 지금처럼만 하면 돼요.':'첫 4분의 1을 넘었어요. 좋은 출발이에요!'})})}
+ return out}
+function msMark(){S.ms=S.ms||[];msNow().forEach(function(x){if(S.ms.indexOf(x.k)<0)S.ms.push(x.k)});save()}
+function checkMs(){if(!S.ms){msMark();return}if($('mspop')||$('mpop')||$('pmodal')||$('rpop'))return;
+ var x=msNow().filter(function(o){return S.ms.indexOf(o.k)<0})[0];if(!x)return;S.ms.push(x.k);save();
+ var P=PETS[S.pet]||PETS.cat,o=document.createElement('div');o.className='cel';o.id='mspop';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',x.t);
+ o.innerHTML=confetti()+'<div class="cb" style="width:100%;max-width:340px"><div class="ce">'+x.e+'</div><b style="font-size:19px">'+x.t+'</b><div class="mu" style="margin-top:8px">'+P.e+' '+x.m+'</div><button type="button" class="btn p" style="margin-top:16px;width:100%">고마워요</button></div>';
+ o.onclick=function(e){if(e.target===o||e.target.tagName==='BUTTON'){o.remove();setTimeout(checkMs,300)}};document.body.appendChild(o);o.querySelector('button').focus()}
+function krwRaw(n){var h=S.hide;S.hide=false;var r=krw(n);S.hide=h;return r}
 function fmtD(d){return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')}
 
 function render(){calcE();
- var T=new Date(),Y=S.yrs,fd=addM(T,Y*12),n0=total(T),n1=total(fd);
- $('now').textContent=krw(n0);$('fut').textContent=krw(n1);$('yl').textContent=Y;
- $('diff').innerHTML=n0>0?'지금보다 <span class="gain">+'+krw(n1-n0)+'</span> ('+(((n1/n0)-1)*100).toFixed(0)+'%)':'자산을 추가하면 예상 금액이 계산돼요.';
+ var T=new Date(),Y=S.yrs,n0=total(T);
+ $('now').textContent=krw(n0);renderMom(n0);eyeBtn();
  $('tax').checked=!!S.tax;renderPets();renderGoal();gview();renderChart();renderYears();renderSave();renderInt();renderDone();bkInfo();renderComp();
- $('yb').innerHTML=[1,3,5,10,20].map(function(y){return'<button data-y="'+y+'" class="'+(y===Y?'on':'')+'">'+y+'년</button>'}).join('');
+ setTimeout(checkMs,0);
  // chart
  var W=Math.max(460,(Y+1)*34),H=210,pl=44,pb=24,pt=14,bw=(W-pl)/(Y+1),cols=[],mx=1;
  for(var i=0;i<=Y;i++){var d=addM(T,i*12),c={};for(var k in TY)c[k]=total(d,k);c.t=total(d);cols.push(c);mx=Math.max(mx,c.t)}
@@ -535,7 +566,7 @@ $('p1').onclick=function(){$('gp').value=6;$('gf').value='';$('notax').checked=t
 $('p2').onclick=function(){$('gp').value=12;$('gf').value='';$('notax').checked=true;if(!$('term').value)$('term').value=36};
 $('p3').onclick=function(){setM('gf',300000);$('gp').value=''};
 $('tax').onchange=function(){S.tax=this.checked;save();render()};
-$('yb').onclick=function(e){var y=e.target.dataset.y;if(y){S.yrs=+y;save();render()}};
+$('eye').onclick=function(){S.hide=!S.hide;save();render()};
 $('save').onclick=function(){
  var t=$('type').value,a={id:edit||Date.now(),type:t,name:$('name').value.trim(),amt:mv('amt'),rate:+$('rate').value||0,start:$('start').value,term:+$('term').value,add:mv('add'),bank:getBank(),low:$('low').checked&&(t==='dep'||t==='sav'),lrate:+$('lrate').value,gp:(t==='sav'&&$('gov').checked)?(+$('gp').value||0):0,gf:(t==='sav'&&$('gov').checked)?mv('gf'):0,notax:t==='sav'&&$('gov').checked&&$('notax').checked};applyFreq(a,t);a.prod=(t==='inv'||t==='pen')?$('prod').value.trim():'';
  if(t==='pen'){a.pk=$('pkind').value;a.ps=$('pstart').value;a.start='';a.term=0}
@@ -556,7 +587,7 @@ $('list').onclick=function(e){var d=e.target.dataset;
  if(d.e){var a=S.assets.filter(function(o){return o.id==d.e})[0];if(!a)return;edit=a.id;$('type').value=a.type;fields();$('name').value=a.name;setM('amt',a.per||a.amt);$('prod').value=a.prod||'';$('pkind').value=a.pk||'isa';$('pstart').value=a.ps||'';$('freq').value=a.freq||'m';$('freqi').value=a.freq||'m';$('rate').value=a.rate;$('start').value=a.start||'';$('term').value=a.term||'';setM('add',a.addPer||a.add);setBank(a.bank||'');$('low').checked=!!a.low;$('lrate').value=a.lrate||1.4;$('lowo').style.display=a.low?'':'none';$('gov').checked=!!(a.gp||a.gf||a.notax);$('gp').value=a.gp||'';setM('gf',a.gf);$('notax').checked=!!a.notax;$('govo').style.display=$('gov').checked?'':'none';$('ft').textContent='자산 수정';$('save').textContent='수정 저장';$('cancel').style.display='';showTab('add');$('ft').scrollIntoView({behavior:'smooth'})}};
 $('clr').onclick=function(){if(S.assets.length&&!this.dataset.c){this.dataset.c=1;this.textContent='한 번 더 누르면 모두 삭제돼요';var b=this;setTimeout(function(){delete b.dataset.c;b.textContent='전체 지우기'},3000);return}
  BAK=JSON.stringify(S.assets);try{localStorage.setItem('assets-v1-bak',BAK)}catch(e){}S.assets=[];save();render();this.textContent='전체 지우기';delete this.dataset.c;$('undo').style.display=BAK==='[]'?'none':'';};
-$('gsave').onclick=function(){var a=mv('gamt'),d=$('gdate').value;if(!(a>0)){$('gamt').focus();return}if(!d){$('gdate').focus();return}var yy=+d.split('-')[0];if(yy<2000||yy>2100){$('gdate').style.borderColor='#d33';$('gdate').focus();return}$('gdate').style.borderColor='';S.goal={amt:a,date:d};gedit=false;save();renderGoal();gview()};
+$('gsave').onclick=function(){var a=mv('gamt'),d=$('gdate').value;if(!(a>0)){$('gamt').focus();return}if(!d){$('gdate').focus();return}var yy=+d.split('-')[0];if(yy<2000||yy>2100){$('gdate').style.borderColor='#d33';$('gdate').focus();return}$('gdate').style.borderColor='';S.goal={amt:a,date:d};msMark();gedit=false;save();renderGoal();gview()};
 $('gclr').onclick=function(){S.goal=null;$('gamt').value='';$('gdate').value='';gedit=false;save();renderGoal();gview()};
 if(S.goal){setM('gamt',S.goal.amt);$('gdate').value=S.goal.date}
 $('gedit').onclick=function(){gedit=true;setM('gamt',S.goal.amt);$('gdate').value=S.goal.date;gview();$('gamt').focus()};
@@ -568,7 +599,14 @@ Array.prototype.forEach.call(document.querySelectorAll('.mon'),function(el){el.a
 // 백업·복원 (파일은 이 기기 안에서만 만들고 읽어요. 서버 전송 없음)
 var LBK='assets-v1-lastbackup',PRE='assets-v1-before-restore';
 function bkInfo(){var t=null;try{t=localStorage.getItem(LBK)}catch(e){}
- $('bkinfo').innerHTML=t?'마지막 백업: <b>'+esc(t)+'</b>':'아직 백업한 적이 없어요. 휴대폰을 바꾸거나 브라우저 기록을 지우면 데이터가 사라질 수 있으니 가끔 백업해 두세요.'}
+ $('bkinfo').innerHTML=t?'마지막 백업: <b>'+esc(t)+'</b>':'아직 백업한 적이 없어요. 휴대폰을 바꾸거나 브라우저 기록을 지우면 데이터가 사라질 수 있으니 가끔 백업해 두세요.';bkRemind(t)}
+// 백업 알림: 자산이 있는데 백업을 안 했거나 30일이 지나면 홈 맨 위에 알려 줘요. "나중에"는 7일 동안 숨겨요
+function bkRemind(t){var el=$('bkr'),now=Date.now();
+ if(!S.assets.length||(S.bkSnooze&&S.bkSnooze>now)){el.style.display='none';return}
+ var days=t?Math.floor((now-new Date(t.replace(/\./g,'-')+'T00:00:00').getTime())/864e5):null;
+ if(t&&!(days>=30)){el.style.display='none';return}
+ el.innerHTML='<div><b>💾 '+(t?'백업한 지 '+days+'일 지났어요':'아직 백업한 적이 없어요')+'</b><div class="mu">휴대폰을 바꾸거나 앱을 지우면 기록이 사라질 수 있어요.</div></div><div class="bkrb"><button type="button" class="btn p" id="bkrgo">지금 백업</button><button type="button" class="btn" id="bkrno">나중에</button></div>';
+ el.style.display='';$('bkrgo').onclick=function(){$('bkout').click()};$('bkrno').onclick=function(){S.bkSnooze=now+7*864e5;save();el.style.display='none'}}
 function isApp(){return(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
 $('bkout').onclick=function(){var tk=todayKey(),fn='asset-backup-'+tk+'.json',o={app:'asset-manager',format:1,exportedAt:new Date().toISOString(),data:S},
  txt=JSON.stringify(o,null,2),done=function(m){try{localStorage.setItem(LBK,fmtD(new Date()))}catch(e){}bkInfo();$('bkmsg').textContent=m};
@@ -632,7 +670,7 @@ $('tcat').onclick=function(e){var b=e.target.closest('[data-tc]');if(b){TIP_C=b.
 renderTips();
 var TABMAP=['home','home','home','int','assets','assets','assets','add','tips'];
 Array.prototype.forEach.call(document.querySelectorAll('.w>.c'),function(c,i){c.dataset.tab=TABMAP[i]});
-function showTab(t){Array.prototype.forEach.call(document.querySelectorAll('.w>.c'),function(c){c.style.display=c.dataset.tab===t?'':'none'});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){var on=b.dataset.t===(t==='add'?'assets':t);b.className=on?'on':'';b.setAttribute('aria-current',on?'page':'false')});window.scrollTo(0,0)}
+function showTab(t){$('bkr').classList.toggle('offtab',t!=='home');Array.prototype.forEach.call(document.querySelectorAll('.w>.c'),function(c){c.style.display=c.dataset.tab===t?'':'none'});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){var on=b.dataset.t===(t==='add'?'assets':t);b.className=on?'on':'';b.setAttribute('aria-current',on?'page':'false')});window.scrollTo(0,0)}
 (function(){var nav=document.createElement('nav');nav.id='tabs';nav.setAttribute('aria-label','화면 이동');nav.innerHTML=[['home','🏠','홈'],['assets','💼','내 자산'],['int','💸','이자소득'],['tips','💡','꿀팁']].map(function(x){return'<button data-t="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join('');nav.onclick=function(e){var b=e.target.closest('button');if(b)showTab(b.dataset.t)};document.body.appendChild(nav)})();
 reset();render();showTab('home');
 // 설치형 앱(PWA): 서비스 워커 등록과 "앱으로 설치" 버튼
