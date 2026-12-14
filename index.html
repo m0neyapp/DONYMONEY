@@ -163,6 +163,7 @@ input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px}
 .sm{border-radius:6px;padding:4px 8px}.sm:hover{background:var(--nw)}
 .gex{border:0;border-radius:14px;background:var(--nw)}
 .sv{border:0;border-radius:16px}
+.sbc{padding:0;overflow:hidden}.sbc .sv{margin:0;border-radius:inherit;padding:22px 16px}
 .yc{border:1.5px solid transparent;background:var(--nw);border-radius:14px;padding:12px 10px;transition:border-color .15s}
 .yc.on{border-color:var(--ac);background:var(--ac2)}
 .pc{border:1.5px solid transparent;background:var(--nw);border-radius:12px;padding:8px 4px}
@@ -257,9 +258,12 @@ input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px}
   <p class="mu" style="margin-bottom:0">예금·적금 이자는 만기에 지급된 해의 소득으로 계산했어요. 주식 배당, 비과세·세금우대 상품은 포함하지 않았고, 이자·배당이 합쳐 연 2천만 원을 넘으면 금융소득종합과세 대상이 될 수 있어요. 정확한 세금은 세무 전문가나 국세청에 확인하세요.</p>
 </div>
 
+<div class="c sbc">
+  <div id="sbox"></div>
+</div>
+
 <div class="c">
   <h2>내 자산 목록</h2>
-  <div id="sbox"></div>
   <button class="btn p" id="addbtn" style="width:100%;margin-bottom:8px">＋ 자산 추가</button>
   <div id="list"></div>
   <div class="row" style="margin-top:8px"><button class="btn" id="clr">전체 지우기</button><button class="btn" id="undo" style="display:none">방금 지운 자산 되돌리기</button></div>
@@ -701,7 +705,7 @@ function renderTips(){var cs=['전체'].concat(TIPS.map(function(x){return x.c})
  $('tips').innerHTML=L.map(function(x){return'<details class="tip"><summary><span><span class="tg">'+esc(x.c)+'</span>'+esc(x.t)+'</span></summary><div class="tb">'+(x.b||'<p class="mu">내용 준비 중이에요. 곧 채워질 예정이에요 ✍️</p>')+(x.d?'<div class="mu">'+esc(x.d)+' 기준</div>':'')+'</div></details>'}).join('')}
 $('tcat').onclick=function(e){var b=e.target.closest('[data-tc]');if(b){TIP_C=b.dataset.tc;renderTips()}};
 renderTips();
-var TABMAP=['home','home','home','int','assets','assets','assets','add','tips'];
+var TABMAP=['home','home','home','int','assets','assets','assets','assets','add','tips'];
 Array.prototype.forEach.call(document.querySelectorAll('.w>.c'),function(c,i){c.dataset.tab=TABMAP[i]});
 function showTab(t){$('bkr').classList.toggle('offtab',t!=='home');Array.prototype.forEach.call(document.querySelectorAll('.w>.c'),function(c){c.style.display=c.dataset.tab===t?'':'none'});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){var on=b.dataset.t===(t==='add'?'assets':t);b.className=on?'on':'';b.setAttribute('aria-current',on?'page':'false')});window.scrollTo(0,0)}
 (function(){var nav=document.createElement('nav');nav.id='tabs';nav.setAttribute('aria-label','화면 이동');nav.innerHTML=[['home','🏠','홈'],['assets','💼','내 자산'],['int','💸','이자소득'],['tips','💡','꿀팁']].map(function(x){return'<button data-t="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join('');nav.onclick=function(e){var b=e.target.closest('button');if(b)showTab(b.dataset.t)};document.body.appendChild(nav)})();
