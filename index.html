@@ -50,6 +50,12 @@ input[type=date]::-webkit-datetime-edit{padding:0}
 .gex>.mu:last-child{margin-bottom:10px}
 .gxh{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;background:none;border:0;padding:8px 0;font-weight:700;font-size:15px;text-align:left;cursor:pointer;color:var(--tx)}
 .gxa{font-size:11px;color:var(--mu);flex:none}
+.cmp{margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)}.cmp:empty{display:none}
+.cmph{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.seg{display:flex;gap:4px}.seg button{flex:1;border:1px solid var(--bd);background:var(--card);border-radius:8px;padding:6px 0;font-size:13px;cursor:pointer;white-space:nowrap}.seg button.on{background:var(--ac);border-color:var(--ac);color:var(--onac);font-weight:600}
+.cbar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--bd);margin-bottom:8px}.cbar i{display:block;height:100%}.cbar i+i{border-left:2px solid var(--card)}
+.crow{display:flex;align-items:center;gap:8px;padding:7px 0 2px;font-size:14px}.cdot{width:10px;height:10px;border-radius:3px;flex:none}.cn{flex:1;min-width:0}.crow b{min-width:52px;text-align:right}
+.csub{padding:0 0 4px 18px;font-size:12px}
 .tcat{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}.tcat button{border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer}.tcat button.on{background:var(--ac);border-color:var(--ac);color:var(--onac)}
 .tip{border-top:1px solid var(--bd)}.tip:first-child{border-top:0}
 .tip summary{list-style:none;cursor:pointer;padding:13px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;font-size:15px}
@@ -135,6 +141,7 @@ label{display:block;font-size:13px;color:var(--mu);margin:0 0 4px}
   <h2>연도별 자산 변화</h2>
   <div class="chart" id="chart"></div>
   <div class="leg" id="leg"></div>
+  <div class="cmp" id="cmp"></div>
   <div id="ytab"></div>
 </div>
 
@@ -240,7 +247,7 @@ function render(){calcE();
  var T=new Date(),Y=S.yrs,fd=addM(T,Y*12),n0=total(T),n1=total(fd);
  $('now').textContent=krw(n0);$('fut').textContent=krw(n1);$('yl').textContent=Y;
  $('diff').innerHTML=n0>0?'지금보다 <span class="gain">+'+krw(n1-n0)+'</span> ('+(((n1/n0)-1)*100).toFixed(0)+'%)':'자산을 추가하면 예상 금액이 계산돼요.';
- $('tax').checked=!!S.tax;renderPets();renderGoal();gview();renderChart();renderYears();renderSave();renderInt();renderDone();bkInfo();
+ $('tax').checked=!!S.tax;renderPets();renderGoal();gview();renderChart();renderYears();renderSave();renderInt();renderDone();bkInfo();renderComp();
  $('yb').innerHTML=[1,3,5,10,20].map(function(y){return'<button data-y="'+y+'" class="'+(y===Y?'on':'')+'">'+y+'년</button>'}).join('');
  // chart
  var W=Math.max(460,(Y+1)*34),H=210,pl=44,pb=24,pt=14,bw=(W-pl)/(Y+1),cols=[],mx=1;
@@ -325,6 +332,22 @@ function renderYears(){var T=new Date(),Y=S.yrs,n0=total(T),L=[1,3,5,10];
  
  $('ytab').innerHTML='<div class="row" style="margin-top:12px">'+L.map(function(y){var v=total(addM(T,y*12));return'<div class="yc'+(y===Y?' on':'')+'" data-y="'+y+'"><div class="mu">'+y+'년 후</div><b>'+krw(v)+'</b><div class="gain" style="font-size:12px">'+(n0>0?(v>=n0?'+':'')+krw(v-n0):'')+'</div></div>'}).join('')+'</div>'}
 function sk(n){return n>=1e8?(n/1e8).toFixed(1).replace('.0','')+'억':Math.round(n/1e4).toLocaleString('ko-KR')+'만'}
+// 자산 구성 비율: 종류별(예금·적금·주식·현금)로 전체 자산의 몇 %인지, 그 안의 자산별 비율까지
+var CMP_Y=0;
+function pctTxt(v,t){var p=v/t*100;return(p>0&&p<1?'1% 미만':Math.round(p)+'%')}
+function renderComp(){var el=$('cmp');if(!S.assets.some(function(a){return !a.done})){el.innerHTML='';return}
+ var d=addM(new Date(),CMP_Y*12),by={},t=0;
+ S.assets.forEach(function(a){if(a.done)return;var v=val(a,d);if(!(v>0))return;(by[a.type]=by[a.type]||{v:0,l:[]}).v+=v;by[a.type].l.push({n:a.name||TY[a.type][0],v:v});t+=v});
+ var h='<div class="cmph"><b>자산 구성 비율</b><div class="seg">'+[0,1,3,5,10].map(function(y){return'<button type="button" data-cy="'+y+'" class="'+(y===CMP_Y?'on':'')+'">'+(y?y+'년 뒤':'현재')+'</button>'}).join('')+'</div></div>';
+ if(!(t>0)){el.innerHTML=h+'<div class="mu" style="padding:8px 0">이 시점에 남아 있는 자산이 없어요.</div>';return}
+ var ks=Object.keys(TY).filter(function(k){return by[k]}).sort(function(a,b){return by[b].v-by[a].v});
+ h+='<div class="cbar" role="img" aria-label="'+ks.map(function(k){return TY[k][0]+' '+pctTxt(by[k].v,t)}).join(', ')+'">'+ks.map(function(k){return'<i style="width:'+(by[k].v/t*100)+'%;background:'+TY[k][1]+'"></i>'}).join('')+'</div>';
+ h+=ks.map(function(k){var o=by[k];o.l.sort(function(a,b){return b.v-a.v});
+  return'<div class="crow"><span class="cdot" style="background:'+TY[k][1]+'"></span><span class="cn">'+TY[k][0]+'</span><span class="mu">'+krw(o.v)+'</span><b>'+pctTxt(o.v,t)+'</b></div>'+
+   (o.l.length>1?'<div class="csub mu">'+o.l.map(function(x){return esc(x.n)+' '+pctTxt(x.v,t)}).join(' · ')+'</div>':'')}).join('');
+ h+='<div class="mu" style="margin-top:6px">총 '+krw(t)+(CMP_Y?' (예상)':'')+' 기준 · 비율은 반올림해서 합이 100%와 조금 다를 수 있어요</div>';
+ el.innerHTML=h}
+$('cmp').onclick=function(e){var b=e.target.closest('[data-cy]');if(b){CMP_Y=+b.dataset.cy;renderComp()}};
 function renderChart(){
  if(!S.assets.length)return;
  var T=new Date(),P=[0,1,3,5,10],W=360,H=240,pt=30,pb=46,pl=6,sl=(W-2*pl)/5,bw=44,g='';
