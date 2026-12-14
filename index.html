@@ -194,6 +194,7 @@ input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px}
 .bkrb .btn:not(.p){background:var(--card)}.bkr.offtab{display:none!important}
 /* 내 자산 목록: 이름 아래 줄의 은행·이율 정보 */
 .tag2{font-size:13px;color:var(--mu);margin:2px 0 4px}
+.csub>div{padding:1px 0}.cmd{display:inline-block;font-size:11px;font-weight:600;color:var(--ac);background:var(--ac2);border-radius:4px;padding:0 5px;margin-left:2px}
 /* 자산 구성 비율 도넛 */
 .donut{position:relative;width:180px;height:180px;margin:6px auto 10px}.donut svg{width:100%;height:100%;display:block}
 .dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
@@ -339,7 +340,11 @@ function val(a,d){
   return a.amt*p+iv*tx+(e>=n?(a.gp?a.amt*p*a.gp/100:0)+(a.gf?a.gf*p:0):0)}
  var t=Math.max(0,mb(new Date(),d))/12,m=r/12;
  return a.amt*Math.pow(1+r,t)+(a.add||0)*(m?(Math.pow(1+m,12*t)-1)/m:12*t)}
-function total(d,type){return S.assets.reduce(function(s,a){return s+((!a.done&&(!type||a.type===type))?val(a,d):0)},0)}
+// 만기일: 기간이 정해진 예금·적금만 (없으면 null)
+function matD(a){return((a.type==='dep'||a.type==='sav')&&a.term>0&&a.start)?addM(new Date(a.start),a.term):null}
+// 그 날짜에 이 자산이 어느 종류인지: 만기가 지난 예금·적금은 받은 돈이 현금이 되니 '현금·기타'로 봐요
+function typeAt(a,d){var m=matD(a);return(m&&m<=d)?'cash':a.type}
+function total(d,type){return S.assets.reduce(function(s,a){return s+((!a.done&&(!type||typeAt(a,d)===type))?val(a,d):0)},0)}
 // ISA·연금 자산의 설명 줄: ISA는 의무 가입 3년 날짜, 연금저축·IRP는 연말정산 세액공제 예상(참고용)
 function penInfo(a,T){var k=PK[a.pk]?a.pk:'isa',s=(a.prod?'투자 상품 · <b>'+esc(a.prod)+'</b><br>':'')+'연 '+a.rate+'% 가정'+(a.add?' · '+fqTxt(a,a.add,a.addPer)+' 납입':'')+'<br>'+S.yrs+'년 뒤 예상 <b>'+krw(val(a,addM(T,S.yrs*12)))+'</b>';
  if(k==='isa'&&a.ps){var e=addM(new Date(a.ps),36),dd=Math.ceil((e-T)/864e5);s+='<br>의무 가입 3년 · '+fmtD(e)+(dd>0?'까지 D-'+dd:' 지남 (해지·연금 전환 가능)')}
@@ -463,7 +468,9 @@ var CMP_Y=0;
 function pctTxt(v,t){var p=v/t*100;return(p>0&&p<1?'1% 미만':Math.round(p)+'%')}
 function renderComp(){var el=$('cmp');if(!S.assets.some(function(a){return !a.done})){el.innerHTML='';return}
  var d=addM(new Date(),CMP_Y*12),by={},t=0;
- S.assets.forEach(function(a){if(a.done)return;var v=val(a,d);if(!(v>0))return;(by[a.type]=by[a.type]||{v:0,l:[]}).v+=v;by[a.type].l.push({n:a.name||TY[a.type][0],v:v});t+=v});
+ S.assets.forEach(function(a){if(a.done)return;var v=val(a,d);if(!(v>0))return;var ty=typeAt(a,d),m=matD(a),nm=esc(a.name||TY[a.type][0]);
+  nm=ty!==a.type?nm+' 만기금':m?nm+' <span class="cmd">'+(m.getFullYear()+'.'+String(m.getMonth()+1).padStart(2,'0'))+' 만기</span>':nm;
+  (by[ty]=by[ty]||{v:0,l:[]}).v+=v;by[ty].l.push({n:nm,v:v,mt:!!m&&ty===a.type});t+=v});
  var h='<div class="cmph"><b>자산 구성 비율</b><div class="seg">'+[0,1,3,5,10].map(function(y){return'<button type="button" data-cy="'+y+'" class="'+(y===CMP_Y?'on':'')+'">'+(y?y+'년 뒤':'현재')+'</button>'}).join('')+'</div></div>';
  if(!(t>0)){el.innerHTML=h+'<div class="mu" style="padding:8px 0">이 시점에 남아 있는 자산이 없어요.</div>';return}
  var ks=Object.keys(TY).filter(function(k){return by[k]}).sort(function(a,b){return by[b].v-by[a].v});
@@ -473,8 +480,8 @@ function renderComp(){var el=$('cmp');if(!S.assets.some(function(a){return !a.do
   '<div class="dc"><span>'+(CMP_Y?CMP_Y+'년 뒤 예상':'현재 총자산')+'</span><b>'+krw(t)+'</b></div></div>';
  h+=ks.map(function(k){var o=by[k];o.l.sort(function(a,b){return b.v-a.v});
   return'<div class="crow"><span class="cdot" style="background:'+TY[k][1]+'"></span><span class="cn">'+TY[k][0]+'</span><span class="mu">'+krw(o.v)+'</span><b>'+pctTxt(o.v,t)+'</b></div>'+
-   (o.l.length>1?'<div class="csub mu">'+o.l.map(function(x){return esc(x.n)+' '+pctTxt(x.v,t)}).join(' · ')+'</div>':'')}).join('');
- h+='<div class="mu" style="margin-top:6px">비율은 반올림해서 합이 100%와 조금 다를 수 있어요</div>';
+   ((o.l.length>1||o.l.some(function(x){return x.n.indexOf('만기')>=0}))?'<div class="csub mu">'+o.l.map(function(x){return'<div>'+x.n+' · '+pctTxt(x.v,t)+'</div>'}).join('')+'</div>':'')}).join('');
+ h+='<div class="mu" style="margin-top:6px">'+(CMP_Y?'만기가 지난 예금·적금은 받은 돈이 현금이 되니 <b>현금·기타</b>로 계산해요. ':'')+'비율은 반올림해서 합이 100%와 조금 다를 수 있어요</div>';
  el.innerHTML=h}
 $('cmp').onclick=function(e){var b=e.target.closest('[data-cy]');if(b){CMP_Y=+b.dataset.cy;renderComp()}};
 function renderChart(){
@@ -530,11 +537,11 @@ function renderGex(){var T=new Date(),now=total(T);
  if(!GEX_OPEN){$('gex').innerHTML=head;return}
  var h=head+'<div class="mu" style="margin-top:6px">매달 얼마씩 더 모을 수 있나요?</div>'+
   '<div class="yb">'+[300000,500000,1000000,2000000].map(function(v){return'<button type="button" data-gm="'+v+'" class="'+(v===GEX_M?'on':'')+'">월 '+krwRaw(v).replace('원','')+'</button>'}).join('')+'</div>';
- h+=[1,3,5].map(function(y){var c=gexCalc(GEX_M,y),s=c.p+c.it,goal=Math.floor((s+now)/1e6)*1e6;
+ h+=[1,3,5].map(function(y){var c=gexCalc(GEX_M,y),s=c.p+c.it,goal=Math.floor((s+c.base)/1e6)*1e6;
   return'<div class="gx"><div class="m"><div class="mu">'+y+'년 뒤 ('+fmtD(c.d)+')</div><b>약 '+krwRaw(s)+'</b><div class="mu">모은 돈 '+krwRaw(c.p)+' + 이자 약 '+krwRaw(c.it)+'</div>'+
-  (now>0?'<div class="gxp">+ 현재 내 자산 '+krw(now)+' = <b>약 '+krw(s+now)+'</b></div>':'')+'</div>'+
+  (c.base>0?'<div class="gxp">+ 그때 내 자산(예상) '+krw(c.base)+' = <b>약 '+krw(s+c.base)+'</b></div>':'')+'</div>'+
   '<button type="button" class="btn" data-ga="'+goal+'" data-gd="'+dkey(c.d)+'">이 목표로</button></div>'}).join('');
- h+='<div class="mu" style="margin-top:6px">연 '+GEX_R+'% 적금 이자'+(S.tax?'(세후)':'')+'로 단순 계산한 예시예요.'+(now>0?' 큰 글씨는 새로 모으는 돈이고, 아래 줄은 현재 내 자산을 더한 금액이에요.':'')+' <b>이 목표로</b>를 누르면 아래 칸이 채워져요.</div>';
+ h+='<div class="mu" style="margin-top:6px">연 '+GEX_R+'% 적금 이자'+(S.tax?'(세후)':'')+'로 단순 계산한 예시예요.'+(now>0?' 큰 글씨는 새로 모으는 돈이고, 아래 줄은 지금 가진 자산이 그때까지 불어난 예상 금액(이자·수익·적금 납입 포함)을 더한 거예요.':'')+' <b>이 목표로</b>를 누르면 아래 칸이 채워져요.</div>';
  $('gex').innerHTML=h}
 $('gex').onclick=function(e){var b=e.target.closest('button');if(!b)return;
  if(b.dataset.gt){GEX_OPEN=!GEX_OPEN;renderGex();$('gex').querySelector('.gxh').focus();return}
