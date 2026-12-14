@@ -31,7 +31,7 @@ h2{font-size:15px;margin:0 0 10px}
 .big{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
 .mu{color:var(--mu);font-size:13px}
 .row{display:flex;gap:10px;flex-wrap:wrap}
-.row>*{flex:1 1 140px}
+.row>*{flex:1 1 140px;min-width:0}
 .gain{color:var(--ac);font-weight:600}
 .yb{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
 button,select,input{font:inherit;color:inherit}
@@ -39,6 +39,13 @@ button,select,input{font:inherit;color:inherit}
 .yb button.on,.btn.p{background:var(--ac);border-color:var(--ac);color:var(--onac)}
 .btn.p{font-weight:600}
 input,select{width:100%;border:1px solid var(--bd);background:var(--bg);border-radius:8px;padding:9px 10px}
+/* 아이폰 Safari: 날짜·숫자 칸이 정해진 폭보다 넓게 그려져 옆 칸을 침범하는 문제 방지 */
+input,select{min-width:0;max-width:100%;display:block;font-size:16px}
+input:not([type=checkbox]),select{height:44px}
+input[type=date]{-webkit-appearance:none;appearance:none;text-align:left;line-height:normal}
+input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+input[type=date]::-webkit-datetime-edit{padding:0}
+.f{min-width:0}
 label{display:block;font-size:13px;color:var(--mu);margin:0 0 4px}
 .f{margin-bottom:10px}
 .as{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--bd)}
@@ -159,19 +166,19 @@ label{display:block;font-size:13px;color:var(--mu);margin:0 0 4px}
   </div>
   <div class="row">
     <div class="f"><label for="amt" id="la">금액(원)</label><input id="amt" class="mon" inputmode="numeric" autocomplete="off" placeholder="예: 500만, 1억"></div>
-    <div class="f" id="gr"><label for="rate" id="lr">연 이율(%)</label><input id="rate" type="number" inputmode="decimal" step="0.1"></div>
+    <div class="f" id="gr"><label for="rate" id="lr">연 이율(%)</label><input id="rate" type="number" inputmode="decimal" step="0.1"><div class="mu" id="hr" style="margin-top:4px;display:none"></div></div>
   </div>
   <div class="row" id="gfq"><div class="f"><label for="freq">납입 주기</label><select id="freq"><option value="d">매일</option><option value="w">매주</option><option value="m" selected>매월</option><option value="y">매년</option></select><div class="mu" style="margin-top:4px">매일·매주 납입은 한 달 평균으로 환산해 계산해요 (매일 약 30.4회, 매주 약 4.3회).</div></div></div>
   <div class="row" id="gd">
     <div class="f"><label for="start">시작일</label><input id="start" type="date" min="2000-01-01" max="2100-12-31"></div>
-    <div class="f"><label for="term">기간(개월)</label><input id="term" type="number" inputmode="numeric" min="1"></div>
+    <div class="f"><label for="term">기간(개월)</label><input id="term" type="number" inputmode="numeric" min="1"><div class="mu" id="ht" style="margin-top:4px;display:none"></div></div>
   </div>
   <div class="f" id="gl2"><label style="display:flex;gap:8px;align-items:center;cursor:pointer;color:var(--tx)"><input type="checkbox" id="low" style="width:auto"> 조합원 저율과세 예탁금 (농협·수협·신협·새마을금고 등)</label>
     <div id="lowo" style="display:none;margin-top:8px"><label for="lrate">적용 세율</label><select id="lrate"><option value="1.4">1.4% (농특세만, 일반 조합원)</option><option value="5">5% (고소득 준조합원, 2026년)</option><option value="9">9% (고소득 준조합원, 2027년~)</option></select><div class="mu" style="margin-top:4px">예탁금 합계 3천만 원까지만 적용되고, 초과분은 일반 세율(15.4%)로 계산해요. 저율과세 분리과세 이자는 종합과세 판단에서 빼요. 가입 시기·소득 요건에 따라 달라질 수 있어 실제 적용 여부는 금융기관에 확인하세요.</div></div></div>
   <div class="f" id="gg"><label style="display:flex;gap:8px;align-items:center;cursor:pointer;color:var(--tx)"><input type="checkbox" id="gov" style="width:auto"> 정부 지원금이 붙는 적금 (청년미래적금·청년내일저축계좌 등)</label>
     <div id="govo" style="display:none;margin-top:8px">
       <div class="row" style="margin-bottom:8px"><button class="btn" id="p1">청년미래적금 일반형</button><button class="btn" id="p2">청년미래적금 우대형</button><button class="btn" id="p3">청년내일저축계좌</button></div>
-      <div class="row"><div class="f"><label for="gp">매월 납입액의 정부 기여금(%)</label><input id="gp" type="number" inputmode="decimal" step="0.1"></div><div class="f"><label for="gf">매월 정액 정부 지원(원)</label><input id="gf" class="mon" inputmode="numeric" autocomplete="off" placeholder="예: 3만3천"></div></div>
+      <div class="row"><div class="f"><label for="gp">기여금 비율(%)</label><input id="gp" type="number" inputmode="decimal" step="0.1"><div class="mu" style="margin-top:4px">매월 납입액 대비</div></div><div class="f"><label for="gf">월 정액 지원(원)</label><input id="gf" class="mon" inputmode="numeric" autocomplete="off" placeholder="예: 3만3천"></div></div>
       <label style="display:flex;gap:8px;align-items:center;cursor:pointer;color:var(--tx)"><input type="checkbox" id="notax" style="width:auto"> 이자소득 비과세</label>
       <div class="mu" style="margin-top:6px">정부 지원은 만기에 받는 것으로 보고 만기 금액에만 더해요(지원금에 이자는 붙이지 않은 보수적 계산). 납입 한도·소득 요건·지원 비율은 상품마다 달라서 실제 조건은 직접 확인하세요. 단추 버튼은 참고용 기본값이에요.</div></div></div>
   <div class="row" id="gprod"><div class="f"><label for="prod">투자 상품 (종목·펀드명, 쉼표로 여러 개)</label><input id="prod" list="prodl" autocomplete="off" placeholder="예: 삼성전자, S&amp;P500 ETF"><datalist id="prodl"><option value="국내 주식"><option value="해외 주식"><option value="S&amp;P500 ETF"><option value="나스닥100 ETF"><option value="국내 ETF"><option value="채권형 펀드"><option value="TDF 펀드"><option value="연금저축펀드"><option value="IRP"><option value="금(ETF)"></datalist></div></div>
@@ -351,7 +358,10 @@ function fields(){
  $('ga').style.display=(t==='inv'||t==='sub')?'':'none';$('gl2').style.display=(t==='dep'||t==='sav')?'':'none';$('gg').style.display=t==='sav'?'':'none';
  $('gr').style.display=t==='cash'?'none':'';
  $('la').textContent={dep:'넣은 원금(원)',sav:'납입액(원, 1회당)',inv:'현재 평가금액(원)',sub:'현재 납입 잔액(원)',cash:'금액(원)'}[t];
- $('lr').textContent=t==='inv'?'연 예상 수익률(%)':t==='sav'?'연 이율(%) · 변동금리면 현재 금리, 모르면 비워두세요':'연 이율(%)';document.querySelector('label[for=add]').textContent=t==='sub'?'매월 납입액(원)':'추가 투자금(원, 1회당 · 없으면 비워두세요)';document.querySelector('label[for=term]').textContent=t==='sav'?'기간(개월) · 기간 없이 계속 넣는 적금(주택청약 등)은 비워두세요':'기간(개월)';
+ // 라벨은 짧게 두고, 설명은 입력 칸 아래에 보여 줘요(같은 줄 칸끼리 높이가 어긋나지 않게)
+ $('lr').textContent=t==='inv'?'연 예상 수익률(%)':'연 이율(%)';$('hr').textContent=t==='sav'?'변동금리면 현재 금리, 모르면 비워두세요':'';$('hr').style.display=t==='sav'?'':'none';
+ document.querySelector('label[for=add]').textContent=t==='sub'?'매월 납입액(원)':'추가 투자금(원, 1회당)';
+ $('ht').textContent=t==='sav'?'계속 넣는 적금(주택청약 등)은 비워두세요':'';$('ht').style.display=t==='sav'?'':'none';
 }
 function reset(){edit=null;['name','amt','rate','term','add','bank','bank2'].forEach(function(i){$(i).value=''});bk();$('low').checked=false;$('lrate').value='1.4';$('lowo').style.display='none';$('gov').checked=false;$('gp').value='';$('gf').value='';$('notax').checked=false;$('govo').style.display='none';$('start').value=new Date().toISOString().slice(0,10);$('ft').textContent='자산 추가';$('save').textContent='추가하기';$('prod').value='';$('freq').value='m';$('freqi').value='m';roll=null;$('rollnote').style.display='none';$('cancel').style.display='';fields()}
 

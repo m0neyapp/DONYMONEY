@@ -1,7 +1,7 @@
 // 서비스 워커: 앱 파일을 휴대폰에 보관해 두고, 인터넷이 없어도 앱이 열리게 해요.
 // 자산 데이터는 여기서 다루지 않아요(데이터는 브라우저 저장소에만 있어요).
 // 앱 파일을 고친 뒤 배포할 때는 아래 버전 숫자를 하나 올려 주세요.
-var VERSION = 'asset-manager-v4';
+var VERSION = 'asset-manager-v5';
 var FILES = [
   './',
   './index.html',
@@ -30,7 +30,8 @@ self.addEventListener('fetch', function (e) {
   var key = req.mode === 'navigate' ? './index.html' : req;
   e.respondWith(caches.open(VERSION).then(function (c) {
     return c.match(key, { ignoreSearch: true }).then(function (hit) {
-      var net = fetch(req).then(function (res) {
+      // cache:'no-cache' = 브라우저에 남은 옛 파일 대신 항상 서버에 새 버전이 있는지 물어봐요
+      var net = fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(function (res) {
         if (res && res.ok) c.put(key, res.clone());
         return res;
       }).catch(function () { return hit; });
