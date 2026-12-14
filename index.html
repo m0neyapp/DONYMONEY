@@ -181,6 +181,8 @@ input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px}
 #splash.out{opacity:0;visibility:hidden}
 @keyframes spIn{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#splash img,#splash b,#splash span{animation:none}}
+/* 내 자산 목록: 이름 아래 줄의 은행·이율 정보 */
+.tag2{font-size:13px;color:var(--mu);margin:2px 0 4px}
 /* 자산 구성 비율 도넛 */
 .donut{position:relative;width:180px;height:180px;margin:6px auto 10px}.donut svg{width:100%;height:100%;display:block}
 .dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
@@ -359,7 +361,7 @@ function render(){calcE();
   else if(a.type==='inv'||a.type==='sub')info=(a.prod?'투자 상품 · <b>'+esc(a.prod)+'</b><br>':'')+'연 '+a.rate+'% 가정'+(a.add?' · '+fqTxt(a,a.add,a.addPer)+' 추가':'')+'<br>'+S.yrs+'년 뒤 예상 <b>'+krw(val(a,addM(T,S.yrs*12)))+'</b>';
   else if(a.type==='pen')info=penInfo(a,T);
   var cur=a.type==='sav'?'현재 '+krw(val(a,T)):krw(val(a,T));
-  return'<div class="as"><span class="dot" style="background:'+TY[a.type][1]+'"></span><div class="m"><b>'+esc(a.name||TY[a.type][0])+'</b><span class="tag">'+(a.bank?esc(a.bank)+' · ':'')+(a.type==='pen'&&PK[a.pk]?PK[a.pk][0]:TY[a.type][0])+(a.low?' · 조합 저율 '+a.lrate+'%'+(ES[a.id]<1?' (일부 한도초과)':''):'')+(a.type==='dep'?' · 연 '+a.rate+'% · 원금 '+krw(a.amt):a.type==='sav'?' · 연 '+a.rate+'% · '+fqTxt(a,a.amt,a.per):'')+'</span><div class="mu">'+info+'</div></div><div style="text-align:right"><b>'+cur+'</b><div><button class="sm" data-e="'+a.id+'">수정</button><button class="sm" data-d="'+a.id+'">삭제</button></div></div></div>'})()}).join(''):'<div class="emp">아직 등록된 자산이 없어요. 아래에서 추가해 보세요.</div>';
+  return'<div class="as"><span class="dot" style="background:'+TY[a.type][1]+'"></span><div class="m"><b>'+esc(a.name||TY[a.type][0])+'</b>'+(function(){var p=[];if(a.bank)p.push(esc(a.bank));if(a.type==='pen'&&PK[a.pk])p.push(PK[a.pk][0]);if(a.type==='dep')p.push('연 '+a.rate+'%','원금 '+krw(a.amt));if(a.type==='sav')p.push('연 '+a.rate+'%',fqTxt(a,a.amt,a.per));if(a.low)p.push('조합 저율 '+a.lrate+'%'+(ES[a.id]<1?' (일부 한도초과)':''));return p.length?'<div class="tag2">'+p.join(' · ')+'</div>':''})()+'<div class="mu">'+info+'</div></div><div style="text-align:right"><b>'+cur+'</b><div><button class="sm" data-e="'+a.id+'">수정</button><button class="sm" data-d="'+a.id+'">삭제</button></div></div></div>'})()}).join(''):'<div class="emp">아직 등록된 자산이 없어요. 아래에서 추가해 보세요.</div>';
 }
 
 
