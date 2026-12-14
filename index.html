@@ -226,7 +226,7 @@ input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px}
 <div id="iab" class="iab" role="alert" style="display:none"></div>
 <div id="bkr" class="bkr" role="status" style="display:none"></div>
 <div class="c">
-  <div class="toph"><span class="mu">현재 총자산</span><button type="button" class="eye" id="eye" aria-pressed="false" aria-label="금액 가리기">👁 가리기</button></div>
+  <div class="toph"><span class="mu">현재 총자산</span><button type="button" class="eye" id="eye" aria-pressed="false" aria-label="금액 가리기">💰 가리기</button></div>
   <div class="big" id="now">0원</div>
   <div id="mom"></div>
   <label style="margin-top:12px;display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="tax" style="width:auto"> 예금·적금 이자에 세금(15.4%) 적용</label>
@@ -372,7 +372,7 @@ function renderMom(n0){var T=new Date(),k=mkey(T);S.hist=S.hist||{};
  var y0=Object.keys(S.hist).filter(function(x){return x.slice(0,4)===k.slice(0,4)&&x<k}).sort()[0],yr=(y0&&y0!==prev)?' · 올해 '+(n0-S.hist[y0]>=0?'+':'')+krw(n0-S.hist[y0]):'';
  el.innerHTML='<div class="momc '+(d>=0?'up':'dn')+'"><b>'+lab+'보다 '+(d>=0?'+':'')+krw(d)+' '+(d>0?'↑':d<0?'↓':'')+'</b><span class="mu">'+lab+' '+krw(pv)+yr+'</span></div>'}
 // ── 금액 가리기
-function eyeBtn(){var b=$('eye');b.textContent=S.hide?'👁 보이기':'👁 가리기';b.setAttribute('aria-pressed',S.hide?'true':'false');b.setAttribute('aria-label',S.hide?'금액 보이기':'금액 가리기')}
+function eyeBtn(){var b=$('eye');b.textContent=S.hide?'💰 보이기':'💰 가리기';b.setAttribute('aria-pressed',S.hide?'true':'false');b.setAttribute('aria-label',S.hide?'금액 보이기':'금액 가리기')}
 // ── 중간 기록 축하: 총자산 1천만·3천만·5천만·1억… 돌파, 목표 25·50·75·100% 도달 때 한 번씩
 var MS_T=[1e7,3e7,5e7,1e8,2e8,3e8,5e8,1e9];
 function msNow(){var n=total(new Date()),out=[];MS_T.forEach(function(v){if(n>=v)out.push({k:'t'+v,e:'💰',t:'총자산 '+krwRaw(v)+' 돌파!',m:'차곡차곡 모은 돈이 '+krwRaw(v)+'을 넘었어요. 정말 대단해요!'})});
@@ -473,11 +473,10 @@ function parseM(s){s=String(s||'').replace(/[,\s원]/g,'');var t=0,U={'억':1e8,
 function fmtM(n){n=Math.round(n);if(!(n>0))return'';var e=Math.floor(n/1e8),m=Math.floor(n%1e8/1e4),w=n%1e4,p=[];if(e)p.push(e+'억');if(m)p.push(cm(m)+'만');if(w)p.push(cm(w));return p.join(' ')+'원'}
 function mv(id){return parseM($(id).value)}
 function setM(id,n){$(id).value=n>0?fmtM(n):''}
-function renderSave(){var T=new Date(),L=S.assets.filter(function(a){return !a.done&&a.type==='sav'&&a.amt>0&&new Date(a.start)<=T&&(!(a.term>0)||addM(new Date(a.start),a.term)>T)}),m=L.reduce(function(s,a){return s+a.amt},0),
- tot=S.assets.filter(function(a){return !a.done&&a.type==='sav'&&a.amt>0&&a.start}).reduce(function(s,a){return s+a.amt*paidN(a,T)},0),P=PETS[S.pet]||PETS.cat,el=$('sbox');
+function renderSave(){var T=new Date(),L=S.assets.filter(function(a){return !a.done&&a.type==='sav'&&a.amt>0&&new Date(a.start)<=T&&(!(a.term>0)||addM(new Date(a.start),a.term)>T)}),m=L.reduce(function(s,a){return s+a.amt},0),P=PETS[S.pet]||PETS.cat,el=$('sbox');
  if(!m){el.innerHTML='<div class="sv"><div style="font-size:26px">'+P.e+'</div><b>이번 달 적금 납입은 아직 없어요</b><div class="mu">적금을 시작하면 매달 모으는 금액이 여기에 나타나요 '+P.g+'</div></div>';return}
  var msg=m>=2e6?'월급쟁이 부자 루틴 완성! 정말 대단해요':m>=1e6?'꾸준함이 최고의 재테크예요':m>=5e5?'멋진 저축 습관이에요':m>=1e5?'작은 걸음이 큰 자산이 돼요':'시작이 반이에요, 잘하고 있어요';
- el.innerHTML='<div class="sv"><div class="mu">'+P.e+' 이번 달에도 나는</div><div class="big">'+krw(m)+'</div><div style="font-weight:600;margin:2px 0">매달 적금으로 차곡차곡 모으고 있어요! '+P.g+'</div><div class="mu">'+L.length+'개 적금 · 1년이면 '+krw(m*12)+(tot>0?' · 지금까지 납입 '+krw(tot):'')+'<br>'+msg+' 👏'+(L.some(function(a){return a.freq&&a.freq!=='m'})?'<br>※ 매일·매주 납입은 월 평균으로 환산했어요':'')+'</div></div>'}
+ el.innerHTML='<div class="sv"><div class="mu">'+P.e+' 이번 달에도 나는</div><div class="big">'+krw(m)+'</div><div style="font-weight:600;margin:2px 0">매달 적금으로 차곡차곡 모으고 있어요! '+P.g+'</div><div class="mu">1년이면 <b>'+krw(m*12)+'</b><br>'+msg+' 👏'+(L.some(function(a){return a.freq&&a.freq!=='m'})?'<br>※ 매일·매주 납입은 월 평균으로 환산했어요':'')+'</div></div>'}
 // (예전 1·3·5·10년 후 카드는 사용자 요청으로 없앴어요. 기간 선택은 맨 위 카드의 1년·3년… 버튼으로 해요)
 function renderYears(){}
 function sk(n){return n>=1e8?(n/1e8).toFixed(1).replace('.0','')+'억':Math.round(n/1e4).toLocaleString('ko-KR')+'만'}
