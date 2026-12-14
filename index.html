@@ -207,11 +207,6 @@ input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px}
 .chki .cn{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;margin-bottom:6px}.chki .cn small{font-weight:500;color:var(--mu);font-size:12px;margin-left:auto}
 .chki .cd{width:10px;height:10px;border-radius:50%;flex:none}
 .chki .cv{font-size:12px;color:var(--mu);margin-top:4px}.chki .cv b{color:var(--ac)}
-/* 상품으로 빠르게 채우기 */
-.pre{margin-bottom:14px}.pre .chps{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.pre .chps button{border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer}
-.pre .chps button.on{background:var(--ac);border-color:var(--ac);color:var(--onac);font-weight:600}
-.pre .ph{font-size:12px;color:var(--mu);margin-top:6px}
 /* 내 자산 목록: 이름 아래 줄의 은행·이율 정보 */
 .tag2{font-size:13px;color:var(--mu);margin:2px 0 4px}
 .matx{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;background:var(--ac2);border-radius:10px;padding:8px 10px;margin:6px 0 2px;color:var(--tx)}
@@ -306,10 +301,8 @@ input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px}
 
 <div class="c">
   <h2 id="ft">자산 추가</h2>
-  <div class="mu" id="rollnote" style="display:none;margin-bottom:10px"></div>
-  <div class="pre" id="pre"><label>상품으로 빠르게 채우기</label><div class="chps" id="prel"></div><div class="ph">종류·기간·지원 조건을 미리 채워 드려요. 금액(과 금리)만 넣으면 돼요. 참고용 기본값이라 실제 가입 조건과 다르면 고쳐 주세요.</div></div>
-  <div class="row">
-    <div class="f"><label for="type">종류</label><select id="type"><option value="dep">예금</option><option value="sav">적금</option><option value="inv">주식·펀드</option><option value="pen">ISA·연금</option><option value="cash">현금·기타</option></select></div>
+  <div class="mu" id="rollnote" style="display:none;margin-bottom:10px"></div>  <div class="row">
+    <div class="f"><label for="type">종류</label><select id="type"><option value="dep">예금</option><optgroup label="적금"><option value="sav">적금</option><option value="x1">청년미래적금 일반형</option><option value="x2">청년미래적금 우대형</option><option value="x3">주택청약종합저축</option></optgroup><option value="inv">주식·펀드</option><optgroup label="ISA·연금"><option value="x4">ISA</option><option value="x5">연금저축</option><option value="x6">IRP</option><option value="pen">ISA·연금 (기타)</option></optgroup><optgroup label="현금·기타"><option value="cash">현금·기타</option><option value="x7">파킹통장</option><option value="x8">비상금</option></optgroup></select><div class="mu" id="preh" style="margin-top:4px;display:none">조건을 미리 채웠어요 (참고용, 다르면 고쳐 주세요)</div></div>
     <div class="f"><label for="name">이름</label><input id="name" placeholder="예: 정기예금, 비상금 적금"></div>
   </div>
   <div class="row">
@@ -601,8 +594,12 @@ $('gbox').addEventListener('click',function(e){var t=e.target;
 function getBank(){var v=$('bank').value;return v==='__o'?$('bank2').value.trim():v}
 function bk(){$('gbo').style.display=$('bank').value==='__o'?'':'none'}
 function setBank(b){var has=Array.prototype.some.call($('bank').options,function(o){return o.value===b||o.text===b});$('bank').value=!b?'':has?b:'__o';$('bank2').value=(b&&!has)?b:'';bk()}
+// '종류' 목록에는 상품(청년미래적금, ISA 등)도 들어 있어요. 상품을 고르면 실제 종류는 그 상품의 종류예요
+var PRES={x1:{t:'sav',n:'청년미래적금',term:36,gp:6},x2:{t:'sav',n:'청년미래적금',term:36,gp:12},x3:{t:'sav',n:'주택청약종합저축'},
+ x4:{t:'pen',n:'ISA',pk:'isa'},x5:{t:'pen',n:'연금저축',pk:'pension'},x6:{t:'pen',n:'IRP',pk:'irp'},x7:{t:'cash',n:'파킹통장'},x8:{t:'cash',n:'비상금'}};
+function tval(){var v=$('type').value;return PRES[v]?PRES[v].t:v}
 function fields(){
- var t=$('type').value;
+ var t=tval();$('preh').style.display=PRES[$('type').value]?'':'none';
  $('gd').style.display=(t==='dep'||t==='sav')?'':'none';$('gfq').style.display=t==='sav'?'':'none';$('gprod').style.display=(t==='inv'||t==='pen')?'':'none';
  $('gpen').style.display=t==='pen'?'':'none';
  $('ga').style.display=(t==='inv'||t==='pen'||t==='sub')?'':'none';$('gl2').style.display=(t==='dep'||t==='sav')?'':'none';$('gg').style.display=t==='sav'?'':'none';
@@ -614,17 +611,13 @@ function fields(){
  document.querySelector('label[for=freqi]').textContent=t==='pen'?'추가 납입 주기':'추가 투자 주기';
  $('ht').textContent=t==='sav'?'계속 넣는 적금(주택청약 등)은 비워두세요':'';$('ht').style.display=t==='sav'?'':'none';
 }
-function reset(){edit=null;['name','amt','rate','term','add','bank','bank2'].forEach(function(i){$(i).value=''});bk();$('low').checked=false;$('lrate').value='1.4';$('lowo').style.display='none';$('gov').checked=false;$('gp').value='';$('gf').value='';$('notax').checked=false;$('govo').style.display='none';$('start').value=new Date().toISOString().slice(0,10);$('ft').textContent='자산 추가';$('save').textContent='추가하기';$('prod').value='';$('pkind').value='isa';$('pstart').value='';$('freq').value='m';$('freqi').value='m';roll=null;$('rollnote').style.display='none';$('cancel').style.display='';$('pre').style.display='';[].forEach.call($('prel').children,function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});fields()}
+function reset(){edit=null;['name','amt','rate','term','add','bank','bank2'].forEach(function(i){$(i).value=''});bk();$('low').checked=false;$('lrate').value='1.4';$('lowo').style.display='none';$('gov').checked=false;$('gp').value='';$('gf').value='';$('notax').checked=false;$('govo').style.display='none';$('start').value=new Date().toISOString().slice(0,10);$('ft').textContent='자산 추가';$('save').textContent='추가하기';$('prod').value='';$('pkind').value='isa';$('pstart').value='';$('freq').value='m';$('freqi').value='m';roll=null;$('rollnote').style.display='none';$('cancel').style.display='';if(PRES[$('type').value])$('type').value=PRES[$('type').value].t;fields()}
 
-// 상품으로 빠르게 채우기: 고르면 종류·이름·기간·정부 지원 등 복잡한 칸을 미리 채워요(금리는 상품마다 달라서 비워 둬요)
-var PRES=[{l:'정기예금',t:'dep',n:'정기예금',term:12},{l:'적금',t:'sav',n:'적금',term:12},{l:'청년미래적금 일반형',t:'sav',n:'청년미래적금',term:36,gp:6},{l:'청년미래적금 우대형',t:'sav',n:'청년미래적금',term:36,gp:12},{l:'주택청약',t:'sav',n:'주택청약종합저축'},
- {l:'주식 계좌',t:'inv',n:'주식 계좌'},{l:'ISA',t:'pen',n:'ISA',pk:'isa'},{l:'연금저축',t:'pen',n:'연금저축',pk:'pension'},{l:'IRP',t:'pen',n:'IRP',pk:'irp'},{l:'파킹통장',t:'cash',n:'파킹통장'},{l:'비상금',t:'cash',n:'비상금'}];
-$('prel').innerHTML=PRES.map(function(p,i){return'<button type="button" data-pi="'+i+'" aria-pressed="false">'+p.l+'</button>'}).join('');
-$('prel').onclick=function(e){var b=e.target.closest('[data-pi]');if(!b)return;var p=PRES[b.dataset.pi];reset();
- $('type').value=p.t;fields();$('name').value=p.n;if(p.term)$('term').value=p.term;if(p.pk)$('pkind').value=p.pk;
- if(p.gp){$('gov').checked=true;$('govo').style.display='';$('gp').value=p.gp;$('notax').checked=true}
- [].forEach.call($('prel').children,function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});$('amt').focus()};
-$('type').onchange=fields;$('bank').onchange=bk;$('low').onchange=function(){$('lowo').style.display=this.checked?'':'none'};
+// 상품을 고르면 이름·기간·정부 지원 등 복잡한 칸을 미리 채워요(금리·금액은 그대로 둬요)
+$('type').onchange=function(){var p=PRES[this.value],nm=$('name').value;fields();
+ if(!p){if(Object.keys(PRES).some(function(k){return PRES[k].n===nm}))$('name').value='';return}
+ $('name').value=p.n;if(p.t==='sav')$('term').value=p.term||'';if(p.pk)$('pkind').value=p.pk;
+ if(p.t==='sav'){$('gov').checked=!!p.gp;$('govo').style.display=p.gp?'':'none';$('gp').value=p.gp||'';$('gf').value='';$('notax').checked=!!p.gp}};$('bank').onchange=bk;$('low').onchange=function(){$('lowo').style.display=this.checked?'':'none'};
 $('start').onchange=function(){this.style.borderColor='';document.querySelector('label[for=start]').textContent='시작일'};
 $('gov').onchange=function(){$('govo').style.display=this.checked?'':'none'};
 $('p1').onclick=function(){$('gp').value=6;$('gf').value='';$('notax').checked=true;if(!$('term').value)$('term').value=36};
@@ -633,7 +626,7 @@ $('p3').onclick=function(){setM('gf',300000);$('gp').value=''};
 $('tax').onchange=function(){S.tax=this.checked;save();render()};
 $('eye').onclick=function(){S.hide=!S.hide;save();render()};
 $('save').onclick=function(){
- var t=$('type').value,a={id:edit||Date.now(),type:t,name:$('name').value.trim(),amt:mv('amt'),rate:+$('rate').value||0,start:$('start').value,term:+$('term').value,add:mv('add'),bank:getBank(),low:$('low').checked&&(t==='dep'||t==='sav'),lrate:+$('lrate').value,gp:(t==='sav'&&$('gov').checked)?(+$('gp').value||0):0,gf:(t==='sav'&&$('gov').checked)?mv('gf'):0,notax:t==='sav'&&$('gov').checked&&$('notax').checked};applyFreq(a,t);a.prod=(t==='inv'||t==='pen')?$('prod').value.trim():'';
+ var t=tval(),a={id:edit||Date.now(),type:t,name:$('name').value.trim(),amt:mv('amt'),rate:+$('rate').value||0,start:$('start').value,term:+$('term').value,add:mv('add'),bank:getBank(),low:$('low').checked&&(t==='dep'||t==='sav'),lrate:+$('lrate').value,gp:(t==='sav'&&$('gov').checked)?(+$('gp').value||0):0,gf:(t==='sav'&&$('gov').checked)?mv('gf'):0,notax:t==='sav'&&$('gov').checked&&$('notax').checked};applyFreq(a,t);a.prod=(t==='inv'||t==='pen')?$('prod').value.trim():'';
  if(t==='pen'){a.pk=$('pkind').value;a.ps=$('pstart').value;a.start='';a.term=0}
  if(t==='inv'||t==='pen'||t==='cash')a.upd=todayKey();
  if(!(a.amt>0)){alert&&0;$('amt').focus();$('amt').style.borderColor='#d33';return}
@@ -651,7 +644,7 @@ $('list').onclick=function(e){var gb=e.target.closest('.gh');if(gb){var t=gb.dat
  var d=e.target.dataset;
  if(d.k){var a0=S.assets.filter(function(o){return o.id==d.k})[0];if(a0){a0.done=true;a0.doneAt=new Date().toISOString().slice(0,10);save();render();cele(a0)}return}
  if(d.d){S.assets=S.assets.filter(function(a){return a.id!=d.d});save();render()}
- if(d.e){var a=S.assets.filter(function(o){return o.id==d.e})[0];if(!a)return;edit=a.id;$('type').value=a.type;fields();$('name').value=a.name;setM('amt',a.per||a.amt);$('prod').value=a.prod||'';$('pkind').value=a.pk||'isa';$('pstart').value=a.ps||'';$('freq').value=a.freq||'m';$('freqi').value=a.freq||'m';$('rate').value=a.rate;$('start').value=a.start||'';$('term').value=a.term||'';setM('add',a.addPer||a.add);setBank(a.bank||'');$('low').checked=!!a.low;$('lrate').value=a.lrate||1.4;$('lowo').style.display=a.low?'':'none';$('gov').checked=!!(a.gp||a.gf||a.notax);$('gp').value=a.gp||'';setM('gf',a.gf);$('notax').checked=!!a.notax;$('govo').style.display=$('gov').checked?'':'none';$('pre').style.display='none';$('ft').textContent='자산 수정';$('save').textContent='수정 저장';$('cancel').style.display='';showTab('add');$('ft').scrollIntoView({behavior:'smooth'})}};
+ if(d.e){var a=S.assets.filter(function(o){return o.id==d.e})[0];if(!a)return;edit=a.id;$('type').value=a.type;fields();$('name').value=a.name;setM('amt',a.per||a.amt);$('prod').value=a.prod||'';$('pkind').value=a.pk||'isa';$('pstart').value=a.ps||'';$('freq').value=a.freq||'m';$('freqi').value=a.freq||'m';$('rate').value=a.rate;$('start').value=a.start||'';$('term').value=a.term||'';setM('add',a.addPer||a.add);setBank(a.bank||'');$('low').checked=!!a.low;$('lrate').value=a.lrate||1.4;$('lowo').style.display=a.low?'':'none';$('gov').checked=!!(a.gp||a.gf||a.notax);$('gp').value=a.gp||'';setM('gf',a.gf);$('notax').checked=!!a.notax;$('govo').style.display=$('gov').checked?'':'none';$('ft').textContent='자산 수정';$('save').textContent='수정 저장';$('cancel').style.display='';showTab('add');$('ft').scrollIntoView({behavior:'smooth'})}};
 $('clr').onclick=function(){if(S.assets.length&&!this.dataset.c){this.dataset.c=1;this.textContent='한 번 더 누르면 모두 삭제돼요';var b=this;setTimeout(function(){delete b.dataset.c;b.textContent='전체 지우기'},3000);return}
  BAK=JSON.stringify(S.assets);try{localStorage.setItem('assets-v1-bak',BAK)}catch(e){}S.assets=[];save();render();this.textContent='전체 지우기';delete this.dataset.c;$('undo').style.display=BAK==='[]'?'none':'';};
 $('gsave').onclick=function(){var a=mv('gamt'),d=$('gdate').value;if(!(a>0)){$('gamt').focus();return}if(!d){$('gdate').focus();return}var yy=+d.split('-')[0];if(yy<2000||yy>2100){$('gdate').style.borderColor='#d33';$('gdate').focus();return}$('gdate').style.borderColor='';S.goal={amt:a,date:d};msMark();gedit=false;save();renderGoal();gview();$('gcard').scrollIntoView({behavior:'smooth',block:'start'})};
