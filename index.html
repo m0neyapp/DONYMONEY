@@ -191,7 +191,11 @@ input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px}
 /* 백업 알림 */
 .bkr{display:flex;flex-direction:column;gap:10px;background:var(--ac2);border-radius:16px;padding:14px 16px;margin-bottom:12px;font-size:14px}
 .bkrb{display:flex;gap:8px}.bkrb .btn{flex:1;min-height:40px;font-size:14px}.bkrb .btn.p{min-height:40px;font-size:14px;border-radius:10px}
-.bkrb .btn:not(.p){background:var(--card)}.bkr.offtab{display:none!important}
+.bkrb .btn:not(.p){background:var(--card)}
+.iab{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1.5px solid var(--ac);border-radius:16px;padding:14px 16px;margin-bottom:12px;font-size:14px}
+.iab .bkrb a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--onac)}
+.iab .bkrb .btn:not(.p){background:var(--nw)}
+.iab .bkrb .btn{white-space:nowrap;padding:0 8px;flex:1 1 auto}.iab .bkrb .btn.p{flex:2 1 auto}.bkr.offtab{display:none!important}
 /* 내 자산 목록: 이름 아래 줄의 은행·이율 정보 */
 .tag2{font-size:13px;color:var(--mu);margin:2px 0 4px}
 .csub>div{padding:1px 0}.cmd{display:inline-block;font-size:11px;font-weight:600;color:var(--ac);background:var(--ac2);border-radius:4px;padding:0 5px;margin-left:2px}
@@ -213,6 +217,7 @@ input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px}
 <div class="w">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h1>내 자산 관리</h1><button class="btn" id="inst" style="display:none;margin-bottom:12px">📲 앱으로 설치</button></div>
 
+<div id="iab" class="iab" role="alert" style="display:none"></div>
 <div id="bkr" class="bkr" role="status" style="display:none"></div>
 <div class="c">
   <div class="toph"><span class="mu">현재 총자산</span><button type="button" class="eye" id="eye" aria-pressed="false" aria-label="금액 가리기">👁 가리기</button></div>
@@ -698,6 +703,18 @@ function iosGuide(){var o=document.createElement('div');o.className='cel';o.id='
 $('inst').onclick=function(){if(IOS&&!instEv){iosGuide();return}if(!instEv)return;instEv.prompt();instEv.userChoice.then(function(){instEv=null;$('inst').style.display='none'})};
 window.addEventListener('appinstalled',function(){instEv=null;$('inst').style.display='none'});
 checkMat();setInterval(checkMat,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checkMat()});
+// 카카오톡·인스타그램 등 "앱 안의 브라우저"로 열렸을 때: 여기선 앱 설치가 안 되고 데이터도 따로 저장되니 크롬·사파리로 열도록 안내해요
+(function(){var ua=navigator.userAgent||'',m=ua.match(/KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(inapp|Line\/|DaumApps|everytimeApp|Twitter|SamsungBrowser.*CrossApp/i);if(!m)return;
+ var kakao=/KAKAOTALK/i.test(ua),and=/Android/i.test(ua),url=location.href.split('#')[0],el=$('iab'),app=kakao?'카카오톡':/Instagram/i.test(ua)?'인스타그램':/FBAN|FBAV/i.test(ua)?'페이스북':/NAVER/i.test(ua)?'네이버 앱':/Line\//i.test(ua)?'라인':'다른 앱',
+  br=and?'크롬이나 삼성 인터넷으':'사파리',bl=and?(kakao?'브라우저로 열기':'크롬으로 열기'):'사파리로 열기',go=null;
+ if(kakao)go='kakaotalk://web/openExternal?url='+encodeURIComponent(url);
+ else if(and)go='intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end';
+ el.innerHTML='<div><b>📲 '+app+' 안에서 열렸어요</b><div class="mu">여기서는 <b>앱 설치가 안 되고</b>, 입력한 기록도 따로 저장돼요. <b>'+br+'</b>로 열어서 사용해 주세요.</div>'+
+  (go?'':'<div class="mu" style="margin-top:4px">오른쪽 아래(또는 위) <b>⋯ 메뉴 → "'+(and?'다른 브라우저로 열기':'Safari로 열기')+'"</b>를 눌러 주세요.</div>')+'</div>'+
+  '<div class="bkrb">'+(go?'<a class="btn p" id="iabgo" href="'+esc(go)+'">'+bl+'</a>':'')+'<button type="button" class="btn" id="iabcp">주소 복사</button><button type="button" class="btn" id="iabx" aria-label="안내 닫기">닫기</button></div>';
+ el.style.display='';
+ $('iabcp').onclick=function(){var b=this,ok=function(){b.textContent='복사됐어요 ✓'};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(ok,function(){prompt('이 주소를 복사해 주세요',url)})}else{prompt('이 주소를 복사해 주세요',url)}};
+ $('iabx').onclick=function(){el.style.display='none'}})();
 // 시작 화면 닫기: 1.3초 뒤 스르륵 사라지고, 누르면 바로 닫혀요
 (function(){var sp=$('splash');if(!sp)return;var done=false;
  function hide(){if(done)return;done=true;sp.classList.add('out');setTimeout(function(){sp.remove()},450)}
