@@ -1,7 +1,7 @@
 // 서비스 워커: 앱 파일을 휴대폰에 보관해 두고, 인터넷이 없어도 앱이 열리게 해요.
 // 자산 데이터는 여기서 다루지 않아요(데이터는 브라우저 저장소에만 있어요).
 // 앱 파일을 고친 뒤 배포할 때는 아래 버전 숫자를 하나 올려 주세요.
-var VERSION = 'asset-manager-v30';
+var VERSION = 'asset-manager-v39';
 var FILES = [
   './',
   './index.html',
@@ -10,7 +10,8 @@ var FILES = [
   './icon-512.png',
   './icon-maskable-512.png',
   './apple-touch-icon.png',
-  './favicon-32.png'
+  './favicon-32.png',
+  './pretendard.woff2'
 ];
 
 self.addEventListener('install', function (e) {
