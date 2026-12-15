@@ -8,6 +8,7 @@
 <title>내 자산 관리</title>
 <meta name="claude:search" content="예금, 적금, 주식, 현금을 입력하면 현재 총자산과 만기일, 몇 년 뒤 예상 자산을 계산해 주는 개인 자산관리 페이지입니다. 연도별 자산 변화를 막대그래프로 보여주며, 입력한 내용은 이 브라우저에 저장됩니다. 가계부, 재테크 계산기와 비슷합니다.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preload" href="pretendard.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#bf4b33" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1c1412" media="(prefers-color-scheme: dark)">
@@ -20,18 +21,18 @@
 <style>
 /* 글꼴: Pretendard(SIL OFL)를 앱 안에 넣어 어느 기기에서나 같은 모양으로 보여요. 자주 쓰는 한글 2,350자 + 앱 글자만 담아 가볍게 했어요 */
 @font-face{font-family:"Pretendard";src:url("pretendard.woff2") format("woff2");font-weight:45 920;font-display:swap}
-:root{--bg:#fbf3ee;--card:#fffaf6;--tx:#2b1f1c;--mu:#6c5a53;--bd:#ecdcd2;--ac:#bf4b33;--ac2:#fbe7df;--onac:#fff;--dg:#a3162c;--dg2:#fbe4e7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1412;--card:#261b18;--tx:#f5ebe6;--mu:#b39a90;--bd:#3b2b26;--ac:#f0876c;--ac2:#3a231d;--onac:#2a110b;--dg:#ff7a8e;--dg2:#3d1a20}}
-:root[data-theme="dark"]{--bg:#1c1412;--card:#261b18;--tx:#f5ebe6;--mu:#b39a90;--bd:#3b2b26;--ac:#f0876c;--ac2:#3a231d;--onac:#2a110b;--dg:#ff7a8e;--dg2:#3d1a20}
+:root{--bg:#fbf3ee;--card:#fffaf6;--tx:#2b1f1c;--mu:#6c5a53;--bd:#ecdcd2;--ac:#bf4b33;--ac2:#fbe7df;--onac:#fff;--dg:#a3162c;--dg2:#fbe4e7;--act:#a23a24;--mut:#5f4d46;--up:#a23a24;--fc:#2b1f1c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1412;--card:#261b18;--tx:#f5ebe6;--mu:#b39a90;--bd:#3b2b26;--ac:#f0876c;--ac2:#3a231d;--onac:#2a110b;--dg:#ff7a8e;--dg2:#3d1a20;--act:#f0876c;--mut:#b39a90;--up:#f0876c;--fc:#f5ebe6}}
+:root[data-theme="dark"]{--bg:#1c1412;--card:#261b18;--tx:#f5ebe6;--mu:#b39a90;--bd:#3b2b26;--ac:#f0876c;--ac2:#3a231d;--onac:#2a110b;--dg:#ff7a8e;--dg2:#3d1a20;--act:#f0876c;--mut:#b39a90;--up:#f0876c;--fc:#f5ebe6}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.5}
 .w{max-width:760px;margin:0 auto;padding:20px 16px 48px}
-h1{font-size:18px;margin:4px 0 16px}
-h2{font-size:16px;margin:0 0 10px}
+h1{font-size:1.125rem;margin:4px 0 16px}
+h2{font-size:1rem;margin:0 0 10px}
 .c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px}
-.big{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
-.mu{color:var(--mu);font-size:14px}
+.big{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.mu{color:var(--mu);font-size:.875rem}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .row>*{flex:1 1 140px;min-width:0}
 .gain{color:var(--ac);font-weight:600}
@@ -42,7 +43,7 @@ button,select,input{font:inherit;color:inherit}
 .btn.p{font-weight:600}
 input,select{width:100%;border:1px solid var(--bd);background:var(--bg);border-radius:8px;padding:9px 10px}
 /* 아이폰 Safari: 날짜·숫자 칸이 정해진 폭보다 넓게 그려져 옆 칸을 침범하는 문제 방지 */
-input,select{min-width:0;max-width:100%;display:block;font-size:16px}
+input,select{min-width:0;max-width:100%;display:block;font-size:1rem}
 input:not([type=checkbox]),select{height:44px}
 input[type=date]{-webkit-appearance:none;appearance:none;text-align:left;line-height:normal}
 input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
@@ -50,70 +51,69 @@ input[type=date]::-webkit-datetime-edit{padding:0}
 .f{min-width:0}
 .gex{background:var(--ac2);border:1px solid var(--bd);border-radius:12px;padding:4px 14px;margin-top:12px}
 .gex>.mu:last-child{margin-bottom:10px}
-.gxh{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;background:none;border:0;padding:8px 0;font-weight:700;font-size:16px;text-align:left;cursor:pointer;color:var(--tx)}
-.gxa{font-size:12px;color:var(--mu);flex:none}
+.gxh{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;background:none;border:0;padding:8px 0;font-weight:700;font-size:1rem;text-align:left;cursor:pointer;color:var(--tx)}
+.gxa{font-size:.75rem;color:var(--mu);flex:none}
 .cmp{margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)}.cmp:empty{display:none}
-.cmph{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
-.seg{display:flex;gap:4px}.seg button{flex:1;border:1px solid var(--bd);background:var(--card);border-radius:8px;padding:6px 0;font-size:14px;cursor:pointer;white-space:nowrap}.seg button.on{background:var(--ac);border-color:var(--ac);color:var(--onac);font-weight:600}
-.cbar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--bd);margin-bottom:8px}.cbar i{display:block;height:100%}.cbar i+i{border-left:2px solid var(--card)}
-.crow{display:flex;align-items:center;gap:8px;padding:7px 0 2px;font-size:14px}.cdot{width:10px;height:10px;border-radius:3px;flex:none}.cn{flex:1;min-width:0}.crow b{min-width:52px;text-align:right}
-.csub{padding:0 0 4px 18px;font-size:12px}
-.tcat{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}.tcat button{border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:5px 12px;font-size:14px;cursor:pointer}.tcat button.on{background:var(--ac);border-color:var(--ac);color:var(--onac)}
+.cmph{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}.cmph .mu{font-size:.75rem}
+.seg{display:flex;gap:4px}.seg button{flex:1;border:1px solid var(--bd);background:var(--card);border-radius:8px;padding:6px 0;font-size:.875rem;cursor:pointer;white-space:nowrap}.seg button.on{background:var(--ac);border-color:var(--ac);color:var(--onac);font-weight:600}
+.crow{display:flex;align-items:center;gap:8px;padding:7px 0 2px;font-size:.875rem}.cdot{width:10px;height:10px;border-radius:3px;flex:none}.cn{flex:1;min-width:0}.crow b{min-width:52px;text-align:right}
+.csub{padding:0 0 4px 18px;font-size:.75rem}
+.tcat{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}.tcat button{border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:5px 12px;font-size:.875rem;cursor:pointer}.tcat button.on{background:var(--ac);border-color:var(--ac);color:var(--onac)}
 .tip{border-top:1px solid var(--bd)}.tip:first-child{border-top:0}
-.tip summary{list-style:none;cursor:pointer;padding:13px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;font-size:16px}
-.tip summary::-webkit-details-marker{display:none}.tip summary::after{content:'▼';font-size:12px;color:var(--mu);flex:none}.tip[open] summary::after{content:'▲'}
-.tg{display:inline-block;font-size:12px;font-weight:600;color:var(--ac);background:var(--ac2);border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:1px}
-.tb{padding:0 0 14px;font-size:14px;line-height:1.7}.tb p{margin:0 0 8px}.tb ul{margin:0 0 8px;padding-left:18px}
-.gex .yb{margin:8px 0 4px;flex-wrap:nowrap}.gex .yb button{flex:1;padding:6px 2px;font-size:14px;white-space:nowrap}
+.tip summary{list-style:none;cursor:pointer;padding:13px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;font-size:1rem}
+.tip summary::-webkit-details-marker{display:none}.tip summary::after{content:'▼';font-size:.75rem;color:var(--mu);flex:none}.tip[open] summary::after{content:'▲'}
+.tg{display:inline-block;font-size:.75rem;font-weight:600;color:var(--ac);background:var(--ac2);border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.tb{padding:0 0 14px;font-size:.875rem;line-height:1.7}.tb p{margin:0 0 8px}.tb ul{margin:0 0 8px;padding-left:18px}
+.gex .yb{margin:8px 0 4px;flex-wrap:nowrap}.gex .yb button{flex:1;padding:6px 2px;font-size:.875rem;white-space:nowrap}
 .gx{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--bd)}.gx:first-of-type{border-top:0}
-.gx .m{flex:1;min-width:0}.gx b{font-size:16px}.gx .btn{padding:6px 10px;font-size:14px;white-space:nowrap;flex:none}
-label{display:block;font-size:14px;color:var(--mu);margin:0 0 4px}
+.gx .m{flex:1;min-width:0}.gx b{font-size:1rem}.gx .btn{padding:6px 10px;font-size:.875rem;white-space:nowrap;flex:none}
+label{display:block;font-size:.875rem;color:var(--mu);margin:0 0 4px}
 .f{margin-bottom:10px}
 .as{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--bd)}
 .as:first-of-type{border-top:0}
 .dot{width:10px;height:10px;border-radius:50%;margin-top:7px;flex:none}
 .as .m{flex:1;min-width:0}
-.as b{font-size:16px}
-.tag{font-size:12px;color:var(--mu);margin-left:6px}
-.sm{background:none;border:0;color:var(--mu);cursor:pointer;padding:2px 6px;font-size:14px}
+.as b{font-size:1rem}
+.tag{font-size:.75rem;color:var(--mu);margin-left:6px}
+.sm{background:none;border:0;color:var(--mu);cursor:pointer;padding:2px 6px;font-size:.875rem}
 .sm:hover{color:var(--tx)}
 .chart{overflow-x:auto}
-.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mu);margin-top:6px}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:.75rem;color:var(--mu);margin-top:6px}
 .leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
 .emp{text-align:center;padding:24px 8px;color:var(--mu)}
-.gl{margin-top:10px;font-size:14px}.gl div{padding:5px 0;border-top:1px solid var(--bd)}.gl div:first-child{border-top:0}.gl span{color:var(--mu)}.bad{color:var(--dg);font-weight:600}.bar{height:6px;background:var(--bd);border-radius:3px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ac)}
-.ck{display:inline-flex;gap:5px;align-items:center;font-size:12px;color:var(--mu);cursor:pointer;margin:0 6px 0 0}.ck input{width:auto}
+.gl{margin-top:10px;font-size:.875rem}.gl div{padding:5px 0;border-top:1px solid var(--bd)}.gl div:first-child{border-top:0}.gl span{color:var(--mu)}.bad{color:var(--dg);font-weight:600}.bar{height:6px;background:var(--bd);border-radius:3px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ac)}
+.ck{display:inline-flex;gap:5px;align-items:center;font-size:.75rem;color:var(--mu);cursor:pointer;margin:0 6px 0 0}.ck input{width:auto}
 .gh{display:flex;align-items:center;gap:10px;width:100%;background:var(--nw);border:0;border-radius:14px;padding:14px;margin:8px 0 0;color:var(--tx);font:inherit;text-align:left;cursor:pointer}
- .gh .ghx{font-size:12px;color:var(--mu);font-weight:500;white-space:nowrap}
- .gh .cdot{width:10px;height:10px;border-radius:50%;flex:none}.gh .ghn{flex:1;font-weight:700;font-size:16px}.gh small{font-weight:500;color:var(--mu);font-size:12px;margin-left:4px}.gh b{font-size:16px}.gh i{font-style:normal;font-size:12px;color:var(--mu);width:14px;text-align:center}
+ .gh .ghx{font-size:.75rem;color:var(--mu);font-weight:500;white-space:nowrap}
+ .gh .cdot{width:10px;height:10px;border-radius:50%;flex:none}.gh .ghn{flex:1;font-weight:700;font-size:1rem}.gh small{font-weight:500;color:var(--mu);font-size:.75rem;margin-left:4px}.gh b{font-size:1rem}.gh i{font-style:normal;font-size:.75rem;color:var(--mu);width:14px;text-align:center}
  .as[hidden]{display:none!important}#list>.gh:first-child{margin-top:0}.gh+.as{border-top:0}
-.sv{background:var(--ac2);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px;text-align:center}.sv .big{font-size:24px;color:var(--ac)}
-.pets{display:flex;flex-wrap:wrap;gap:6px}.pc{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;flex:1 1 74px}.pc span{font-size:18px;line-height:1.3;white-space:nowrap}.pc small{font-size:12px;color:var(--mu)}.pc.on{border-color:var(--ac);background:var(--ac2)}
+.sv{background:var(--ac2);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px;text-align:center}.sv .big{font-size:1.5rem;color:var(--ac)}
+.pets{display:flex;flex-wrap:wrap;gap:6px}.pc{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;flex:1 1 74px}.pc span{font-size:1.125rem;line-height:1.3;white-space:nowrap}.pc small{font-size:.75rem;color:var(--mu)}.pc.on{border-color:var(--ac);background:var(--ac2)}
 #grow label,#grow input{max-width:100%}
 .w{padding-bottom:100px}
 #tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:760px;display:flex;gap:4px;background:var(--card);border:1px solid var(--bd);border-bottom:0;border-radius:14px 14px 0 0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:20}
-#tabs button{flex:1;border:0;background:none;padding:6px 2px;border-radius:10px;font-size:12px;color:var(--mu);cursor:pointer;display:flex;flex-direction:column;gap:2px;align-items:center}
-#tabs button span{font-size:18px;line-height:1}
+#tabs button{flex:1;border:0;background:none;padding:6px 2px;border-radius:10px;font-size:.75rem;color:var(--mu);cursor:pointer;display:flex;flex-direction:column;gap:2px;align-items:center}
+#tabs button span{font-size:1.125rem;line-height:1}
 #tabs button.on{color:var(--ac);font-weight:700;background:var(--ac2)}
 .yc{flex:1 1 calc(50% - 10px);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;cursor:pointer;text-align:center}.yc.on{border-color:var(--ac);background:var(--ac2)}
 .cel{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
 .cb{background:var(--card);border-radius:16px;padding:24px 20px;text-align:center;max-width:340px;animation:pop .35s ease-out}
-.ce{font-size:52px;line-height:1.1;margin-bottom:6px}
-.fl{position:fixed;top:-30px;font-size:24px;animation:fall 2.8s linear forwards;pointer-events:none}
+.ce{font-size:3.25rem;line-height:1.1;margin-bottom:6px}
+.fl{position:fixed;top:-30px;font-size:1.5rem;animation:fall 2.8s linear forwards;pointer-events:none}
 @keyframes pop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 .gt{position:relative;padding-top:42px;margin:6px 18px 26px}
-.gp{position:absolute;top:2px;font-size:24px;line-height:1;transform:translateX(-50%);animation:bob 2.2s ease-in-out infinite}
-.gfl{position:absolute;top:2px;right:-14px;font-size:24px;line-height:1}
+.gp{position:absolute;top:2px;font-size:1.5rem;line-height:1;transform:translateX(-50%);animation:bob 2.2s ease-in-out infinite}
+.gfl{position:absolute;top:2px;right:-14px;font-size:1.5rem;line-height:1}
 .gb{position:relative;height:20px;border-radius:10px;background:var(--bd);overflow:hidden}
 .gb i{position:absolute;left:0;top:0;bottom:0;border-radius:10px;background:linear-gradient(90deg,#f2b5a2,var(--ac))}
 .gb u{position:absolute;top:0;bottom:0;background:var(--ac);opacity:.28;text-decoration:none}
 .gb em{position:absolute;top:0;bottom:0;width:2px;background:var(--card);opacity:.9}
-.gk{position:relative;height:16px;margin-top:5px;font-size:12px;color:var(--mu)}
+.gk{position:relative;height:16px;margin-top:5px;font-size:.75rem;color:var(--mu)}
 .gk span{position:absolute;transform:translateX(-50%)}.gk span:first-child{transform:none}.gk span:last-child{transform:translateX(-100%)}
 @keyframes bob{0%,100%{transform:translateX(-50%)}50%{transform:translateX(-50%) translateY(-5px)}}
 @media(prefers-reduced-motion:reduce){.cb{animation:none}.fl{display:none}.gp{animation:none}}
-:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+:focus-visible{outline:2px solid var(--fc);outline-offset:2px}
 </style>
 <style id="seed">
 /* ===== SEED 디자인 시스템 참고 스타일 (색은 우리 코랄 테라코타 유지) =====
@@ -126,23 +126,23 @@ label{display:block;font-size:14px;color:var(--mu);margin:0 0 4px}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--nw:#33241f;--nwp:#40302a;--sh:none}}
 :root[data-theme="dark"]{--nw:#33241f;--nwp:#40302a;--sh:none}
 body{letter-spacing:-.01em;-webkit-tap-highlight-color:transparent}
-h1{font-size:24px;font-weight:700;letter-spacing:-.02em}
-h2{font-size:18px;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
+h1{font-size:1.5rem;font-weight:700;letter-spacing:-.02em}
+h2{font-size:1.125rem;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
 .c{border-radius:20px;padding:20px 18px;margin-bottom:12px;border-color:transparent;box-shadow:var(--sh)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .c{border-color:var(--bd)}}
 :root[data-theme="dark"] .c{border-color:var(--bd)}
-.big{font-size:24px;font-weight:800;letter-spacing:-.03em}
+.big{font-size:1.5rem;font-weight:800;letter-spacing:-.03em}
 /* 버튼 */
-.btn,.yb button{border:0;background:var(--nw);border-radius:10px;padding:0 14px;min-height:40px;font-size:16px;font-weight:600;transition:background-color .15s,transform .1s}
+.btn,.yb button{border:0;background:var(--nw);border-radius:10px;padding:0 14px;min-height:44px;font-size:1rem;font-weight:600;transition:background-color .15s,transform .1s}
 .btn:active,.yb button:active,.seg button:active,.tcat button:active,.pc:active{transform:scale(.97)}
 .btn:hover,.yb button:hover{background:var(--nwp)}
 .btn.p,.yb button.on{background:var(--ac);color:var(--onac)}
-.btn.p{min-height:52px;font-size:16px;font-weight:700;border-radius:12px}
+.btn.p{min-height:52px;font-size:1rem;font-weight:700;border-radius:12px}
 .btn.p:hover{filter:brightness(.95);background:var(--ac)}
-.gx .btn{min-height:34px;padding:0 12px;font-size:14px;border-radius:8px}
+.gx .btn{min-height:34px;padding:0 12px;font-size:.875rem;border-radius:8px}
 /* 기간 선택(1년·3년…)·구성 비율 시점: Segmented Control */
 .yb,.seg{background:var(--nw);border-radius:12px;padding:3px;gap:2px;flex-wrap:nowrap}
-.yb button,.seg button{flex:1;background:none;border:0;border-radius:9px;min-height:34px;padding:0 2px;font-size:14px;font-weight:500;color:var(--mu);white-space:nowrap}
+.yb button,.seg button{flex:1;background:none;border:0;border-radius:9px;min-height:34px;padding:0 2px;font-size:.875rem;font-weight:500;color:var(--mu);white-space:nowrap}
 .yb button:hover,.seg button:hover{background:none;color:var(--tx)}
 .yb button.on,.seg button.on{background:var(--card);color:var(--tx);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.1)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .yb button.on,:root:not([data-theme="light"]) .seg button.on{background:#4a3730}}
@@ -150,17 +150,17 @@ h2{font-size:18px;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
 .gex .yb{background:var(--card)}
 /* 꿀팁 분류: Chip */
 .tcat{gap:8px;margin-bottom:8px}
-.tcat button{border:1px solid var(--bd);background:var(--card);min-height:34px;padding:0 14px;font-size:14px;font-weight:500}
+.tcat button{border:1px solid var(--bd);background:var(--card);min-height:34px;padding:0 14px;font-size:.875rem;font-weight:500}
 /* 선택 표시는 두 가지로 통일: 작은 선택 버튼(분류·기간·카드)은 코랄 테두리+연한 코랄 바탕, 실행 버튼은 코랄 채움 */
 .tcat button.on,.seg button.on,.yb button.on,:root .seg button.on,:root .yb button.on,:root:not([data-theme="light"]) .seg button.on,:root:not([data-theme="light"]) .yb button.on{background:var(--ac2);border-color:var(--ac);color:var(--tx);font-weight:700;box-shadow:inset 0 0 0 1px var(--ac)}
 /* 입력칸 */
 input:not([type=checkbox]),select{background:var(--nw);border:1.5px solid transparent;border-radius:10px;padding:0 12px;height:48px;transition:border-color .15s,background-color .15s}
-input:not([type=checkbox]):focus,select:focus{outline:none;border-color:var(--ac);background:var(--card)}
+input:not([type=checkbox]):focus,select:focus{outline:none;border-color:var(--fc);background:var(--card);box-shadow:0 0 0 3px var(--nw)}
 /* 입력칸 예시 글씨: 연한 회색은 읽기 어려워서(2.6:1) 진하게(4.5:1 이상) */
 input::placeholder{color:var(--mu);opacity:1}
-label:not(:has(input)){font-size:14px;font-weight:600;color:var(--tx);margin-bottom:6px}
+label:not(:has(input)){font-size:.875rem;font-weight:600;color:var(--tx);margin-bottom:6px}
 .f{margin-bottom:14px}
-.f .mu{margin-top:4px;font-size:12px}
+.f .mu{margin-top:4px;font-size:.75rem}
 input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px}
 /* 목록·태그 */
 .as{padding:14px 0}
@@ -174,35 +174,36 @@ input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px}
 .pc{border:1.5px solid transparent;background:var(--nw);border-radius:12px;padding:8px 4px}
 .pc.on{border-color:var(--ac);background:var(--ac2)}
 .bar{height:8px;border-radius:4px}.bar i{border-radius:4px}
-.cbar{height:14px;border-radius:7px}
 /* 하단 탭: Bottom Navigation — 배경 강조 없이 색과 굵기로만 */
 #tabs{border-radius:0;border-left:0;border-right:0;padding-top:4px;box-shadow:0 -1px 0 var(--bd)}
-#tabs button{padding:6px 2px 4px;font-size:12px;font-weight:500}
+#tabs button{padding:6px 2px 4px;font-size:.75rem;font-weight:500}
 #tabs button.on{background:none;color:var(--tx);font-weight:700}
-#tabs button span{font-size:24px;filter:grayscale(1);opacity:.55;transition:opacity .15s,filter .15s}
+#tabs button span{font-size:1.5rem;filter:grayscale(1);opacity:.55;transition:opacity .15s,filter .15s}
 #tabs button.on span{filter:none;opacity:1}
 /* 시작 화면 */
 #splash{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:opacity .4s ease,visibility .4s}
 #splash img{width:96px;height:96px;border-radius:24px;box-shadow:0 8px 24px rgba(191,75,51,.25);margin-bottom:10px;animation:spIn .6s cubic-bezier(.2,.8,.2,1) both}
-#splash b{font-size:24px;letter-spacing:-.03em;animation:spIn .6s .1s cubic-bezier(.2,.8,.2,1) both}
-#splash span{font-size:14px;color:var(--mu);animation:spIn .6s .18s cubic-bezier(.2,.8,.2,1) both}
+#splash b{font-size:1.5rem;letter-spacing:-.03em;animation:spIn .6s .1s cubic-bezier(.2,.8,.2,1) both}
+#splash span{font-size:.875rem;color:var(--mu);animation:spIn .6s .18s cubic-bezier(.2,.8,.2,1) both}
 #splash.out{opacity:0;visibility:hidden}
 @keyframes spIn{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#splash img,#splash b,#splash span{animation:none}}
-.gxp{font-size:14px;color:var(--tx);margin-top:2px}.gx .gxp b{font-size:14px;color:var(--ac);white-space:nowrap}
+.gxp{font-size:.875rem;color:var(--tx);margin-top:2px}.gx .gxp b{font-size:.875rem;color:var(--ac);white-space:nowrap}
 /* 홈 첫 카드: 금액 가리기 버튼, 지난달 대비 */
 .toph{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.eye{border:0;background:var(--nw);color:var(--mu);border-radius:999px;padding:0 14px;min-height:40px;margin:-5px 0;font-size:14px;font-weight:600;cursor:pointer;position:relative}
+.eye{border:0;background:var(--nw);color:var(--mu);border-radius:999px;padding:0 14px;min-height:40px;margin:-5px 0;font-size:.875rem;font-weight:600;cursor:pointer;position:relative}
 .eye::after{content:"";position:absolute;inset:-2px -4px}
 .nw{white-space:nowrap}
 /* ── 디자인 정리(v37) ──
    1) 주인공은 총자산 하나: 총자산 28px(앱에서 가장 큰 숫자), 목표 %는 22px
    글자 크기 단계: 12(작은 설명·태그) · 14(보조 글) · 16(본문·버튼) · 18(카드 제목) · 22~24(화면 제목·강조 숫자) · 28(총자산) */
-#now{font-size:28px;line-height:1.2;letter-spacing:-.03em;margin:2px 0 4px}
-#gbox .big{font-size:22px;font-weight:800}
+#now{font-size:1.75rem;line-height:1.2;letter-spacing:-.03em;margin:2px 0 4px}
+#gbox .big{font-size:1.375rem;font-weight:800}
 /* 2) 코랄은 주 버튼·강조 숫자에만. 칭찬·정보 상자, 분류 태그는 중립색으로 */
 .sbc .sv{background:var(--card)}
-.tg,.cmd{color:var(--mu);background:var(--nw)}
+.c .tg,.c .cmd{color:var(--mut);background:var(--nw)}
+/* 대비: 연한 바탕(코랄빛·회색) 위 글자는 한 단계 진한 색(--act, --mut)으로 4.5:1 이상 */
+.c .matx b,.c .gx .gxp b{color:var(--act)}
 /* 3) 금액 숫자 폭을 똑같이: 목록·표에서 세로로 줄이 맞아요 */
 body{font-variant-numeric:tabular-nums}
 /* 5) 아이콘: 탭과 카드 제목은 같은 굵기의 선 아이콘(기기마다 모양이 같아요). 고양이·축하 이모지는 재미 요소라 그대로 */
@@ -213,13 +214,43 @@ body{font-variant-numeric:tabular-nums}
 .btn .hi{stroke:currentColor}
 /* 6) 이자소득: 연도마다 세전·세금·세후 요약 한 줄 + 상품별 줄 맞춘 표 */
 .iy{padding:16px 0;border-top:1px solid var(--bd)}.iy:first-child{border-top:0;padding-top:4px}
-.iy h3{font-size:18px;margin:0 0 10px}
+.iy h3{font-size:1.125rem;margin:0 0 10px}
 .isum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-.isum span{display:block;font-size:12px;color:var(--mu)}.isum b{font-size:16px}.isum .iac{color:var(--ac)}
-.icap{font-size:12px;color:var(--mu);margin:2px 0 6px}
+.isum span{display:block;font-size:.75rem;color:var(--mu)}.isum b{font-size:1rem}.isum .iac{color:var(--ac)}
+.icap{font-size:.75rem;color:var(--mu);margin:2px 0 6px}
 .irow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px dashed var(--bd)}
 .irn,.irv{display:flex;flex-direction:column;gap:2px;min-width:0}.irv{text-align:right;flex:none}
-.irn b,.irv b{font-size:14px}.irn span,.irv span{font-size:12px;color:var(--mu)}
+.irn b,.irv b{font-size:.875rem}.irn span,.irv span{font-size:.75rem;color:var(--mu)}
+/* 7) 손가락으로 누르기: 체크박스는 좁은 화면에서도 찌그러지지 않게, 버튼은 높이 44px 이상 */
+input[type=checkbox]{flex:none;width:20px;min-width:20px;height:20px;margin:0}
+.c .seg button,.c .yb button,.c .tcat button{min-height:44px}
+#gdt{min-height:44px}
+.bkr .btn,.bkr button{min-height:44px}
+.eye{min-height:44px}
+.btn.dz{min-height:44px}
+/* 8) 휴대폰 글자 크기 설정: 글자 크기는 rem이라 설정을 따라 커져요. 글자를 크게 키운 경우(화면 폭이 글자 20개 이하: 320px 휴대폰이나 글자를 키운 경우) 줄을 다시 배치해요 */
+.ghn,.eye{white-space:nowrap}
+.w{container-type:inline-size}
+@container (max-width:20em){
+ .gh{flex-wrap:wrap;row-gap:2px}.gh .ghx{order:5;flex-basis:100%;padding-left:18px}
+ .w .as{flex-wrap:wrap}.w .as>.m{flex:1 1 calc(100% - 24px)}.w .as>div:last-child{flex:1 1 100%;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-left:18px;text-align:left}
+ .w .as>div:last-child .acts{margin:0}
+}
+/* 9) 믿음 안내: 기록이 이 기기에만 있다는 약속을 총자산 아래에 조용히 보여 줘요 */
+.priv{display:flex;align-items:center;gap:6px;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--bd);font-size:.75rem;color:var(--mu);word-break:keep-all}
+.priv svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* 10) 백업 알림은 목표보다 약하게: 채운 버튼 대신 옅은 버튼 */
+#bkr .bkrb .btn.s{background:var(--nw);color:var(--act);font-weight:700}#bkr .bkrb .btn.s:hover{background:var(--nw);color:var(--act);box-shadow:inset 0 0 0 1px var(--act)}
+/* 11) 그래프 하나로: 연도 버튼이 막대 바로 아래 같은 칸에 붙어 있어요 */
+.cwrap{max-width:520px;margin:0 auto}
+.cyr{display:grid;grid-template-columns:repeat(5,1fr);padding:0 1.667%}
+.cyr button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;margin:0 .8333%;padding:4px 0 6px;background:none;border:0;border-radius:0 0 10px 10px;color:var(--mu);cursor:pointer;font:inherit}
+.cyr button b{font-size:.875rem;font-weight:600}.cyr button span{font-size:.75rem;color:var(--up);font-weight:600;white-space:nowrap;letter-spacing:-.03em}
+.cwrap{container-type:inline-size}@container (max-width:300px){.cyr button span{font-size:.6875rem;letter-spacing:-.04em}}
+.cyr button.on{background:var(--nw);color:var(--tx)}.cyr button.on b{font-weight:700}
+.cyr button:hover{color:var(--tx)}
+/* 12) 한국어 줄바꿈: 단어 중간(예: '2,027/만원', '업데/이트')에서 끊지 않고 띄어쓰기에서만 줄을 바꿔요. 아주 긴 단어만 예외로 끊어요 */
+body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
 /* 4) 카드 안 상자 줄이기: 안쪽 묶음은 배경 상자 대신 간격·구분선으로. 강조할 "만기 시 예상" 상자만 남겨요 */
 .c .momc{background:none;border-radius:0;padding:0;margin-top:8px}
 .c .gnw{background:none;border-radius:0;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:12px 4px;margin-top:8px}
@@ -227,52 +258,48 @@ body{font-variant-numeric:tabular-nums}
 #now,#gbox .big,.sv .big{font-variant-numeric:tabular-nums lining-nums}
 /* 금액 가리기 중엔 입력칸의 금액도 가려요. 눌러서 고칠 때만 보여요 */
 input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(var(--bd),var(--bd)) no-repeat 12px 50%/3.4em .8em}
-.geta{text-align:center;font-size:14px;margin:10px 0 2px}.geta b{color:var(--tx)}
+.geta{text-align:center;font-size:.875rem;margin:10px 0 2px}.geta b{color:var(--tx)}
 /* 위험한 버튼(전체 지우기): 평범한 버튼과 구분되게 빨간 글씨·테두리 */
 .btn.dz{background:none;border:1.5px solid var(--dg);color:var(--dg)}.btn.dz:hover{background:var(--dg2)}
-
-
-.adv{border:1px solid var(--bd);border-radius:12px;padding:0 12px;margin:4px 0 12px}.adv summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;font-weight:600;font-size:14px;list-style:none}.adv summary::-webkit-details-marker{display:none}
-.adv summary::after{content:"▼";margin-left:auto;font-size:12px;color:var(--mu)}.adv[open] summary::after{content:"▲"}.adv[open]{padding-bottom:12px}.adv summary .mu{font-weight:500;font-size:12px}
-.taxs{background:var(--nw);border-radius:12px;padding:10px 12px;margin:0 0 14px}.taxs label{display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:600;min-height:32px}.taxs input{width:auto}.taxs .mu{font-size:12px;margin-top:2px}
+.adv{border:1px solid var(--bd);border-radius:12px;padding:0 12px;margin:4px 0 12px}.adv summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;font-weight:600;font-size:.875rem;list-style:none}.adv summary::-webkit-details-marker{display:none}
+.adv summary::after{content:"▼";margin-left:auto;font-size:.75rem;color:var(--mu)}.adv[open] summary::after{content:"▲"}.adv[open]{padding-bottom:12px}.adv summary .mu{font-weight:500;font-size:.75rem}
+.taxs{background:var(--nw);border-radius:12px;padding:10px 12px;margin:0 0 14px}.taxs label{display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:600;min-height:32px}.taxs input{width:auto}.taxs .mu{font-size:.75rem;margin-top:2px}
 .eye[aria-pressed="true"]{background:var(--ac2);color:var(--ac)}
-.momc{margin-top:10px;background:var(--nw);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5}
-.momc b{display:block;font-size:16px}.momc.up b{color:var(--ac)}.momc.dn b{color:var(--mu)}
+.momc{margin-top:10px;background:var(--nw);border-radius:12px;padding:10px 12px;font-size:.875rem;line-height:1.5}
+.momc b{display:block;font-size:1rem}.momc.up b{color:var(--up)}.momc.dn b{color:var(--mu)}
 /* 백업 알림 */
 /* 홈 알림(백업·잔액 업데이트): 총자산 카드 아래에 한 번에 하나만, 작은 한 줄 띠로 */
-.bkr{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 10px 10px 14px;margin:-4px 0 14px;font-size:14px}
-.bkr>div:first-child{flex:1 1 150px;min-width:0;line-height:1.4}.bkr>div:first-child .mu{font-size:12px}
-.bkr .bkrb{flex:none;gap:4px;margin-left:auto}.bkr .bkrb .btn{flex:none;min-height:40px;padding:0 12px;font-size:14px;border-radius:10px}
+.bkr{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 10px 10px 14px;margin:-4px 0 14px;font-size:.875rem}
+.bkr>div:first-child{flex:1 1 150px;min-width:0;line-height:1.4}.bkr>div:first-child .mu{font-size:.75rem}
+.bkr .bkrb{flex:none;gap:4px;margin-left:auto}.bkr .bkrb .btn{flex:none;min-height:44px;padding:0 12px;font-size:.875rem;border-radius:10px}
 .bkr .bkrb .btn:not(.p){background:none;color:var(--mu)}.bkr .bkrb .btn:not(.p):hover{color:var(--tx)}
-.bkrb{display:flex;gap:8px}.bkrb .btn{flex:1;min-height:40px;font-size:14px}.bkrb .btn.p{min-height:40px;font-size:14px;border-radius:10px}
+.bkrb{display:flex;gap:8px}.bkrb .btn{flex:1;min-height:44px;font-size:.875rem}.bkrb .btn.p{min-height:44px;font-size:.875rem;border-radius:10px}
 .bkrb .btn:not(.p){background:var(--card)}
-.iab{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1.5px solid var(--ac);border-radius:16px;padding:14px 16px;margin-bottom:12px;font-size:14px}
+.iab{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1.5px solid var(--ac);border-radius:16px;padding:14px 16px;margin-bottom:12px;font-size:.875rem}
 .iab .bkrb a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--onac)}
 .iab .bkrb .btn:not(.p){background:var(--nw)}
 .iab .bkrb .btn{white-space:nowrap;padding:0 8px;flex:1 1 auto}.iab .bkrb .btn.p{flex:2 1 auto}.bkr.offtab{display:none!important}
 /* 종합과세 기준 막대: 성취가 아니라 "넘지 않도록 보는 선"이라 평소엔 중립색, 80%부터 주황, 넘으면 빨강 */
 .bar.lim i{background:var(--mu);opacity:.5}.bar.lim.lw i{background:#d68a1f;opacity:1}.bar.lim.lx i{background:var(--dg);opacity:1}
 /* 그래프 가정 안내, 적금 카드 "매달 ○○씩" */
-.chn{font-size:12px;margin:8px 0 0;line-height:1.5}
+.chn{font-size:.75rem;margin:8px 0 0;line-height:1.5}
 .sv .big small{font-size:.5em;font-weight:600;margin:0 2px}
 /* 방금 추가·수정한 자산 줄을 잠깐 강조 */
 .as.flash{animation:asfl 1.8s ease-out}
 @keyframes asfl{0%,30%{background:var(--ac2)}100%{background:transparent}}
 /* 종류를 바꿔 금액 뜻이 달라졌을 때 안내 */
-.fwarn{color:#9a5b12;font-size:14px;font-weight:600;margin-top:6px}
+.fwarn{color:#9a5b12;font-size:.875rem;font-weight:600;margin-top:6px}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .fwarn{color:#f0b46a}}
 :root[data-theme="dark"] .fwarn{color:#f0b46a}
 /* 수정·삭제: 손가락으로 누르기 쉬운 크기(44px)와 간격 */
 .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
-.acts .sm{min-height:44px;min-width:52px;padding:0 10px;border-radius:10px;font-size:14px}
-.acts .sm[data-d]:hover,.acts .sm[data-d]:focus-visible{color:var(--ac)}
+.acts .sm{min-height:44px;min-width:52px;padding:0 10px;border-radius:10px;font-size:.875rem}
+.acts .sm[data-d]:hover,.acts .sm[data-d]:focus-visible{color:var(--dg)}
 /* 입력 오류 안내 */
-.ferr{color:var(--dg);font-size:14px;font-weight:600;margin-top:6px}
-
-
-.f.bad input,.f.bad select{border-color:var(--dg)!important;box-shadow:0 0 0 1px var(--dg)}
+.ferr{display:flex;align-items:flex-start;gap:5px;color:var(--dg);font-size:.875rem;font-weight:600;margin-top:6px}.ferr svg{flex:none;width:16px;height:16px;margin-top:2px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.f.bad input,.f.bad select{border-color:var(--dg)!important;box-shadow:0 0 0 1px var(--dg)!important;background:var(--dg2)}
 /* 되돌리기 알림: 아래 탭 바로 위에 잠깐 떠요 */
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:70;width:calc(100% - 32px);max-width:480px;display:flex;align-items:center;gap:12px;background:var(--tx);color:var(--bg);border-radius:14px;padding:10px 10px 10px 16px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:70;width:calc(100% - 32px);max-width:480px;display:flex;align-items:center;gap:12px;background:var(--tx);color:var(--bg);border-radius:14px;padding:10px 10px 10px 16px;font-size:.875rem;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 .toast[hidden]{display:none}.toast span{flex:1;min-width:0;overflow-wrap:anywhere}
 .toast button{flex:none;min-height:40px;padding:0 14px;border:0;border-radius:10px;background:transparent;color:var(--bg);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .msk{display:inline-block;width:3.4em;height:.8em;border-radius:999px;background:currentColor;opacity:.14;vertical-align:-.05em}
@@ -281,23 +308,19 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
 .chkp[hidden]{display:none}
 .chks{background:var(--card);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 16px calc(16px + env(safe-area-inset-bottom,0px))}
 .chki{padding:12px 0;border-top:1px solid var(--bd)}.chki:first-child{border-top:0}
-.chki .cn{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;margin-bottom:6px}.chki .cn small{font-weight:500;color:var(--mu);font-size:12px;margin-left:auto}
+.chki .cn{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1rem;margin-bottom:6px}.chki .cn small{font-weight:500;color:var(--mu);font-size:.75rem;margin-left:auto}
 .chki .cd{width:10px;height:10px;border-radius:50%;flex:none}
-.chki .cv{font-size:12px;color:var(--mu);margin-top:4px}.chki .cv b{color:var(--ac)}
+.chki .cv{font-size:.75rem;color:var(--mu);margin-top:4px}.chki .cv b{color:var(--ac)}
 /* 내 자산 목록: 이름 아래 줄의 은행·이율 정보 */
-.tag2{font-size:14px;color:var(--mu);margin:2px 0 4px}
+.tag2{font-size:.875rem;color:var(--mu);margin:2px 0 4px}
 .matx{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;background:var(--ac2);border-radius:10px;padding:8px 10px;margin:6px 0 2px;color:var(--tx)}
-.matx span{font-size:12px;color:var(--mu);width:100%}.matx b{font-size:18px;color:var(--ac);letter-spacing:-.02em}.matx em{font-style:normal;font-size:12px;color:var(--mu)}
-.csub>div{padding:1px 0}.cmd{display:inline-block;font-size:12px;font-weight:600;color:var(--ac);background:var(--ac2);border-radius:4px;padding:0 5px;margin-left:2px}
-/* 자산 구성 비율 도넛 */
-.donut{position:relative;width:180px;height:180px;margin:6px auto 10px}.donut svg{width:100%;height:100%;display:block}
-.dc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.dc span{font-size:12px;color:var(--mu)}.dc b{font-size:18px;letter-spacing:-.02em}
-.gdt{display:block;width:100%;background:none;border:0;color:var(--mu);font-size:14px;font-weight:600;padding:10px 0 2px;cursor:pointer}
+.matx span{font-size:.75rem;color:var(--mu);width:100%}.matx b{font-size:1.125rem;color:var(--ac);letter-spacing:-.02em}.matx em{font-style:normal;font-size:.75rem;color:var(--mu)}
+.csub>div{padding:1px 0}.cmd{display:inline-block;font-size:.75rem;font-weight:600;color:var(--ac);background:var(--ac2);border-radius:4px;padding:0 5px;margin-left:2px}
+.gdt{display:block;width:100%;background:none;border:0;color:var(--mu);font-size:.875rem;font-weight:600;padding:10px 0 2px;cursor:pointer}
 #gbox .emp+.btn{margin-top:4px}
 /* 목표 카드: 현재 | 목표 */
 .gnw{display:flex;align-items:center;background:var(--nw);border-radius:14px;padding:12px 4px;margin-top:4px}
-.gnw>div{flex:1;min-width:0;text-align:center}.gnw span{display:block;font-size:12px;color:var(--mu)}.gnw b{font-size:18px;letter-spacing:-.02em}
+.gnw>div{flex:1;min-width:0;text-align:center}.gnw span{display:block;font-size:.75rem;color:var(--mu)}.gnw b{font-size:1.125rem;letter-spacing:-.02em}
 .gnw>i{width:1px;align-self:stretch;background:var(--bd);margin:2px 0}
 /* 팝업: Dialog */
 .cb{border-radius:20px;padding:26px 22px 20px}
@@ -308,7 +331,6 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
 <div id="splash" aria-hidden="true"><img src="icon-192.png" alt="" width="96" height="96"><b>내 자산</b><span>차곡차곡, 나만 보는 자산 관리</span></div>
 <div class="w">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h1 id="ttl">내 자산 관리</h1><button class="btn" id="inst" style="display:none;margin-bottom:12px">📲 앱으로 설치</button></div>
-
 <div id="iab" class="iab" role="alert" style="display:none"></div>
 <div id="bkr" class="bkr" role="status" style="display:none"></div>
 <div id="chkr" class="bkr" role="status" style="display:none"></div>
@@ -323,8 +345,8 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
   <div class="toph"><span class="mu">현재 총자산 <small id="nowb"></small></span><button type="button" class="eye" id="eye" aria-pressed="false" aria-label="금액 가리기">💰 가리기</button></div>
   <div class="big" id="now">0원</div>
   <div id="mom"></div>
+  <p class="priv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>내 기록은 이 기기에만 저장돼요 · 계좌 연동 없음</p>
 </div>
-
 <div class="c" id="gcard">
   <h2>나의 최종 목표</h2>
   <div id="gbox"></div>
@@ -336,14 +358,12 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
   <div class="f" id="gpr" style="margin-top:12px"><label>응원 캐릭터</label><button type="button" class="btn" id="gpick" style="width:100%;text-align:left"></button></div>
   <div class="row" id="gbtn" style="margin-top:12px"><button class="btn p" id="gedit">목표 수정하기</button><button class="btn p" id="gsave">목표 저장</button><button class="btn" id="gcan">취소</button><button class="btn" id="gclr">목표 지우기</button></div>
 </div>
-
 <div class="c">
   <h2>연도별 자산 변화</h2>
   <div class="chart" id="chart"></div>
   <div class="leg" id="leg"></div>
   <div class="cmp" id="cmp"></div>
 </div>
-
 <div class="c">
   <h2>연도별 이자소득 (만기 기준)</h2>
   <!-- 세금 설정: 앱 전체 금액에 영향을 주는 설정이라 이자·세금을 다루는 이 탭에 둬요 -->
@@ -351,22 +371,18 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
   <div id="ibox"></div>
   <p class="mu" style="margin-bottom:0">예금·적금 이자는 만기에 지급된 해의 소득으로 계산했어요. 주식 배당, 비과세·세금우대 상품은 포함하지 않았고, 이자·배당이 합쳐 연 2천만 원을 넘으면 금융소득종합과세 대상이 될 수 있어요. 정확한 세금은 세무 전문가나 국세청에 확인하세요.</p>
 </div>
-
 <div class="c sbc">
   <div id="sbox"></div>
 </div>
-
 <div class="c">
   <h2>자산 목록</h2>
   <div class="row" style="margin-bottom:8px;gap:8px"><button class="btn p" id="addbtn" style="flex:1 1 0">＋ 자산 추가</button><button class="btn" id="chkbtn" style="flex:1 1 0;display:none"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>잔액 업데이트</button></div>
   <div id="list"></div>
 </div>
-
 <div class="c">
   <h2><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>만기 완료한 자산</h2>
   <div id="dbox"></div>
 </div>
-
 <div class="c">
   <h2><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg>백업·복원</h2>
   <div class="mu" id="bkinfo"></div>
@@ -378,7 +394,6 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
   <div class="row" style="margin-top:14px"><button class="btn dz" id="clr">자산 전체 지우기</button><button class="btn" id="undo" style="display:none">방금 지운 자산 되돌리기</button></div>
   <p class="mu" style="margin-bottom:0">백업 파일에는 자산 목록, 목표, 설정이 모두 들어 있어요. 파일은 이 기기에만 저장되고 어디로도 전송되지 않아요. 금융 정보가 담긴 파일이니 다른 사람과 공유하지 마세요.</p>
 </div>
-
 <div class="c">
   <h2 id="ft">자산 추가</h2>
   <div class="mu" id="rollnote" style="display:none;margin-bottom:10px"></div>  <div class="row">
@@ -417,7 +432,6 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
   <div class="row"><button class="btn p" id="save">추가하기</button><button class="btn" id="cancel">취소</button></div>
   <p class="mu" style="margin-bottom:0">입력한 내용은 이 기기의 이 브라우저에만 저장돼요. 예상 금액은 단순 계산이라 실제와 다를 수 있어요.</p>
 </div>
-
 <div class="c">
   <h2><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>알아두면 좋은 재테크 꿀팁</h2>
   <div class="tcat" id="tcat"></div>
@@ -425,11 +439,12 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
   <p class="mu" style="margin-bottom:0">일반적인 정보를 쉽게 정리한 글이에요. 금리·세금·정책은 바뀔 수 있으니 가입 전에 금융기관이나 정부 누리집에서 꼭 확인하세요.</p>
 </div>
 </div>
-
 <script>
 // 자산 종류와 그래프 색 (앱의 코랄 테라코타와 어울리는 따뜻한 색 조합)
 // 자산 색: 코랄 브랜드와 어울리는 따뜻한 톤. 색약인 사람도 구분되게 밝기와 색상을 서로 벌려 뒀어요
-var TY={dep:['예금','#c0573c'],sav:['적금','#e3a23b'],inv:['주식·펀드','#7d4e7a'],pen:['ISA·연금','#5f8f86'],cash:['현금·기타','#bcaea4']};
+var TY={dep:['예금','#3d6a96'],sav:['적금','#e3a23b'],inv:['주식·펀드','#7d4e7a'],pen:['ISA·연금','#5f8f86'],cash:['현금·기타','#bcaea4']};
+// 그래프·구성 비율용 색: 만기가 지난 예금·적금의 받은 돈은 '만기 받은 돈'(따뜻한 살구색)으로 따로 칠해요. 맨 아래에 쌓아서 예금이 만기되면 같은 자리에서 색만 바뀌어요
+var CL=Object.assign({mat:['만기 받은 돈','#e8a58f']},TY);
 // ISA·연금 계좌 종류: 이름, 연 세액공제 대상 납입 한도(원, 0이면 세액공제 없음)
 var PK={isa:['ISA',0],pension:['연금저축',6e6],irp:['IRP',9e6]};
 var S={assets:[],tax:true,yrs:10,goal:null},edit=null;
@@ -457,12 +472,12 @@ function val(a,d){
  return a.amt*Math.pow(1+r,t)+(a.add||0)*(m?(Math.pow(1+m,12*t)-1)/m:12*t)}
 // 만기일: 기간이 정해진 예금·적금만 (없으면 null)
 function matD(a){return((a.type==='dep'||a.type==='sav')&&a.term>0&&a.start)?addM(new Date(a.start),a.term):null}
-// 그 날짜에 이 자산이 어느 종류인지: 만기가 지난 예금·적금은 받은 돈이 현금이 되니 '현금·기타'로 봐요
-function typeAt(a,d){var m=matD(a);return(m&&m<=d)?'cash':a.type}
+// 그 날짜에 이 자산이 어느 종류인지: 만기가 지난 예금·적금은 '만기 받은 돈'(mat)으로 봐요
+function typeAt(a,d){var m=matD(a);return(m&&m<=d)?'mat':a.type}
 function total(d,type){return S.assets.reduce(function(s,a){return s+((!a.done&&(!type||typeAt(a,d)===type))?val(a,d):0)},0)}
 // ISA·연금 자산의 설명 줄: ISA는 의무 가입 3년 날짜, 연금저축·IRP는 연말정산 세액공제 예상(참고용)
 function penInfo(a,T){var k=PK[a.pk]?a.pk:'isa',s=(a.prod?'투자 상품 · <b>'+esc(a.prod)+'</b><br>':'')+'연 '+(+a.rate||0)+'% 가정'+(a.add?' · '+fqTxt(a,a.add,a.addPer)+' 납입':'')+'<br>'+S.yrs+'년 뒤 예상 <b>'+krw(val(a,addM(T,S.yrs*12)))+'</b>';
- if(k==='isa'&&a.ps){var e=addM(new Date(a.ps),36),dd=Math.ceil((e-T)/864e5);s+='<br>의무 가입 3년 · '+fmtD(e)+(dd>0?'까지 D-'+dd:' 지남 (해지·연금 전환 가능)')}
+ if(k==='isa'&&a.ps){var e=addM(new Date(a.ps),36),dd=Math.ceil((e-T)/864e5);s+='<br>의무 가입 3년 · '+fmtD(e)+(dd>0?'까지 <span class="nw">('+dd.toLocaleString('ko-KR')+'일 남음)</span>':' 지남 (해지·연금 전환 가능)')}
  if(PK[k][1]&&a.add>0){var y=Math.min(a.add*12,PK[k][1]);s+='<br>연 납입 약 '+krw(a.add*12)+' → 세액공제 약 <b>'+krw(y*0.132)+'~'+krw(y*0.165)+'</b> (소득에 따라 달라요, 참고용)'}
  return s}
 // ── 지난달보다 얼마 늘었나: 달마다 총자산을 이 기기에 기록해 두고(S.hist), 지난 기록과 비교해요
@@ -478,7 +493,7 @@ function renderMom(n0){var T=new Date(),k=mkey(T);S.hist=S.hist||{};
  function nreg(from){return S.assets.reduce(function(s,a){return s+(a.reg&&a.reg>from&&a.reg<=k?(a.regv||0):0)},0)}
  var pv=S.hist[prev],nv=nreg(prev),d=n0-pv-nv,pk=mkey(addM(new Date(T.getFullYear(),T.getMonth(),1),-1)),lab=prev===pk?'지난달':(+prev.slice(5))+'월';
  var y0=Object.keys(S.hist).filter(function(x){return x.slice(0,4)===k.slice(0,4)&&x<k}).sort()[0],yd=y0?n0-S.hist[y0]-nreg(y0):0,yr=(y0&&y0!==prev)?' · 올해 '+(yd>=0?'+':'')+krw(yd):'';
- el.innerHTML='<div class="momc '+(d>=0?'up':'dn')+'"><b>'+lab+'보다 '+(d>=0?'+':'')+krw(d)+' '+(d>0?'↑':d<0?'↓':'')+'</b><span class="mu">'+lab+' '+krw(pv)+yr+'</span>'+(nv>0?'<span class="mu" style="display:block;font-size:12px">새로 등록한 자산 '+krw(nv)+'은 빼고 계산했어요</span>':'')+'</div>'}
+ el.innerHTML='<div class="momc '+(d>=0?'up':'dn')+'"><b>'+lab+'보다 '+(d>=0?'+':'')+krw(d)+' '+(d>0?'↑':d<0?'↓':'')+'</b><span class="mu">'+lab+' '+krw(pv)+yr+'</span>'+(nv>0?'<span class="mu" style="display:block;font-size:.75rem">새로 등록한 자산 '+krw(nv)+'은 빼고 계산했어요</span>':'')+'</div>'}
 // ── 금액 가리기
 function eyeBtn(){var b=$('eye');b.textContent=S.hide?'💰 보이기':'💰 가리기';b.setAttribute('aria-pressed',S.hide?'true':'false');b.setAttribute('aria-label',S.hide?'금액 보이기':'금액 가리기')}
 // ── 중간 기록 축하: 총자산 1천만·3천만·5천만·1억… 돌파, 목표 25·50·75·100% 도달 때 한 번씩
@@ -491,42 +506,30 @@ function checkMs(){if(!S.ms){msMark();return}if($('mspop')||$('mpop')||$('pmodal
  // 한꺼번에 여러 단계를 넘었으면(예: 25·50·75%) 축하창은 가장 높은 단계 하나만 띄우고 나머지는 지나간 걸로 표시해요
  var nx=msNow().filter(function(o){return S.ms.indexOf(o.k)<0});if(!nx.length)return;nx.forEach(function(o){S.ms.push(o.k)});save();var x=nx[nx.length-1];
  var P=PETS[S.pet]||PETS.cat,o=document.createElement('div');o.className='cel';o.id='mspop';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',x.t);
- o.innerHTML=confetti()+'<div class="cb" style="width:100%;max-width:340px"><div class="ce">'+x.e+'</div><b style="font-size:18px">'+x.t+'</b><div class="mu" style="margin-top:8px">'+P.e+' '+x.m+'</div><button type="button" class="btn p" style="margin-top:16px;width:100%">고마워요</button></div>';
+ o.innerHTML=confetti()+'<div class="cb" style="width:100%;max-width:340px"><div class="ce">'+x.e+'</div><b style="font-size:1.125rem">'+x.t+'</b><div class="mu" style="margin-top:8px">'+P.e+' '+x.m+'</div><button type="button" class="btn p" style="margin-top:16px;width:100%">고마워요</button></div>';
  o.onclick=function(e){if(e.target===o||e.target.tagName==='BUTTON'){o.remove();setTimeout(checkMs,300)}};document.body.appendChild(o);o.querySelector('button').focus()}
 function krwRaw(n){var h=S.hide;S.hide=false;var r=krw(n);S.hide=h;return r}
 function fmtD(d){return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')}
-
 function render(){calcE();
- var T=new Date(),Y=S.yrs,n0=total(T);
+ var T=new Date(),n0=total(T);
  $('now').innerHTML=krw(n0);renderMom(n0);eyeBtn();
  $('tax').checked=!!S.tax;$('gamt').classList.toggle('hidv',!!S.hide);$('nowb').textContent=S.assets.some(function(a){return a.type==='dep'||a.type==='sav'})?'· 이자 '+txL():'';renderPets();renderGoal();gview();renderChart();renderYears();renderSave();renderInt();renderDone();bkInfo();renderComp();
  setTimeout(checkMs,0);
- // chart
- var W=Math.max(460,(Y+1)*34),H=210,pl=44,pb=24,pt=14,bw=(W-pl)/(Y+1),cols=[],mx=1;
- for(var i=0;i<=Y;i++){var d=addM(T,i*12),c={};for(var k in TY)c[k]=total(d,k);c.t=total(d);cols.push(c);mx=Math.max(mx,c.t)}
- var g='';for(var q=0;q<=3;q++){var yy=pt+(H-pt-pb)*(1-q/3);g+='<line x1="'+pl+'" x2="'+W+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--bd)"/><text x="'+(pl-6)+'" y="'+(yy+4)+'" text-anchor="end" font-size="10" fill="var(--mu)">'+shortK(mx*q/3)+'</text>'}
- cols.forEach(function(c,i){var y0=H-pb,x=pl+i*bw+bw*.15,w=bw*.7;
-  for(var k in TY){var h=(H-pt-pb)*c[k]/mx;if(h>0){y0-=h;g+='<rect x="'+x+'" y="'+y0+'" width="'+w+'" height="'+h+'" fill="'+TY[k][1]+'"/>'}}
-  if(i%(Y>10?2:1)===0)g+='<text x="'+(x+w/2)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" fill="var(--mu)">'+(i===0?'현재':i+'년')+'</text>'});
- $('chart').innerHTML=S.assets.length?'<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="연도별 자산 변화 그래프">'+g+'</svg>':'<div class="emp">자산을 추가하면 그래프가 나타나요.</div>';
- $('leg').innerHTML=Object.keys(TY).map(function(k){return'<span><i style="background:'+TY[k][1]+'"></i>'+TY[k][0]+'</span>'}).join('');
  // list
  // 내 자산 목록: 종류별로 접고 펼칠 수 있어요. 직접 접거나 펼친 적이 없으면 자산이 6개 이하일 땐 펼쳐 두고, 많으면 접어 둬요
- renderChart();var lastT='';S.gopen=S.gopen||{};var dOpen=act().length<=6;$('list').innerHTML=act().length?act().map(function(a){var op=S.gopen[a.type]===undefined?dOpen:!!S.gopen[a.type],gh='';
+ var lastT='';S.gopen=S.gopen||{};var dOpen=act().length<=6;$('list').innerHTML=act().length?act().map(function(a){var op=S.gopen[a.type]===undefined?dOpen:!!S.gopen[a.type],gh='';
   if(a.type!==lastT){var L=act().filter(function(x){return x.type===a.type}),sm=L.reduce(function(s,x){return s+val(x,T)},0);
    // 그룹 합계는 홈 총자산과 같은 기준(오늘까지 붙은 이자 포함)이에요. 예금 한 줄 한 줄은 원금으로 보여 줘서 차이를 작게 알려 줘요
    gh='<button type="button" class="gh" data-gt="'+a.type+'" aria-expanded="'+op+'"><span class="cdot" style="background:'+TY[a.type][1]+'"></span><span class="ghn">'+TY[a.type][0]+' <small>'+L.length+'건</small></span>'+(a.type==='dep'?'<small class="ghx">이자 포함</small>':'')+'<b>'+krw(sm)+'</b><i>'+(op?'▲':'▼')+'</i></button>'}
   lastT=a.type;return gh+(function(){
   var info='';
   if(a.type==='dep'||a.type==='sav'){var e=addM(new Date(a.start),a.term||0),dd=Math.ceil((e-T)/864e5);if(a.type==='sav'&&!a.term){var el=mb(new Date(a.start),T),pd=el<0?0:Math.floor(el)+1;info=fmtD(new Date(a.start))+' 시작 · 기간 없음(계속 납입)<br>지금까지 납입 '+krw(a.amt*pd)+' · '+S.yrs+'년 뒤 예상 <b>'+krw(val(a,addM(T,S.yrs*12)))+'</b>'}else
-   info=fmtD(new Date(a.start))+' → '+fmtD(e)+' · '+(dd>0?'<span class="nw">만기까지 D-'+dd+'</span>':'만기됨')+'<div class="matx"><span>만기 시 예상</span><b>'+krw(val(a,e))+'</b><em>'+txL()+' 이자 +'+krw(val(a,e)-(a.type==='sav'?a.amt*a.term+(a.amt*a.term*(a.gp||0)/100+(a.gf||0)*a.term):a.amt))+'</em></div>'+(a.type==='sav'?'<div class="mu">납입 원금 '+krw(a.amt*a.term)+(a.gp||a.gf?' + 정부 지원 '+krw(a.amt*a.term*(a.gp||0)/100+(a.gf||0)*a.term):'')+'</div>':'')}
+   info='<span class="nw">'+fmtD(new Date(a.start))+' → '+fmtD(e)+'</span> '+(dd>0?'<span class="nw">· 만기까지 '+dd.toLocaleString('ko-KR')+'일</span>':'<span class="nw">· 만기됨</span>')+'<div class="matx"><span>만기 시 예상</span><b>'+krw(val(a,e))+'</b><em>'+txL()+' 이자 +'+krw(val(a,e)-(a.type==='sav'?a.amt*a.term+(a.amt*a.term*(a.gp||0)/100+(a.gf||0)*a.term):a.amt))+'</em></div>'+(a.type==='sav'?'<div class="mu">납입 원금 '+krw(a.amt*a.term)+(a.gp||a.gf?' + 정부 지원 '+krw(a.amt*a.term*(a.gp||0)/100+(a.gf||0)*a.term):'')+'</div>':'')}
   else if(a.type==='inv'||a.type==='sub')info=(a.prod?'투자 상품 · <b>'+esc(a.prod)+'</b><br>':'')+'연 '+(+a.rate||0)+'% 가정'+(a.add?' · '+fqTxt(a,a.add,a.addPer)+' 추가':'')+'<br>'+S.yrs+'년 뒤 예상 <b>'+krw(val(a,addM(T,S.yrs*12)))+'</b>';
   else if(a.type==='pen')info=penInfo(a,T);
   var cur=a.type==='sav'?'현재 '+krw(val(a,T)):a.type==='dep'?'원금 '+krw(a.amt):krw(val(a,T));
   return'<div class="as" data-g="'+a.type+'"'+(op?'':' hidden')+'><span class="dot" style="background:'+TY[a.type][1]+'"></span><div class="m"><b>'+esc(a.name||TY[a.type][0])+'</b>'+(function(){var p=[];if(a.bank)p.push(esc(a.bank));if(a.type==='pen'&&PK[a.pk])p.push(PK[a.pk][0]);if(a.type==='dep')p.push('연 '+a.rate+'%');if(a.type==='sav')p.push('연 '+a.rate+'%',fqTxt(a,a.amt,a.per));if(a.low)p.push('조합 저율 '+a.lrate+'%'+(ES[a.id]<1?' (일부 한도초과)':''));return p.length?'<div class="tag2">'+p.join(' · ')+'</div>':''})()+'<div class="mu">'+info+'</div></div><div style="text-align:right"><b>'+cur+'</b><div class="acts"><button class="sm" data-e="'+a.id+'" aria-label="'+esc(a.name||TY[a.type][0])+' 수정">수정</button><button class="sm" data-d="'+a.id+'" aria-label="'+esc(a.name||TY[a.type][0])+' 삭제">삭제</button></div></div></div>'})()}).join(''):'<div class="emp">아직 등록된 자산이 없어요. 아래에서 추가해 보세요.</div>';
 }
-
-
 function intr(a){var r=(a.rate||0)/100;return a.type==='dep'?a.amt*r*a.term/12:a.amt*r/12*a.term*(a.term+1)/2}
 function renderIntOld(){
  var T=new Date(),y0=T.getFullYear(),tx=S.tax?0.154:0,by={};
@@ -581,7 +584,7 @@ function renderGoal(){
  h+='<div class="gnw"><div><span>현재</span><b>'+krw(now)+'</b></div><i></i><div><span>목표</span><b>'+krw(g.amt)+'</b></div></div><div class="mu geta">'+eta+'</div>'+
   '<button type="button" class="gdt" id="gdt" aria-expanded="'+GDET+'" aria-controls="gdetail">'+(GDET?'접기 ▲':'자세히 보기 ▼')+'</button>'+
   '<div class="gl" id="gdetail"'+(GDET?'':' hidden')+'>'+
-  '<div><span>목표일</span> <b>'+fmtD(gd)+'</b> '+(dd>0?'(D-'+dd+')':'(지났어요)')+'</div>'+
+  '<div><span>목표일</span> <b>'+fmtD(gd)+'</b> '+(dd>0?'<span class="nw">('+dd.toLocaleString('ko-KR')+'일 남음)</span>':'(지났어요)')+'</div>'+
   '<div><span>목표일 예상 자산</span> <b>'+krw(pf)+'</b> '+(ok?'<span class="gain">목표 달성 가능</span>':'<span class="bad">'+krw(short)+' 부족</span>')+'</div>'+
   (!ok&&dd>0?'<div><span>매월 약 <b>'+krw(short/mo)+'</b>씩 더 모으면 가능해요 (이자 제외한 단순 계산)</span></div>':'')+'</div>';
  el.innerHTML=h}
@@ -605,35 +608,34 @@ function renderComp(){var el=$('cmp');if(!S.assets.some(function(a){return !a.do
  S.assets.forEach(function(a){if(a.done)return;var v=val(a,d);if(!(v>0))return;var ty=typeAt(a,d),m=matD(a),nm=esc(a.name||TY[a.type][0]);
   nm=ty!==a.type?nm+' 만기금':m?nm+' <span class="cmd">'+(m.getFullYear()+'.'+String(m.getMonth()+1).padStart(2,'0'))+' 만기</span>':nm;
   (by[ty]=by[ty]||{v:0,l:[]}).v+=v;by[ty].l.push({n:nm,v:v,mt:!!m&&ty===a.type});t+=v});
- var h='<div class="cmph"><b>자산 구성 비율</b><div class="seg">'+[0,1,3,5,10].map(function(y){return'<button type="button" data-cy="'+y+'" class="'+(y===CMP_Y?'on':'')+'">'+(y?y+'년 뒤':'현재')+'</button>'}).join('')+'</div></div>';
+ var h='<div class="cmph"><b>'+(CMP_Y?CMP_Y+'년 뒤 예상 구성':'지금 자산 구성')+'</b><span class="mu">위에서 연도를 누르면 그때의 구성을 볼 수 있어요</span></div>';
  if(!(t>0)){el.innerHTML=h+'<div class="mu" style="padding:8px 0">이 시점에 남아 있는 자산이 없어요.</div>';return}
- var ks=Object.keys(TY).filter(function(k){return by[k]}).sort(function(a,b){return by[b].v-by[a].v});
- // 원형(도넛) 그래프: 원 둘레를 비율만큼 나눠 색칠해요
- var R=60,C=2*Math.PI*R,gap=ks.length>1?2:0,off=0,arcs=ks.map(function(k){var len=by[k].v/t*C,d=Math.max(0,len-gap),s='<circle cx="80" cy="80" r="'+R+'" fill="none" stroke="'+TY[k][1]+'" stroke-width="22" stroke-dasharray="'+d.toFixed(2)+' '+(C-d).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'"/>';off+=len;return s}).join('');
- h+='<div class="donut" role="img" aria-label="자산 구성 비율: '+ks.map(function(k){return TY[k][0]+' '+pctTxt(by[k].v,t)}).join(', ')+'"><svg viewBox="0 0 160 160" aria-hidden="true"><g transform="rotate(-90 80 80)">'+arcs+'</g></svg>'+
-  '<div class="dc"><span>'+(CMP_Y?CMP_Y+'년 뒤 예상':'현재 총자산')+'</span><b>'+krw(t)+'</b></div></div>';
+ var ks=Object.keys(CL).filter(function(k){return by[k]}).sort(function(a,b){return by[b].v-by[a].v});
  h+=ks.map(function(k){var o=by[k];o.l.sort(function(a,b){return b.v-a.v});
-  return'<div class="crow"><span class="cdot" style="background:'+TY[k][1]+'"></span><span class="cn">'+TY[k][0]+'</span><span class="mu">'+krw(o.v)+'</span><b>'+pctTxt(o.v,t)+'</b></div>'+
+  return'<div class="crow"><span class="cdot" style="background:'+CL[k][1]+'"></span><span class="cn">'+CL[k][0]+'</span><span class="mu">'+krw(o.v)+'</span><b>'+pctTxt(o.v,t)+'</b></div>'+
    ((o.l.length>1||o.l.some(function(x){return x.n.indexOf('만기')>=0}))?'<div class="csub mu">'+o.l.map(function(x){return'<div>'+x.n+' · '+pctTxt(x.v,t)+'</div>'}).join('')+'</div>':'')}).join('');
- h+='<div class="mu" style="margin-top:6px">'+(CMP_Y?'만기가 지난 예금·적금은 받은 돈이 현금이 되니 <b>현금·기타</b>로 계산해요. ':'')+'비율은 반올림해서 합이 100%와 조금 다를 수 있어요</div>';
+ h+='<div class="mu" style="margin-top:6px">비율은 반올림해서 합이 100%와 조금 다를 수 있어요</div>';
  el.innerHTML=h}
-$('cmp').onclick=function(e){var b=e.target.closest('[data-cy]');if(b){CMP_Y=+b.dataset.cy;renderComp()}};
+// 연도별 자산 변화 + 그때의 구성: 막대그래프 하나로 보여 주고, 연도(막대)를 누르면 아래에 그 해의 구성 비율이 나와요
 function renderChart(){
- if(!S.assets.length)return;
- var T=new Date(),P=[0,1,3,5,10],W=360,H=240,pt=30,pb=46,pl=6,sl=(W-2*pl)/5,bw=44,g='';
- var cols=P.map(function(y){var d=addM(T,y*12),c={t:total(d)};for(var k in TY)c[k]=total(d,k);return c}),mx=Math.max.apply(null,cols.map(function(c){return c.t}).concat([1])),n0=cols[0].t;
+ if(!S.assets.length){$('chart').innerHTML='<div class="emp">자산을 추가하면 그래프가 나타나요.</div>';$('leg').innerHTML='';return}
+ var T=new Date(),P=[0,1,3,5,10],W=360,H=200,pt=26,pb=1,pl=6,sl=(W-2*pl)/5,bw=44,g='',used={},si=P.indexOf(CMP_Y);
+ var cols=P.map(function(y){var d=addM(T,y*12),c={t:total(d)};for(var k in CL){c[k]=total(d,k);if(c[k]>0)used[k]=1}return c}),mx=Math.max.apply(null,cols.map(function(c){return c.t}).concat([1])),n0=cols[0].t;
+ // 고른 연도 칸은 옅은 바탕으로 표시해요(아래 연도 버튼과 이어져 보여요)
+ g+='<rect x="'+(pl+si*sl+3)+'" y="2" width="'+(sl-6)+'" height="'+(H+20)+'" rx="10" fill="var(--nw)"/>';
  cols.forEach(function(c,i){var x=pl+i*sl+(sl-bw)/2,y0=H-pb,cx=x+bw/2;
-  for(var k in TY){var h=(H-pt-pb)*c[k]/mx;if(h>0){y0-=h;g+='<rect x="'+x+'" y="'+y0+'" width="'+bw+'" height="'+h+'" fill="'+TY[k][1]+'" rx="3"/>'}}
+  for(var k in CL){var h=(H-pt-pb)*c[k]/mx;if(h>0){y0-=h;g+='<rect x="'+x+'" y="'+y0+'" width="'+bw+'" height="'+h+'" fill="'+CL[k][1]+'" rx="3"/>'}}
   g+='<text x="'+cx+'" y="'+(y0-6)+'" text-anchor="middle" font-size="11" font-weight="700" fill="var(--tx)">'+sk(c.t)+'</text>';
-  g+='<text x="'+cx+'" y="'+(H-pb+16)+'" text-anchor="middle" font-size="12" fill="var(--tx)">'+(i?P[i]+'년':'현재')+'</text>';
-  if(i&&n0>0)g+='<text x="'+cx+'" y="'+(H-pb+31)+'" text-anchor="middle" font-size="10" fill="var(--ac)">'+(c.t>=n0?'+':'-')+sk(Math.abs(c.t-n0))+'</text>'});
- // 10년 안에 만기가 오는 예금·적금이 있으면, 그래프가 어떤 가정으로 그려졌는지 알려 줘요
+  g+='<rect data-cy="'+P[i]+'" x="'+(pl+i*sl)+'" y="0" width="'+sl+'" height="'+H+'" fill="transparent" style="cursor:pointer"/>'});
  var mat=S.assets.some(function(a){return !a.done&&(a.type==='dep'||a.type==='sav')&&a.term>0&&a.start&&addM(new Date(a.start),a.term)<=addM(T,120)});
- $('chart').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:520px;display:block;margin:0 auto" role="img" aria-label="현재, 1년, 3년, 5년, 10년 자산 변화"><line x1="0" x2="'+W+'" y1="'+(H-pb)+'" y2="'+(H-pb)+'" stroke="var(--bd)"/>'+g+'</svg>'+
-  (mat?'<p class="mu chn">만기가 된 예금·적금은 받은 돈을 <b>현금·기타</b>(회색)로 옮겨 그렸어요. 다시 예금하지 않는다고 보고 만기 뒤 이자는 넣지 않았어요.</p>':'')}
+ $('chart').innerHTML='<div class="cwrap"><svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block" role="img" aria-label="현재, 1년, 3년, 5년, 10년 자산 변화: '+P.map(function(y,i){return(y?y+'년 뒤 ':'현재 ')+krw(cols[i].t)}).join(', ')+'"><line x1="0" x2="'+W+'" y1="'+(H-pb)+'" y2="'+(H-pb)+'" stroke="var(--bd)"/>'+g+'</svg>'+
+  '<div class="cyr" role="group" aria-label="구성을 볼 연도">'+P.map(function(y,i){var on=y===CMP_Y,dv=cols[i].t-n0;return'<button type="button" data-cy="'+y+'" aria-pressed="'+on+'" class="'+(on?'on':'')+'"><b>'+(y?y+'년':'현재')+'</b><span>'+(i&&n0>0&&!S.hide?(dv>=0?'+':'-')+sk(Math.abs(dv)):'&nbsp;')+'</span></button>'}).join('')+'</div></div>'+
+  (mat?'<p class="mu chn">만기가 된 예금·적금은 받은 돈을 <b>만기 받은 돈</b>으로 따로 칠했어요. 다시 예금하지 않는다고 보고 만기 뒤 이자는 넣지 않았어요.</p>':'');
+ $('leg').innerHTML=Object.keys(CL).filter(function(k){return used[k]}).map(function(k){return'<span><i style="background:'+CL[k][1]+'"></i>'+CL[k][0]+'</span>'}).join('')}
+$('chart').onclick=function(e){var b=e.target.closest('[data-cy]');if(b){CMP_Y=+b.getAttribute('data-cy');renderChart();renderComp();var f=$('chart').querySelector('.cyr [data-cy="'+CMP_Y+'"]');if(f&&b.tagName==='BUTTON')f.focus()}};
 // n: 동물 이름(캐릭터 고르기에 표시), gn: 간식 이름(목표 그래프 설명에 표시)
 var PETS={cat:{e:'🐱',n:'고양이',g:'🐟',gn:'생선'},dog:{e:'🐶',n:'강아지',g:'🦴',gn:'뼈다귀'},rabbit:{e:'🐰',n:'토끼',g:'🥕',gn:'당근'},bear:{e:'🐻',n:'곰',g:'🍯',gn:'꿀'},hamster:{e:'🐹',n:'햄스터',g:'🌻',gn:'해바라기씨'},panda:{e:'🐼',n:'판다',g:'🎋',gn:'대나무'},monkey:{e:'🐵',n:'원숭이',g:'🍌',gn:'바나나'},mouse:{e:'🐭',n:'생쥐',g:'🧀',gn:'치즈'}};
-function renderPets(){var P=PETS[S.pet]||PETS.cat;$('gpick').innerHTML='<span style="font-size:18px">'+P.e+' → '+P.g+'</span> <span class="mu">'+P.n+' · 눌러서 바꾸기</span>'}
+function renderPets(){var P=PETS[S.pet]||PETS.cat;$('gpick').innerHTML='<span style="font-size:1.125rem">'+P.e+' → '+P.g+'</span> <span class="mu">'+P.n+' · 눌러서 바꾸기</span>'}
 function openPets(){var cur=S.pet||'cat',o=document.createElement('div');o.className='cel';o.id='pmodal';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','응원 캐릭터 선택');
  o.innerHTML='<div class="cb" style="width:100%;max-width:380px;text-align:left"><b>응원 캐릭터를 골라 주세요</b><div class="mu" style="margin:4px 0 12px">목표에 도착하면 간식을 먹어요 😋</div><div class="pets">'+Object.keys(PETS).map(function(k){var x=PETS[k];return'<button type="button" data-p="'+k+'" class="pc'+(cur===k?' on':'')+'" aria-label="'+x.n+' (간식: '+x.gn+')"><span>'+x.e+'→'+x.g+'</span><small>'+x.n+'</small></button>'}).join('')+'</div><button type="button" class="btn" id="pclose" style="width:100%;margin-top:12px">닫기</button></div>';
  o.onclick=function(e){var b=e.target.closest('[data-p]');if(b){S.pet=b.dataset.p;save();renderPets();renderGoal();o.remove();return}if(e.target===o||e.target.id==='pclose')o.remove()};
@@ -655,7 +657,7 @@ function checkMat(){var tk=todayKey(),ch=false;
  showNext()}
 function showNext(){if($('mpop')||$('pmodal'))return;var a=S.assets.filter(function(x){return x.done&&x.auto&&!x.ack})[0];if(a)matPop(a)}
 function matPop(a){var f=fin(a),k=Math.floor(Math.random()*MSG.length),o=document.createElement('div');o.className='cel';o.id='mpop';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
- o.innerHTML=confetti()+'<div class="cb" style="width:100%;max-width:380px"><div class="ce">'+EM[k]+'</div><b>'+esc(a.name||TY[a.type][0])+' 만기됐어요!</b><div class="mu" style="margin-top:6px">'+MSG[k]+'</div><div style="margin:12px 0;font-size:16px">받은 금액 <b>'+krw(f.got)+'</b><div class="mu">이자 +'+krw(f.i)+(f.g?' · 정부 지원금 +'+krw(f.g):'')+'</div></div><div class="mu" style="margin-bottom:10px">이 돈을 다시 예금·적금에 넣을까요?<br>고르지 않으면 <b>현금 자산</b>으로 보관돼요.</div><div style="display:grid;gap:8px"><button class="btn p" data-r="dep">예금으로 다시 넣기</button><button class="btn p" data-r="sav">적금으로 다시 넣기</button><button class="btn" data-r="cash">현금으로 둘게요</button></div></div>';
+ o.innerHTML=confetti()+'<div class="cb" style="width:100%;max-width:380px"><div class="ce">'+EM[k]+'</div><b>'+esc(a.name||TY[a.type][0])+' 만기됐어요!</b><div class="mu" style="margin-top:6px">'+MSG[k]+'</div><div style="margin:12px 0;font-size:1rem">받은 금액 <b>'+krw(f.got)+'</b><div class="mu">이자 +'+krw(f.i)+(f.g?' · 정부 지원금 +'+krw(f.g):'')+'</div></div><div class="mu" style="margin-bottom:10px">이 돈을 다시 예금·적금에 넣을까요?<br>고르지 않으면 <b>현금 자산</b>으로 보관돼요.</div><div style="display:grid;gap:8px"><button class="btn p" data-r="dep">예금으로 다시 넣기</button><button class="btn p" data-r="sav">적금으로 다시 넣기</button><button class="btn" data-r="cash">현금으로 둘게요</button></div></div>';
  o.onclick=function(e){var b=e.target.closest('[data-r]');if(!b&&e.target!==o)return;var r=b?b.dataset.r:'cash';a.ack=true;save();o.remove();if(r==='dep'||r==='sav')startRoll(a,r,f);showNext()};
  document.body.appendChild(o)}
 function startRoll(a,kind,f){reset();roll={cid:a.cashId,kind:kind};$('type').value=kind;fields();$('name').value=a.name||'';setBank(a.bank||'');if(kind==='dep')setM('amt',Math.floor(f.got));$('start').value=todayKey();
@@ -689,7 +691,9 @@ function gview(){var h=!!(S.goal&&S.goal.amt>0),ed=gedit;
  $('grow').style.display=ed?'':'none';$('gpr').style.display=ed?'':'none';$('gex').style.display=ed?'':'none';if(ed)renderGex();$('gsave').style.display=ed?'':'none';$('gcan').style.display=ed?'':'none';
  var sb=h&&!ed&&GDET;$('gedit').style.display=sb?'':'none';$('gclr').style.display=sb?'':'none';$('gbtn').style.display=(ed||sb)?'':'none';
  // 자리: 목표가 있으면 총자산 바로 아래, 아직 없으면 홈 맨 아래(그래프 아래)
- var gc=$('gcard'),cc=$('chart').closest('.c');if(h){if(gc.nextElementSibling!==cc)cc.parentNode.insertBefore(gc,cc)}else if(cc.nextElementSibling!==gc)cc.parentNode.insertBefore(gc,cc.nextElementSibling)}
+ var gc=$('gcard'),cc=$('chart').closest('.c');if(h){if(gc.nextElementSibling!==cc)cc.parentNode.insertBefore(gc,cc)}else if(cc.nextElementSibling!==gc)cc.parentNode.insertBefore(gc,cc.nextElementSibling)
+ // 백업 알림은 위쪽 카드(목표가 있으면 목표, 없으면 그래프) 바로 아래
+ var bk=$('bkr'),up=h?gc:cc;if(up.nextElementSibling!==bk)up.after(bk)}
 $('gbox').addEventListener('click',function(e){var t=e.target;
  if(t.id==='gdt'){GDET=!GDET;renderGoal();gview();$('gdt').focus();return}
  if(t.id==='gstart'){gedit=true;renderGoal();gview();$('gamt').focus()}});
@@ -714,7 +718,6 @@ function fields(){
  $('ht').textContent=t==='sav'?'계속 넣는 적금(주택청약 등)은 비워두세요':'';$('ht').style.display=t==='sav'?'':'none';
 }
 function reset(){edit=null;if(window.amtWarn)amtWarn(false);$('adv').open=false;['name','amt','rate','term','add','bank','bank2'].forEach(function(i){$(i).value=''});bk();$('low').checked=false;$('lrate').value='1.4';$('lowo').style.display='none';$('gov').checked=false;$('gp').value='';$('gf').value='';$('notax').checked=false;$('govo').style.display='none';$('start').value=new Date().toISOString().slice(0,10);$('ft').textContent='자산 추가';$('save').textContent='추가하기';$('prod').value='';$('pkind').value='isa';$('pstart').value='';$('freq').value='m';$('freqi').value='m';roll=null;$('rollnote').style.display='none';$('cancel').style.display='';if(PRES[$('type').value])$('type').value=PRES[$('type').value].t;fields()}
-
 // 상품을 고르면 이름·기간·정부 지원 등 복잡한 칸을 미리 채워요(금리·금액은 그대로 둬요)
 // 적금 ↔ 다른 종류로 바꾸면 금액 칸의 뜻(매번 넣는 돈 ↔ 전체 금액)이 달라져요. 입력해 둔 금액이 있으면 확인하라고 알려 줘요
 function amtWarn(on){var w=$('amtw');if(!on){if(w)w.remove();return}
@@ -726,9 +729,9 @@ $('type').onchange=function(){var p=PRES[this.value],nm=$('name').value,pt=this.
  if(!p){if(Object.keys(PRES).some(function(k){return PRES[k].n===nm}))$('name').value='';return}
  $('name').value=p.n;if(p.t==='sav')$('term').value=p.term||'';if(p.pk)$('pkind').value=p.pk;
  if(p.t==='sav'){var gv=!!(p.gp||p.gf);$('gov').checked=gv;$('govo').style.display=gv?'':'none';$('gp').value=p.gp||'';if(p.gf)setM('gf',p.gf);else $('gf').value='';$('notax').checked=!!p.gp;if(gv)$('adv').open=true}};$('bank').onchange=bk;$('low').onchange=function(){$('lowo').style.display=this.checked?'':'none'};
-// 입력 오류 안내: 칸 아래 문구 + 빨간 테두리 + 화면 읽기용 aria. 고치기 시작하면 바로 사라져요
+// 입력 오류 안내: 칸 아래 ⓘ 아이콘·문구 + 빨간 테두리·옅은 빨강 바탕 + 화면 읽기용 aria. (칸을 누를 때 테두리는 진한 글자색이라 오류와 헷갈리지 않아요) 고치기 시작하면 바로 사라져요
 function fErr(id,msg){var el=$(id),f=el.closest('.f')||el.parentNode,m=$('err-'+id);if(!m){m=document.createElement('div');m.className='ferr';m.id='err-'+id;el.insertAdjacentElement('afterend',m)}
- m.textContent=msg;el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby','err-'+id);f.classList.add('bad')}
+ m.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5h.01"/></svg>';m.appendChild(document.createTextNode(msg));el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby','err-'+id);f.classList.add('bad')}
 function fOk(id){var el=$(id),m=$('err-'+id);if(m)m.remove();el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby');var f=el.closest('.f');if(f)f.classList.remove('bad')}
 function fClear(){['amt','start','term'].forEach(fOk)}
 ['amt','start','term'].forEach(function(id){$(id).addEventListener('input',function(){fOk(id)});$(id).addEventListener('change',function(){fOk(id)})});
@@ -823,15 +826,17 @@ $('chkok').onclick=function(){var T=new Date(),tk=todayKey(),b0=total(T),nch=0;
  // 끝났다는 확인: 바뀐 자산 수와 총자산 변화를 짧게 알려 줘요
  var dt=Math.round(total(T)-b0);
  toast('✅ '+(+tk.slice(5,7))+'월 잔액 업데이트 완료'+(nch?' · '+nch+'개 변경'+(S.hide||!dt?'':', 총자산 '+(dt>0?'+':'−')+krwRaw(Math.abs(dt))):' · 바뀐 금액 없음'))};
-// 백업 알림: 자산이 있는데 백업을 안 했거나 30일이 지나면 홈 맨 위에 알려 줘요. "나중에"는 7일 동안 숨겨요
+// 백업 알림: 백업을 안 했거나 30일이 지나면 목표 카드 아래에 알려 줘요. 처음 쓰는 사람을 겁주지 않게, 자산을 처음 넣고 3일이 지났거나 자산이 3개 이상일 때부터 보여요. "나중에"는 7일 동안 숨겨요
 function bkRemind(t){var el=$('bkr'),now=Date.now();
  if(!S.assets.length||(S.bkSnooze&&S.bkSnooze>now)){el.style.display='none';return}
+ if(!S.since){S.since=now;save()}
+ if(!t&&S.assets.length<3&&now-S.since<3*864e5){el.style.display='none';return}
  var days=t?Math.floor((now-new Date(t.replace(/\./g,'-')+'T00:00:00').getTime())/864e5):null;
  if(t&&!(days>=30)){el.style.display='none';return}
- el.innerHTML='<div><b><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg>'+(t?'백업한 지 '+days+'일 지났어요':'아직 백업한 적이 없어요')+'</b><div class="mu">폰을 바꾸면 기록이 사라질 수 있어요</div></div><div class="bkrb"><button type="button" class="btn p" id="bkrgo">백업</button><button type="button" class="btn" id="bkrno">나중에</button></div>';
+ el.innerHTML='<div><b><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg>'+(t?'백업한 지 '+days+'일 지났어요':'아직 백업한 적이 없어요')+'</b><div class="mu">폰을 바꾸면 기록이 사라질 수 있어요</div></div><div class="bkrb"><button type="button" class="btn s" id="bkrgo">백업하기</button><button type="button" class="btn" id="bkrno">나중에</button></div>';
  el.style.display='';$('bkrgo').onclick=function(){$('bkout').click()};$('bkrno').onclick=function(){S.bkSnooze=now+7*864e5;save();el.style.display='none';chkRemind()}}
-// 알림 두 개를 총자산 카드 바로 아래로 옮겨요(첫 화면에서 총자산이 가장 먼저 보이게)
-(function(){var hc=document.querySelector('.w>.c');if(hc){hc.after($('chkr'));hc.after($('bkr'))}})();
+// 잔액 업데이트 알림은 총자산 카드 바로 아래, 백업 알림은 목표 카드 아래로 옮겨요(총자산과 목표가 먼저 보이게)
+(function(){var hc=document.querySelector('.w>.c');if(hc)hc.after($('chkr'));$('gcard').after($('bkr'))})();
 function isApp(){return(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
 $('bkout').onclick=function(){var tk=todayKey(),fn='asset-backup-'+tk+'.json',o={app:'asset-manager',format:1,exportedAt:new Date().toISOString(),data:S},
  txt=JSON.stringify(o,null,2),done=function(m){try{localStorage.setItem(LBK,fmtD(new Date()))}catch(e){}bkInfo();$('bkmsg').textContent=m};
@@ -910,7 +915,7 @@ var IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='Mac
 if(IOS&&!isApp()){$('inst').textContent='📲 홈 화면에 추가';$('inst').style.display=''}
 function iosGuide(){var o=document.createElement('div');o.className='cel';o.id='ipop';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','홈 화면에 추가하는 방법');
  o.innerHTML='<div class="cb" style="width:100%;max-width:380px;text-align:left"><div class="ce" style="text-align:center">📲</div><b style="display:block;text-align:center">홈 화면에 앱으로 추가하기</b>'+
-  '<ol style="padding-left:20px;margin:12px 0;line-height:1.7;font-size:14px"><li><b>공유 버튼</b>(네모에 위쪽 화살표 ⬆)을 눌러요.<div class="mu">안 보이면 주소창 옆 <b>•••</b> 버튼을 누른 뒤 <b>공유</b>를 골라요.</div></li>'+
+  '<ol style="padding-left:20px;margin:12px 0;line-height:1.7;font-size:.875rem"><li><b>공유 버튼</b>(네모에 위쪽 화살표 ⬆)을 눌러요.<div class="mu">안 보이면 주소창 옆 <b>•••</b> 버튼을 누른 뒤 <b>공유</b>를 골라요.</div></li>'+
   '<li>목록을 아래로 내려 <b>홈 화면에 추가</b>를 눌러요.</li><li><b>웹 앱으로 열기</b>가 보이면 켜 두고, 오른쪽 위 <b>추가</b>를 눌러요.</li><li>홈 화면의 <b>내 자산</b> 아이콘으로 열어요.</li></ol>'+
   '<div class="mu" style="margin-bottom:12px">홈 화면 앱은 지금 이 브라우저와 데이터가 따로 저장돼요. 여기서 입력한 내용이 있다면 먼저 <b>내 자산 → 백업 파일 저장</b>을 한 뒤, 홈 화면 앱에서 불러오세요.</div>'+
   '<button type="button" class="btn p" style="width:100%">알겠어요</button></div>';
