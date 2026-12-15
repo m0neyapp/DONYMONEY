@@ -46,7 +46,9 @@ input,select{width:100%;border:1px solid var(--bd);background:var(--bg);border-r
 input,select{min-width:0;max-width:100%;display:block;font-size:1rem}
 input:not([type=checkbox]),select{height:44px}
 input[type=date]{-webkit-appearance:none;appearance:none;text-align:left;line-height:normal}
-input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0;line-height:44px}
+/* 아이폰: 날짜 글자가 칸 위쪽에 붙지 않고 세로 가운데에 오게 */
+input[type=date]{line-height:44px;padding-top:0;padding-bottom:0}
 input[type=date]::-webkit-datetime-edit{padding:0}
 .f{min-width:0}
 .gex{background:var(--ac2);border:1px solid var(--bd);border-radius:12px;padding:4px 14px;margin-top:12px}
@@ -443,8 +445,8 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
 // 자산 종류와 그래프 색 (앱의 코랄 테라코타와 어울리는 따뜻한 색 조합)
 // 자산 색: 코랄 브랜드와 어울리는 따뜻한 톤. 색약인 사람도 구분되게 밝기와 색상을 서로 벌려 뒀어요
 var TY={dep:['예금','#3d6a96'],sav:['적금','#e3a23b'],inv:['주식·펀드','#7d4e7a'],pen:['ISA·연금','#5f8f86'],cash:['현금·기타','#bcaea4']};
-// 그래프·구성 비율용 색: 만기가 지난 예금·적금의 받은 돈은 '만기 받은 돈'(따뜻한 살구색)으로 따로 칠해요. 맨 아래에 쌓아서 예금이 만기되면 같은 자리에서 색만 바뀌어요
-var CL=Object.assign({mat:['만기 받은 돈','#e8a58f']},TY);
+// 그래프·구성 비율용 색: 만기가 지난 예금·적금의 받은 돈은 '만기 받은 돈'(예금보다 옅은 하늘색)으로 따로 칠해요. 맨 아래에 쌓아서 예금이 만기되면 같은 자리에서 진한 파랑이 옅은 파랑으로 바뀌어요
+var CL=Object.assign({mat:['만기 받은 돈','#8db6db']},TY);
 // ISA·연금 계좌 종류: 이름, 연 세액공제 대상 납입 한도(원, 0이면 세액공제 없음)
 var PK={isa:['ISA',0],pension:['연금저축',6e6],irp:['IRP',9e6]};
 var S={assets:[],tax:true,yrs:10,goal:null},edit=null;
@@ -513,7 +515,7 @@ function fmtD(d){return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0
 function render(){calcE();
  var T=new Date(),n0=total(T);
  $('now').innerHTML=krw(n0);renderMom(n0);eyeBtn();
- $('tax').checked=!!S.tax;$('gamt').classList.toggle('hidv',!!S.hide);$('nowb').textContent=S.assets.some(function(a){return a.type==='dep'||a.type==='sav'})?'· 이자 '+txL():'';renderPets();renderGoal();gview();renderChart();renderYears();renderSave();renderInt();renderDone();bkInfo();renderComp();
+ $('tax').checked=!!S.tax;$('gamt').classList.toggle('hidv',!!S.hide);$('nowb').textContent=S.assets.some(function(a){return a.type==='dep'||a.type==='sav'})?'· 이자 '+txL():'';renderPets();renderGoal();gview();renderChart();renderYears();renderSave();renderInt();renderDone();bkInfo();renderComp(true);
  setTimeout(checkMs,0);
  // list
  // 내 자산 목록: 종류별로 접고 펼칠 수 있어요. 직접 접거나 펼친 적이 없으면 자산이 6개 이하일 땐 펼쳐 두고, 많으면 접어 둬요
@@ -603,7 +605,7 @@ function sk(n){if(S.hide)return'';return n>=1e8?(n/1e8).toFixed(1).replace('.0',
 // 자산 구성 비율: 종류별(예금·적금·주식·현금)로 전체 자산의 몇 %인지, 그 안의 자산별 비율까지
 var CMP_Y=0;
 function pctTxt(v,t){var p=v/t*100;return(p>0&&p<1?'1% 미만':Math.round(p)+'%')}
-function renderComp(){var el=$('cmp');if(!S.assets.some(function(a){return !a.done})){el.innerHTML='';return}
+function renderComp(full){var el=$('cmp');if(full)el.style.minHeight='';if(!S.assets.some(function(a){return !a.done})){el.innerHTML='';return}
  var d=addM(new Date(),CMP_Y*12),by={},t=0;
  S.assets.forEach(function(a){if(a.done)return;var v=val(a,d);if(!(v>0))return;var ty=typeAt(a,d),m=matD(a),nm=esc(a.name||TY[a.type][0]);
   nm=ty!==a.type?nm+' 만기금':m?nm+' <span class="cmd">'+(m.getFullYear()+'.'+String(m.getMonth()+1).padStart(2,'0'))+' 만기</span>':nm;
@@ -622,7 +624,7 @@ function renderChart(){
  var T=new Date(),P=[0,1,3,5,10],W=360,H=200,pt=26,pb=1,pl=6,sl=(W-2*pl)/5,bw=44,g='',used={},si=P.indexOf(CMP_Y);
  var cols=P.map(function(y){var d=addM(T,y*12),c={t:total(d)};for(var k in CL){c[k]=total(d,k);if(c[k]>0)used[k]=1}return c}),mx=Math.max.apply(null,cols.map(function(c){return c.t}).concat([1])),n0=cols[0].t;
  // 고른 연도 칸은 옅은 바탕으로 표시해요(아래 연도 버튼과 이어져 보여요)
- g+='<rect x="'+(pl+si*sl+3)+'" y="2" width="'+(sl-6)+'" height="'+(H+20)+'" rx="10" fill="var(--nw)"/>';
+ g+='<rect id="chl" data-sl="'+sl+'" data-pl="'+pl+'" x="'+(pl+si*sl+3)+'" y="2" width="'+(sl-6)+'" height="'+(H+20)+'" rx="10" fill="var(--nw)"/>';
  cols.forEach(function(c,i){var x=pl+i*sl+(sl-bw)/2,y0=H-pb,cx=x+bw/2;
   for(var k in CL){var h=(H-pt-pb)*c[k]/mx;if(h>0){y0-=h;g+='<rect x="'+x+'" y="'+y0+'" width="'+bw+'" height="'+h+'" fill="'+CL[k][1]+'" rx="3"/>'}}
   g+='<text x="'+cx+'" y="'+(y0-6)+'" text-anchor="middle" font-size="11" font-weight="700" fill="var(--tx)">'+sk(c.t)+'</text>';
@@ -632,7 +634,11 @@ function renderChart(){
   '<div class="cyr" role="group" aria-label="구성을 볼 연도">'+P.map(function(y,i){var on=y===CMP_Y,dv=cols[i].t-n0;return'<button type="button" data-cy="'+y+'" aria-pressed="'+on+'" class="'+(on?'on':'')+'"><b>'+(y?y+'년':'현재')+'</b><span>'+(i&&n0>0&&!S.hide?(dv>=0?'+':'-')+sk(Math.abs(dv)):'&nbsp;')+'</span></button>'}).join('')+'</div></div>'+
   (mat?'<p class="mu chn">만기가 된 예금·적금은 받은 돈을 <b>만기 받은 돈</b>으로 따로 칠했어요. 다시 예금하지 않는다고 보고 만기 뒤 이자는 넣지 않았어요.</p>':'');
  $('leg').innerHTML=Object.keys(CL).filter(function(k){return used[k]}).map(function(k){return'<span><i style="background:'+CL[k][1]+'"></i>'+CL[k][0]+'</span>'}).join('')}
-$('chart').onclick=function(e){var b=e.target.closest('[data-cy]');if(b){CMP_Y=+b.getAttribute('data-cy');renderChart();renderComp();var f=$('chart').querySelector('.cyr [data-cy="'+CMP_Y+'"]');if(f&&b.tagName==='BUTTON')f.focus()}};
+// 연도를 눌렀을 때: 그래프는 다시 그리지 않고 표시만 옮겨요. 아래 구성 목록이 짧아져도 화면이 위로 튀지 않게, 목록 칸 높이는 줄이지 않아요
+$('chart').onclick=function(e){var b=e.target.closest('[data-cy]');if(!b)return;var y=+b.getAttribute('data-cy');if(y===CMP_Y)return;CMP_Y=y;
+ var P=[0,1,3,5,10],i=P.indexOf(y),hl=$('chl');if(hl)hl.setAttribute('x',(+hl.dataset.pl+i*+hl.dataset.sl+3));
+ Array.prototype.forEach.call($('chart').querySelectorAll('.cyr button'),function(x){var on=+x.dataset.cy===y;x.className=on?'on':'';x.setAttribute('aria-pressed',on)});
+ var c=$('cmp'),sy=window.scrollY;c.style.minHeight=c.offsetHeight+'px';renderComp();if(window.scrollY!==sy)window.scrollTo(0,sy)};
 // n: 동물 이름(캐릭터 고르기에 표시), gn: 간식 이름(목표 그래프 설명에 표시)
 var PETS={cat:{e:'🐱',n:'고양이',g:'🐟',gn:'생선'},dog:{e:'🐶',n:'강아지',g:'🦴',gn:'뼈다귀'},rabbit:{e:'🐰',n:'토끼',g:'🥕',gn:'당근'},bear:{e:'🐻',n:'곰',g:'🍯',gn:'꿀'},hamster:{e:'🐹',n:'햄스터',g:'🌻',gn:'해바라기씨'},panda:{e:'🐼',n:'판다',g:'🎋',gn:'대나무'},monkey:{e:'🐵',n:'원숭이',g:'🍌',gn:'바나나'},mouse:{e:'🐭',n:'생쥐',g:'🧀',gn:'치즈'}};
 function renderPets(){var P=PETS[S.pet]||PETS.cat;$('gpick').innerHTML='<span style="font-size:1.125rem">'+P.e+' → '+P.g+'</span> <span class="mu">'+P.n+' · 눌러서 바꾸기</span>'}
@@ -783,7 +789,8 @@ $('gedit').onclick=function(){gedit=true;setM('gamt',S.goal.amt);$('gdate').valu
 $('gcan').onclick=function(){gedit=false;renderGoal();gview()};
 $('gpick').onclick=openPets;
 $('undo').onclick=function(){if(BAK){S.assets=JSON.parse(BAK);BAK=null;save();render();this.style.display='none'}};
-Array.prototype.forEach.call(document.querySelectorAll('.mon'),function(el){el.addEventListener('blur',function(){if(/^[\d,]*$/.test(this.value))return;var n=parseM(this.value);this.value=n>0?fmtM(n):''})});
+// 금액 칸에서 나가면 1,000,000 → 100만원처럼 한글 단위로 바꿔 보여 줘요(나중에 생기는 칸도 포함)
+document.addEventListener('focusout',function(e){var el=e.target;if(!el.classList||!el.classList.contains('mon')||!el.value.trim())return;var n=parseM(el.value);if(n>0){var f=fmtM(n);if(f!==el.value){el.value=f;el.dispatchEvent(new Event('input',{bubbles:true}))}}});
 // 금액 칸: 숫자만 입력하면 쓰는 동안 바로 10,000,000처럼 쉼표를 찍어요("500만"처럼 한글 단위를 쓰면 그대로 둬요)
 document.addEventListener('input',function(e){var el=e.target;if(!el.classList||!el.classList.contains('mon'))return;var v=el.value;if(!/^[\d,]+$/.test(v))return;
  var pos=el.selectionStart==null?v.length:el.selectionStart,dg=v.slice(0,pos).replace(/,/g,'').length,raw=v.replace(/,/g,'').replace(/^0+(?=\d)/,''),f=raw.replace(/\B(?=(\d{3})+(?!\d))/g,',');
