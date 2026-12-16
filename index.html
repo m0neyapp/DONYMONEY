@@ -88,7 +88,7 @@ label{display:block;font-size:.875rem;color:var(--mu);margin:0 0 4px}
 .gh{display:flex;align-items:center;gap:10px;width:100%;background:var(--nw);border:0;border-radius:14px;padding:14px;margin:8px 0 0;color:var(--tx);font:inherit;text-align:left;cursor:pointer}
  .gh .ghx{font-size:.75rem;color:var(--mu);font-weight:500;white-space:nowrap}
  .gh .cdot{width:10px;height:10px;border-radius:50%;flex:none}.gh .ghn{flex:1;font-weight:700;font-size:1rem}.gh small{font-weight:500;color:var(--mu);font-size:.75rem;margin-left:4px}.gh b{font-size:1rem}.gh i{font-style:normal;font-size:.75rem;color:var(--mu);width:14px;text-align:center}
- .as[hidden]{display:none!important}#list>.gh:first-child{margin-top:0}.gh+.as{border-top:0}
+ .as[hidden]{display:none!important}.gh[aria-expanded="true"] .g1{visibility:hidden}#list>.gh:first-child{margin-top:0}.gh+.as{border-top:0}
 .sv{background:var(--ac2);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px;text-align:center}.sv .big{font-size:1.5rem;color:var(--ac)}
 .pets{display:flex;flex-wrap:wrap;gap:6px}.pc{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;flex:1 1 74px}.pc span{font-size:1.125rem;line-height:1.3;white-space:nowrap}.pc small{font-size:.75rem;color:var(--mu)}.pc.on{border-color:var(--ac);background:var(--ac2)}
 #grow label,#grow input{max-width:100%}
@@ -249,7 +249,7 @@ input[type=checkbox]{flex:none;width:20px;min-width:20px;height:20px;margin:0}
 #bkr .bkrb .btn.s{background:var(--nw);color:var(--act);font-weight:700}#bkr .bkrb .btn.s:hover{background:var(--nw);color:var(--act);box-shadow:inset 0 0 0 1px var(--act)}
 /* 11) 그래프 하나로: 연도 버튼이 막대 바로 아래 같은 칸에 붙어 있어요 */
 /* 막대를 누르면 아래 구성 제목이 잠깐 옅게 반짝여서, 어디가 바뀌었는지 알려 줘요 */
-@keyframes cfl{from{background:var(--nw)}to{background:transparent}}.cmph.fl{animation:cfl 1.2s ease-out;border-radius:8px}@media (prefers-reduced-motion:reduce){.cmph.fl{animation:none}}
+@keyframes cfl{from{background:var(--nw)}to{background:transparent}}.cmph.cfx{animation:cfl 1.2s ease-out;border-radius:8px}@media (prefers-reduced-motion:reduce){.cmph.cfx{animation:none}}
 .cwrap{max-width:520px;margin:0 auto}.seg.chm{margin:0 0 10px}.cyr button span.dt{color:var(--mu);font-weight:500;letter-spacing:0}
 .cyr{display:grid;grid-template-columns:repeat(5,1fr);padding:0 1.667%}
 .cyr button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;margin:0 .8333%;padding:4px 0 6px;background:none;border:0;border-radius:0 0 10px 10px;color:var(--mu);cursor:pointer;font:inherit}
@@ -331,7 +331,7 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
 .csub>div{padding:1px 0}.cmd{display:inline-block;font-size:.75rem;font-weight:600;color:var(--ac);background:var(--ac2);border-radius:4px;padding:0 5px;margin-left:2px}
 .gdt{display:block;width:100%;background:none;border:0;color:var(--mu);font-size:.875rem;font-weight:600;padding:10px 0 2px;cursor:pointer}
 #gbox .emp+.btn{margin-top:4px}
-/* 목표 카드: 현재 | 목표 */
+/* 목표 카드: 남은 금액 | 목표 */
 .gnw{display:flex;align-items:center;background:var(--nw);border-radius:14px;padding:12px 4px;margin-top:4px}
 .gnw>div{flex:1;min-width:0;text-align:center}.gnw span{display:block;font-size:.75rem;color:var(--mu)}.gnw b{font-size:1.125rem;letter-spacing:-.02em}
 .gnw>i{width:1px;align-self:stretch;background:var(--bd);margin:2px 0}
@@ -350,7 +350,7 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <div id="chkp" class="chkp" role="dialog" aria-modal="true" aria-labelledby="chkt" hidden><div class="chks">
   <h2 id="chkt"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>이번 달 잔액 업데이트</h2>
-  <p class="mu" style="margin:0 0 12px">바뀐 금액만 고쳐 주세요. 그대로면 손대지 않아도 돼요.<br>예금·적금은 앱이 날짜에 맞춰 자동으로 계산해요.</p>
+  <p class="mu" style="margin:0 0 12px">바뀐 금액만 고쳐 주세요. 그대로면 손대지 않아도 돼요.<br>예·적금은 앱이 날짜에 맞춰 자동으로 계산해요.</p>
   <div id="chkl"></div>
   <div class="row" style="margin-top:14px"><button type="button" class="btn p" id="chkok">저장</button><button type="button" class="btn" id="chkno">닫기</button></div>
 </div></div>
@@ -383,7 +383,7 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
   <div id="earn"></div>
   <div class="taxs"><label><input type="checkbox" id="tax"> 이자에 세금(15.4%) 빼고 보기</label><div class="mu">켜면 홈 총자산·만기 예상 금액도 세금을 뺀 금액(세후)으로 보여요</div><button type="button" class="tlk" data-tip="이자소득, 왜">💡 이자소득, 왜 꼭 확인해야 할까?</button></div>
   <div id="ibox"></div>
-  <p class="mu" style="margin-bottom:0">예금·적금 이자는 만기에 지급된 해의 소득으로 계산했어요. 주식 배당, 비과세·세금우대 상품은 포함하지 않았고, 이자·배당이 합쳐 연 2천만 원을 넘으면 금융소득종합과세 대상이 될 수 있어요. 정확한 세금은 세무 전문가나 국세청에 확인하세요.</p>
+  <p class="mu" style="margin-bottom:0">예·적금 이자는 만기에 지급된 해의 소득으로 계산했어요. 주식 배당, 비과세·세금우대 상품은 포함하지 않았고, 이자·배당이 합쳐 연 2천만 원을 넘으면 금융소득종합과세 대상이 될 수 있어요. 정확한 세금은 세무 전문가나 국세청에 확인하세요.</p>
 </div>
 <div class="c sbc">
   <div id="sbox"></div>
@@ -411,7 +411,11 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
 <div class="c">
   <h2 id="ft">자산 추가</h2>
   <div class="mu" id="rollnote" style="display:none;margin-bottom:10px"></div>  <div class="row">
-    <div class="f"><label for="type">종류</label><select id="type"><option value="dep">예금</option><optgroup label="적금"><option value="sav">적금</option><option value="x1">청년미래적금 일반형</option><option value="x2">청년미래적금 우대형</option><option value="x3">주택청약종합저축</option><option value="x9">청년내일저축계좌</option></optgroup><option value="inv">주식·펀드</option><optgroup label="ISA·연금"><option value="x4">ISA</option><option value="x5">연금저축</option><option value="x6">IRP</option><option value="pen">ISA·연금 (기타)</option></optgroup><optgroup label="현금·기타"><option value="cash">현금·기타</option><option value="x7">파킹통장</option><option value="x8">비상금</option></optgroup></select><div class="mu" id="preh" style="margin-top:4px;display:none">조건을 미리 채웠어요 (참고용, 다르면 고쳐 주세요)</div></div>
+    <div class="f"><label for="type">종류</label><select id="type"><option value="dep">예금</option><option value="sav">적금</option><option value="inv">주식·펀드</option><option value="pen">ISA·연금</option><option value="cash">현금·기타</option></select></div>
+  </div>
+  <!-- 상품(선택): 종류에 맞는 상품만 보여요. 고르면 이름·기간·정부 지원 등을 미리 채워요 -->
+  <div class="row" id="gpre">
+    <div class="f"><label for="pre" id="lpre">상품 (선택)</label><select id="pre"></select><div class="mu" id="preh" style="margin-top:4px;display:none">조건을 미리 채웠어요 (참고용, 다르면 고쳐 주세요)</div></div>
   </div>
   <div class="row">
     <div class="f"><label for="name">이름</label><input id="name" placeholder="예: 정기예금, 비상금 적금"></div>
@@ -431,7 +435,7 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
   </div>
   <!-- 자주 안 쓰는 세금·정부 지원 옵션은 접어 둬요(해당하는 사람만 열면 돼요) -->
   <details class="adv" id="adv"><summary>세금 혜택·정부 지원 <span class="mu">(해당하는 경우만)</span></summary>
-  <button type="button" class="tlk" data-tip="세금 줄이고">💡 예금 이자, 세금 줄이고 싶다면?</button>
+  <button type="button" class="tlk" data-tip="세금 줄이고">💡 예·적금 이자, 세금 줄이고 싶다면?</button>
   <div class="f" id="gl2"><label style="display:flex;gap:8px;align-items:center;cursor:pointer;color:var(--tx)"><input type="checkbox" id="low" style="width:auto"> 조합원 저율과세 예탁금 (농협·수협·신협·새마을금고 등)</label>
     <div id="lowo" style="display:none;margin-top:8px"><label for="lrate">적용 세율</label><select id="lrate"><option value="1.4">1.4% (농특세만, 일반 조합원)</option><option value="5">5% (고소득 준조합원, 2026년)</option><option value="9">9% (고소득 준조합원, 2027년~)</option></select><div class="mu" style="margin-top:4px">예탁금 합계 3천만 원까지만 적용되고, 초과분은 일반 세율(15.4%)로 계산해요. 저율과세 분리과세 이자는 종합과세 판단에서 빼요. 가입 시기·소득 요건에 따라 달라질 수 있어 실제 적용 여부는 금융기관에 확인하세요.</div></div></div>
   <div class="f" id="gg"><label style="display:flex;gap:8px;align-items:center;cursor:pointer;color:var(--tx)"><input type="checkbox" id="gov" style="width:auto"> 정부 지원금이 붙는 적금 (청년미래적금·청년내일저축계좌 등)</label>
@@ -459,7 +463,7 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
 // 자산 종류와 그래프 색 (앱의 코랄 테라코타와 어울리는 따뜻한 색 조합)
 // 자산 색: 코랄 브랜드와 어울리는 따뜻한 톤. 색약인 사람도 구분되게 밝기와 색상을 서로 벌려 뒀어요
 var TY={dep:['예금','#3d6a96'],sav:['적금','#e3a23b'],inv:['주식·펀드','#7d4e7a'],pen:['ISA·연금','#5f8f86'],cash:['현금·기타','#bcaea4']};
-// 그래프·구성 비율용 색: 만기가 지난 예금·적금의 받은 돈은 '만기 받은 돈'(예금보다 옅은 하늘색)으로 따로 칠해요. 맨 아래에 쌓아서 예금이 만기되면 같은 자리에서 진한 파랑이 옅은 파랑으로 바뀌어요
+// 그래프·구성 비율용 색: 만기가 지난 예·적금의 받은 돈은 '만기 받은 돈'(예금보다 옅은 하늘색)으로 따로 칠해요. 맨 아래에 쌓아서 예금이 만기되면 같은 자리에서 진한 파랑이 옅은 파랑으로 바뀌어요
 var CL=Object.assign({mat:['만기 받은 돈','#8db6db']},TY);
 // ISA·연금 계좌 종류: 이름, 연 세액공제 대상 납입 한도(원, 0이면 세액공제 없음)
 var PK={isa:['ISA',0],pension:['연금저축',6e6],irp:['IRP',9e6]};
@@ -479,16 +483,17 @@ function mb(a,b){return(b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getM
 function addM(d,n){var x=new Date(d);x.setMonth(x.getMonth()+n);return x}
 function val(a,d){
  var tx=1-taxR(a),r=(a.rate||0)/100;
- if(a.type==='cash'){var sv=a.drain&&S.assets.filter(function(x){return x.id===a.drain})[0];return sv?Math.max(0,a.amt-sv.amt*paidN(sv,d)):a.amt}
+ // 현금·기타: 이자는 없고, 매달 모으는 돈이 있으면 지금부터 그만큼 늘어나요(금 적립·비상금 모으기 등)
+ if(a.type==='cash'){var sv=a.drain&&S.assets.filter(function(x){return x.id===a.drain})[0],cb=sv?Math.max(0,a.amt-sv.amt*paidN(sv,d)):a.amt;return cb+(a.add||0)*Math.max(0,mb(new Date(),d))}
  if(a.type==='dep'){var el=Math.max(0,Math.min(mb(new Date(a.start),d),a.term));return a.amt*(1+r*el/12*tx)}
  if(a.type==='sav'){var s=new Date(a.start),e=mb(s,d);if(e<0)return 0;var n=a.term>0?a.term:Infinity,iv=0,p;
   if(e>=n){p=n;iv=a.amt*r/12*n*(n+1)/2}else{p=Math.floor(e)+1;for(var i=0;i<p;i++)iv+=a.amt*r/12*Math.max(0,e-i)}
   return a.amt*p+iv*tx+(e>=n?(a.gp?a.amt*p*a.gp/100:0)+(a.gf?a.gf*p:0):0)}
  var t=Math.max(0,mb(new Date(),d))/12,m=r/12;
  return a.amt*Math.pow(1+r,t)+(a.add||0)*(m?(Math.pow(1+m,12*t)-1)/m:12*t)}
-// 만기일: 기간이 정해진 예금·적금만 (없으면 null)
+// 만기일: 기간이 정해진 예·적금만 (없으면 null)
 function matD(a){return((a.type==='dep'||a.type==='sav')&&a.term>0&&a.start)?addM(new Date(a.start),a.term):null}
-// 그 날짜에 이 자산이 어느 종류인지: 만기가 지난 예금·적금은 '만기 받은 돈'(mat)으로 봐요
+// 그 날짜에 이 자산이 어느 종류인지: 만기가 지난 예·적금은 '만기 받은 돈'(mat)으로 봐요
 function typeAt(a,d){var m=matD(a);return(m&&m<=d)?'mat':a.type}
 function total(d,type){return S.assets.reduce(function(s,a){return s+((!a.done&&(!type||typeAt(a,d)===type))?val(a,d):0)},0)}
 // ISA·연금 자산의 설명 줄: ISA는 의무 가입 3년 날짜, 연금저축·IRP는 연말정산 세액공제 예상(참고용)
@@ -504,20 +509,20 @@ function renderMom(n0){var T=new Date(),k=mkey(T);S.hist=S.hist||{};
  if(n0>0){S.histD=S.histD||{};var sn=snapNow(T);if(JSON.stringify(S.histD[k])!==JSON.stringify(sn)){S.histD[k]=sn;save()}}
  var prev=Object.keys(S.hist).filter(function(x){return x<k}).sort().pop(),el=$('mom');
  // 처음 쓰는 사람: 홈에서 바로 첫 자산을 추가할 수 있게 큰 버튼을 보여 줘요
- if(!(n0>0)&&!prev){el.innerHTML=S.assets.some(function(a){return !a.done})?'<div class="mu">자산을 추가하면 매달 얼마나 모았는지 보여 드려요.</div>':'<div class="mu" style="margin:4px 0 12px">예금·적금·주식·통장 잔액을 하나씩 넣으면 총자산과 미래 예상 금액이 계산돼요.</div><button type="button" class="btn p" id="first" style="width:100%">＋ 첫 자산 추가하기</button>';
+ if(!(n0>0)&&!prev){el.innerHTML=S.assets.some(function(a){return !a.done})?'<div class="mu">자산을 추가하면 매달 얼마나 모았는지 보여 드려요.</div>':'<div class="mu" style="margin:4px 0 12px">예·적금·주식·통장 잔액을 하나씩 넣으면 총자산과 미래 예상 금액이 계산돼요.</div><button type="button" class="btn p" id="first" style="width:100%">＋ 첫 자산 추가하기</button>';
   var fb=$('first');if(fb)fb.onclick=function(){reset();showTab('add');$('type').focus()};return}
  if(!prev){el.innerHTML='<div class="momc">📒 이번 달부터 기록을 시작했어요<br><span class="mu">다음 달부터 "지난달보다 얼마 늘었는지" 보여 드려요</span></div>';return}
  // 새로 등록한 자산은 원래 있던 돈을 기록만 한 것이라 "늘어난 돈"에서 빼요(등록할 때의 금액만큼)
  function nreg(from){return S.assets.reduce(function(s,a){return s+(a.reg&&a.reg>from&&a.reg<=k?(a.regv||0):0)},0)}
  var pv=S.hist[prev],nv=nreg(prev),d=n0-pv-nv,pk=mkey(addM(new Date(T.getFullYear(),T.getMonth(),1),-1)),lab=prev===pk?'지난달':(+prev.slice(5))+'월';
  var y0=Object.keys(S.hist).filter(function(x){return x.slice(0,4)===k.slice(0,4)&&x<k}).sort()[0],yd=y0?n0-S.hist[y0]-nreg(y0):0,yr=(y0&&y0!==prev)?' · 올해 '+(yd>=0?'+':'')+krw(yd):'';
- el.innerHTML='<div class="momc '+(d>=0?'up':'dn')+'"><b>'+lab+'보다 '+(d>=0?'+':'')+krw(d)+' '+(d>0?'↑':d<0?'↓':'')+'</b><span class="mu">'+lab+' '+krw(pv)+yr+'</span>'+(nv>0?'<span class="mu" style="display:block;font-size:.75rem">새로 등록한 자산 '+krw(nv)+'은 빼고 계산했어요</span>':'')+'</div>'}
+ el.innerHTML='<div class="momc '+(d>=0?'up':'dn')+'"><b>'+lab+'보다 '+(d>=0?'+':'')+krw(d)+' '+(d>0?'↑':d<0?'↓':'')+'</b>'+(yr?'<span class="mu">'+yr.slice(3)+'</span>':'')+(nv>0?'<span class="mu" style="display:block;font-size:.75rem">새로 등록한 자산 '+krw(nv)+'은 빼고 계산했어요</span>':'')+'</div>'}
 // ── 금액 가리기
 // 숨길 금액이 없으면(자산 0개) 가리기 버튼도 숨겨요. 가린 상태면 다시 보이게 할 수 있도록 남겨 둬요
 function eyeBtn(){var b=$('eye');b.hidden=!S.hide&&!S.assets.some(function(a){return !a.done});b.textContent=S.hide?'💰 보이기':'💰 가리기';b.setAttribute('aria-pressed',S.hide?'true':'false');b.setAttribute('aria-label',S.hide?'금액 보이기':'금액 가리기')}
 // ── 중간 기록 축하: 총자산 1천만·3천만·5천만·1억… 돌파, 목표 25·50·75·100% 도달 때 한 번씩
 var MS_T=[1e7,3e7,5e7,1e8,2e8,3e8,5e8,1e9];
-function msNow(){var n=total(new Date()),out=[];MS_T.forEach(function(v){if(n>=v)out.push({k:'t'+v,e:'💰',t:'총자산 '+krwRaw(v)+' 돌파!',m:'차곡차곡 모은 돈이 '+krwRaw(v)+'을 넘었어요. 정말 대단해요!'})});
+function msNow(){var n=total(new Date()),out=[];MS_T.forEach(function(v){if(n>=v)out.push({k:'t'+v,e:'💰',t:'총자산 '+krwRaw(v)+' 돌파!',m:'차곡차곡 모은 돈이 여기까지 왔어요. 정말 대단해요!'})});
  var g=S.goal;if(g&&g.amt>0){var p=n/g.amt*100,gk='g'+g.amt+'_'+g.date+'_';[25,50,75,100].forEach(function(q){if(p>=q)out.push({k:gk+q,e:q===100?'🏆':'🚩',t:q===100?'목표 달성!':'목표의 '+q+'% 도착!',m:q===100?'드디어 해냈어요! 다음 목표도 함께 정해 봐요.':q===75?'거의 다 왔어요. 조금만 더 힘내요!':q===50?'벌써 절반! 지금처럼만 하면 돼요.':'첫 4분의 1을 넘었어요. 좋은 출발이에요!'})})}
  return out}
 function msMark(){S.ms=S.ms||[];msNow().forEach(function(x){if(S.ms.indexOf(x.k)<0)S.ms.push(x.k)});save()}
@@ -539,15 +544,16 @@ function render(){calcE();
  var lastT='';S.gopen=S.gopen||{};var dOpen=act().length<=6;$('list').innerHTML=act().length?act().map(function(a){var op=S.gopen[a.type]===undefined?dOpen:!!S.gopen[a.type],gh='';
   if(a.type!==lastT){var L=act().filter(function(x){return x.type===a.type}),sm=L.reduce(function(s,x){return s+val(x,T)},0);
    // 그룹 합계와 각 줄 금액은 모두 홈 총자산과 같은 기준(오늘까지 붙은 이자 포함)이에요. 예금은 원금을 아래에 작게 보여 줘요
-   gh='<button type="button" class="gh" data-gt="'+a.type+'" aria-expanded="'+op+'"><span class="cdot" style="background:'+TY[a.type][1]+'"></span><span class="ghn">'+TY[a.type][0]+' <small>'+L.length+'건</small></span>'+(a.type==='dep'?'<small class="ghx">이자 포함</small>':'')+'<b>'+krw(sm)+'</b><i>'+(op?'▲':'▼')+'</i></button>'}
+   gh='<button type="button" class="gh" data-gt="'+a.type+'" aria-expanded="'+op+'"><span class="cdot" style="background:'+TY[a.type][1]+'"></span><span class="ghn">'+TY[a.type][0]+' <small>'+L.length+'건</small></span>'+(a.type==='dep'?'<small class="ghx'+(L.length<2?' g1':'')+'">이자 포함</small>':'')+'<b'+(L.length<2?' class="g1"':'')+'>'+krw(sm)+'</b><i>'+(op?'▲':'▼')+'</i></button>'}
   lastT=a.type;return gh+(function(){
   var info='';
   if(a.type==='dep'||a.type==='sav'){var e=addM(new Date(a.start),a.term||0),dd=Math.ceil((e-T)/864e5);if(a.type==='sav'&&!a.term){var el=mb(new Date(a.start),T),pd=el<0?0:Math.floor(el)+1;info=fmtD(new Date(a.start))+' 시작 · 기간 없음(계속 납입)<br>지금까지 납입 '+krw(a.amt*pd)+' · '+S.yrs+'년 뒤 예상 <b>'+krw(val(a,addM(T,S.yrs*12)))+'</b>'}else
    info='<span class="nw">'+fmtD(new Date(a.start))+' → '+fmtD(e)+'</span> '+(dd>0?'<span class="nw">· 만기까지 '+dd.toLocaleString('ko-KR')+'일</span>':'<span class="nw">· 만기됨</span>')+'<div class="matx"><span>만기 시 예상</span><b>'+krw(val(a,e))+'</b><em>'+txL()+' 이자 +'+krw(val(a,e)-(a.type==='sav'?a.amt*a.term+(a.amt*a.term*(a.gp||0)/100+(a.gf||0)*a.term):a.amt))+'</em></div>'+(a.type==='sav'?'<div class="mu">납입 원금 '+krw(a.amt*a.term)+(a.gp||a.gf?' + 정부 지원 '+krw(a.amt*a.term*(a.gp||0)/100+(a.gf||0)*a.term):'')+'</div>':'')}
   else if(a.type==='inv'||a.type==='sub')info=(a.prod?'투자 상품 · <b>'+esc(a.prod)+'</b><br>':'')+'연 '+(+a.rate||0)+'% 가정'+(a.add?' · '+fqTxt(a,a.add,a.addPer)+' 추가':'')+'<br>'+S.yrs+'년 뒤 예상 <b>'+krw(val(a,addM(T,S.yrs*12)))+'</b>';
   else if(a.type==='pen')info=penInfo(a,T);
+  else if(a.type==='cash'&&a.add)info=fqTxt(a,a.add,a.addPer)+'씩 모으는 중<br>'+S.yrs+'년 뒤 예상 <b>'+krw(val(a,addM(T,S.yrs*12)))+'</b>';
   var cur=krw(val(a,T)),cur2=a.type==='dep'?'<div class="mu cur2">원금 '+krw(a.amt)+'</div>':'';
-  return'<div class="as" data-g="'+a.type+'"'+(op?'':' hidden')+'><span class="dot" style="background:'+TY[a.type][1]+'"></span><div class="m"><b>'+esc(a.name||TY[a.type][0])+'</b>'+(function(){var p=[];if(a.bank)p.push(esc(a.bank));if(a.type==='pen'&&PK[a.pk])p.push(PK[a.pk][0]);if(a.type==='dep')p.push('연 '+a.rate+'%');if(a.type==='sav')p.push('연 '+a.rate+'%',fqTxt(a,a.amt,a.per));if(a.low)p.push('조합 저율 '+a.lrate+'%'+(ES[a.id]<1?' (일부 한도초과)':''));return p.length?'<div class="tag2">'+p.join(' · ')+'</div>':''})()+'<div class="mu">'+info+'</div></div><div style="text-align:right"><b>'+cur+'</b>'+cur2+'<div class="acts"><button class="sm" data-e="'+a.id+'" aria-label="'+esc(a.name||TY[a.type][0])+' 수정">수정</button><button class="sm" data-d="'+a.id+'" aria-label="'+esc(a.name||TY[a.type][0])+' 삭제">삭제</button></div></div></div>'})()}).join(''):'<div class="emp">아직 등록된 자산이 없어요. 아래에서 추가해 보세요.</div>';
+  return'<div class="as" data-g="'+a.type+'"'+(op?'':' hidden')+'><span class="dot" style="background:'+TY[a.type][1]+'"></span><div class="m"><b>'+esc(a.name||TY[a.type][0])+'</b>'+(function(){var p=[];if(a.bank)p.push(esc(a.bank));if(a.type==='pen'&&PK[a.pk]&&PK[a.pk][0]!==a.name)p.push(PK[a.pk][0]);if(a.type==='dep')p.push('연 '+a.rate+'%');if(a.type==='sav')p.push('연 '+a.rate+'%',fqTxt(a,a.amt,a.per));if(a.low)p.push('조합 저율 '+a.lrate+'%'+(ES[a.id]<1?' (일부 한도초과)':''));return p.length?'<div class="tag2">'+p.join(' · ')+'</div>':''})()+'<div class="mu">'+info+'</div></div><div style="text-align:right"><b>'+cur+'</b>'+cur2+'<div class="acts"><button class="sm" data-e="'+a.id+'" aria-label="'+esc(a.name||TY[a.type][0])+' 수정">수정</button><button class="sm" data-d="'+a.id+'" aria-label="'+esc(a.name||TY[a.type][0])+' 삭제">삭제</button></div></div></div>'})()}).join(''):'<div class="emp">아직 등록된 자산이 없어요. 아래에서 추가해 보세요.</div>';
 }
 function intr(a){var r=(a.rate||0)/100;return a.type==='dep'?a.amt*r*a.term/12:a.amt*r/12*a.term*(a.term+1)/2}
 function renderIntOld(){
@@ -556,13 +562,13 @@ function renderIntOld(){
  var ys=Object.keys(by).sort();
  $('ibox').innerHTML=ys.length?ys.map(function(y){var o=by[y],i=o.i;
   return'<div class="as" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+y+'년 이자소득</b><b>'+krw(i)+'</b></div><div class="mu">세금 '+krw(i*tx)+' → 세후 <b>'+krw(i-i*tx)+'</b></div><div class="bar"><i style="width:'+Math.min(100,i/2e5)+'%"></i></div><div class="mu">금융소득종합과세 기준(2천만원)의 '+Math.round(i/2e5)+'%'+(i>2e7?' <span class="bad">· 기준 초과</span>':'')+'</div>'+
-  o.l.map(function(x){return'<div class="mu">· '+(x.b?esc(x.b)+' ':'')+esc(x.n)+' — '+fmtD(x.e)+' 만기, 이자 +'+krw(x.i)+'</div>'}).join('')+'</div>'}).join(''):'<div class="emp">만기가 있는 예금·적금을 추가하면 이자소득이 계산돼요.</div>'}
+  o.l.map(function(x){return'<div class="mu">· '+(x.b?esc(x.b)+' ':'')+esc(x.n)+' — '+fmtD(x.e)+' 만기, 이자 +'+krw(x.i)+'</div>'}).join('')+'</div>'}).join(''):'<div class="emp">만기가 있는 예·적금을 추가하면 이자소득이 계산돼요.</div>'}
 var E={},ES={};
 // 이자 표기 기준: 세금 적용을 켜면 앱 전체 금액이 세후, 끄면 세전이에요. 이자 숫자에는 항상 어느 쪽인지 붙여요
 function txL(){return S.tax?'세후':'세전'}
 function taxR(a){return !S.tax?0:a.notax?0:(a.low&&E[a.id]!==undefined?E[a.id]:0.154)}
 function calcE(){E={};ES={};var rem=3e7;S.assets.forEach(function(a){if(!a.low||(a.type!=='dep'&&a.type!=='sav'))return;var p=a.type==='dep'?a.amt:a.amt*a.term,u=Math.min(p,rem),sh=p>0?u/p:0;rem-=u;ES[a.id]=sh;E[a.id]=(a.lrate/100)*sh+0.154*(1-sh)})}
-// 돈이 번 돈: 지금까지 받은 이자(만기 끝난 예금·적금)와 올해 받는 이자를 위에 크게 보여 줘요. 세금 설정과 상관없이 항상 세후 금액이에요
+// 돈이 번 돈: 지금까지 받은 이자(만기 끝난 예·적금)와 올해 받는 이자를 위에 크게 보여 줘요. 세금 설정과 상관없이 항상 세후 금액이에요
 function earnSum(){var h=S.tax;S.tax=true;var o={got:0,n:0,yr:0,yn:0,nx:null,any:false},y0=new Date().getFullYear();
  S.assets.forEach(function(a){if(a.type!=='dep'&&a.type!=='sav')return;o.any=true;
   if(a.done){var i=fin(a).i;if(i>0){o.got+=i;o.n++}}
@@ -571,8 +577,8 @@ function earnSum(){var h=S.tax;S.tax=true;var o={got:0,n:0,yr:0,yn:0,nx:null,any
  S.tax=h;return o}
 function renderEarn(){var el=$('earn'),o=earnSum(),y0=new Date().getFullYear();if(!o.any){el.innerHTML='';return}
  el.innerHTML='<div class="earn"><div class="eh">💰 내 돈이 번 돈</div><div class="eg">'+
-  '<div><span>지금까지 받은 이자</span><b class="gain">'+(o.got>0&&!S.hide?'+':'')+krw(o.got)+'</b><small>'+(o.n?'만기 끝난 예금·적금 '+o.n+'건 · 세후':'첫 만기를 기다리는 중이에요 🌱')+'</small></div>'+
-  '<div><span>올해 받는 이자</span><b>'+(o.yr>0&&!S.hide?'+':'')+krw(o.yr)+'</b><small>'+(o.yn?y0+'년 만기 '+o.yn+'건 · 세후':o.nx?'올해는 만기 없음 · '+o.nx.y+'년 '+(S.hide?'':'+')+krw(o.nx.i):'올해 만기되는 예금·적금이 없어요')+'</small></div>'+
+  '<div><span>지금까지 받은 이자</span><b class="gain">'+(o.got>0&&!S.hide?'+':'')+krw(o.got)+'</b><small>'+(o.n?'만기 끝난 예·적금 '+o.n+'건 · 세후':'첫 만기를 기다리는 중이에요 🌱')+'</small></div>'+
+  '<div><span>올해 받는 이자</span><b>'+(o.yr>0&&!S.hide?'+':'')+krw(o.yr)+'</b><small>'+(o.yn?y0+'년 만기 '+o.yn+'건 · 세후':o.nx?'올해는 만기 없음 · 다음 만기 '+o.nx.y+'년':'올해 만기되는 예·적금이 없어요')+'</small></div>'+
   '</div><p>일하지 않아도 내 돈이 스스로 벌어 온 돈이에요.</p></div>'}
 function renderInt(){renderEarn();
  var T=new Date(),y0=T.getFullYear(),by={};
@@ -580,10 +586,10 @@ function renderInt(){renderEarn();
  var ys=Object.keys(by).sort();
  $('ibox').innerHTML=ys.length?ys.map(function(y){var o=by[y],i=o.i;
   return'<div class="iy"><h3>'+y+'년 이자소득</h3>'+
-  '<div class="isum"><div><span>세전</span><b>'+krw(i)+'</b></div><div><span>세금</span><b>'+krw(o.t)+'</b></div><div><span>세후</span><b class="iac">'+krw(i-o.t)+'</b></div></div>'+
+  '<div class="isum">'+(o.t<1?'<div><span>이자</span><b class="iac">'+krw(i)+'</b></div><div><span>세금</span><b>없음</b></div>':'<div><span>세전</span><b>'+krw(i)+'</b></div><div><span>세금</span><b>'+krw(o.t)+'</b></div><div><span>세후</span><b class="iac">'+krw(i-o.t)+'</b></div>')+'</div>'+
   // 종합과세 막대는 기준(연 2천만원)의 50%를 넘을 때만 보여요. 그보다 적으면 걱정할 필요가 없어서 숨겨요
   (o.g>=1e7?'<div class="bar lim'+(o.g>=2e7?' lx':o.g>=1.6e7?' lw':'')+'" title="종합과세 기준(2천만원)까지"><i style="width:'+Math.min(100,o.g/2e5)+'%"></i></div><div class="icap">종합과세 기준(연 2천만원)에 들어가는 이자 '+krw(o.g)+' · 기준의 '+pctTxt(o.g,2e7)+(o.g>2e7?' <span class="bad">· 기준 초과</span>':'')+'</div>':'')+
-  o.l.map(function(x){return'<div class="irow"><div class="irn"><b>'+esc(x.n)+'</b><span>'+(x.b?esc(x.b)+' · ':'')+'<span class="nw">'+fmtD(x.e)+' 만기</span></span></div><div class="irv"><b>+'+krw(x.tr?x.i*(1-x.tr/100):x.i)+'</b><span>'+(x.tr?'세전 +'+krw(x.i)+' · 세율 '+x.tr+'%'+(x.low?'(조합)':''):'비과세')+'</span></div></div>'}).join('')+'</div>'}).join(''):'<div class="emp">만기가 있는 예금·적금을 추가하면 이자소득이 계산돼요.</div>'}
+  o.l.map(function(x){return'<div class="irow"><div class="irn"><b>'+esc(x.n)+'</b><span>'+(x.b?esc(x.b)+' · ':'')+'<span class="nw">'+fmtD(x.e)+' 만기</span></span></div><div class="irv">'+(o.l.length>1?'<b>+'+krw(x.tr?x.i*(1-x.tr/100):x.i)+'</b>':'')+'<span>'+(x.tr?(o.l.length>1?'세전 +'+krw(x.i)+' · ':'')+'세율 '+x.tr+'%'+(x.low?'(조합)':''):'비과세')+'</span></div></div>'}).join('')+'</div>'}).join(''):'<div class="emp">만기가 있는 예·적금을 추가하면 이자소득이 계산돼요.</div>'}
 function act(){var od={dep:0,sav:1,inv:2,pen:3,cash:4};function en(a){return((a.type==='dep'||a.type==='sav')&&a.term>0)?addM(new Date(a.start),a.term).getTime():Infinity}
  return S.assets.filter(function(a){return !a.done}).sort(function(a,b){var x=en(a),y=en(b);return (od[a.type]-od[b.type])||(x===y?a.id-b.id:x<y?-1:1)})}
 function fin(a){var s=new Date(a.start),dn=new Date(a.doneAt||new Date()),m=a.term?addM(s,a.term):dn,end=m<dn?m:dn,got=val(a,end),el=mb(s,end),pr=a.type==='dep'?a.amt:a.amt*(a.term&&el>=a.term-0.01?a.term:(el<0?0:Math.floor(el)+1));var gv=(a.type==='sav'&&a.term&&el>=a.term-0.01)?pr*(a.gp||0)/100+(a.gf||0)*(pr/a.amt):0;return{end:end,got:got,i:got-pr-gv,g:gv}}
@@ -591,8 +597,8 @@ function renderDone(){
  var L=S.assets.filter(function(a){return a.done});
  if(!L.length){$('dbox').innerHTML='<div class="emp">만기가 되면 자산이 자동으로 여기에 모여요. 첫 만기를 기다리고 있어요 🌱</div>';return}
  var tot=0,ti=0,h=L.map(function(a){var f=fin(a);tot+=f.got;ti+=f.i;
-  return'<div class="as"><span class="dot" style="background:'+TY[a.type][1]+'"></span><div class="m"><b>'+esc(a.name||TY[a.type][0])+'</b><span class="tag">'+(a.bank?esc(a.bank)+' · ':'')+(a.type==='pen'&&PK[a.pk]?PK[a.pk][0]:TY[a.type][0])+'</span><div class="mu">'+fmtD(new Date(a.start))+' → '+fmtD(f.end)+' · '+a.doneAt+' 완료</div></div><div style="text-align:right"><b>'+krw(f.got)+'</b><div class="mu">'+txL()+' 이자 <span class="gain">+'+krw(f.i)+'</span></div>'+(f.g?'<div class="mu">정부 지원금 <span class="gain">+'+krw(f.g)+'</span></div>':'')+'<div>'+(a.auto?'':'<button class="sm" data-u="'+a.id+'">되돌리기</button>')+'<button class="sm" data-x="'+a.id+'">삭제</button></div></div></div>'}).join('');
- $('dbox').innerHTML='<div class="mu">지금까지 완료 '+L.length+'건 · 받은 금액 <b>'+krw(tot)+'</b> · '+txL()+' 이자 <span class="gain">+'+krw(ti)+'</span></div>'+h+'<div class="mu" style="margin-top:8px">만기된 자산은 자동으로 이곳으로 옮겨지고, 받은 돈은 현금 자산으로 추가돼요. 다시 예금·적금에 넣으면 그만큼 현금에서 빠져요.</div>'}
+  return'<div class="as"><span class="dot" style="background:'+TY[a.type][1]+'"></span><div class="m"><b>'+esc(a.name||TY[a.type][0])+'</b><span class="tag">'+(a.bank?esc(a.bank)+' · ':'')+(a.type==='pen'&&PK[a.pk]?PK[a.pk][0]:TY[a.type][0])+'</span><div class="mu">'+fmtD(new Date(a.start))+' → '+fmtD(f.end)+' · '+(fmtD(new Date(a.doneAt))===fmtD(f.end)?'만기 완료':fmtD(new Date(a.doneAt))+' 완료')+'</div></div><div style="text-align:right"><b>'+krw(f.got)+'</b><div class="mu">'+txL()+' 이자 <span class="gain">+'+krw(f.i)+'</span></div>'+(f.g?'<div class="mu">정부 지원금 <span class="gain">+'+krw(f.g)+'</span></div>':'')+'<div>'+(a.auto?'':'<button class="sm" data-u="'+a.id+'">되돌리기</button>')+'<button class="sm" data-x="'+a.id+'">삭제</button></div></div></div>'}).join('');
+ $('dbox').innerHTML=(L.length>1?'<div class="mu">지금까지 완료 '+L.length+'건 · 받은 금액 <b>'+krw(tot)+'</b> · '+txL()+' 이자 <span class="gain">+'+krw(ti)+'</span></div>':'')+h+'<div class="mu" style="margin-top:8px">만기된 자산은 자동으로 이곳으로 옮겨지고, 받은 돈은 현금 자산으로 추가돼요. 다시 예·적금에 넣으면 그만큼 현금에서 빠져요.</div>'}
 var MSG=['만기 축하해요! 꾸준히 모은 당신, 정말 고생했어요','고양이도 박수 짝짝! 끝까지 버틴낸 당신이 최고예요','해냈다! 부자 레벨이 한 칸 올랐어요','작은 씨앗이 열매가 됐어요. 고생 많았어요, 축하해요!','통장아 수고했어! 이제 다음 목표로 가볼까요?'],EM=['🎉','🐱','💰','🌱','🥳'],CF=['🎉','✨','🪙','🎊','💖'];
 function cele(a){var k=Math.floor(Math.random()*MSG.length),f=fin(a),o=document.createElement('div');o.className='cel';o.setAttribute('role','status');
  var cf='';for(var i=0;i<16;i++)cf+='<span class="fl" style="left:'+Math.round(Math.random()*95)+'%;animation-delay:'+(Math.random()*1.2).toFixed(2)+'s">'+CF[i%CF.length]+'</span>';
@@ -613,7 +619,7 @@ function renderGoal(){
  // 달성 예상은 가장 궁금한 정보라 접지 않고 막대 아래 한 줄로 보여 줘요. "0.7년" 대신 "약 8개월 뒤"처럼
  function dur(m){var y=Math.floor(m/12),r=m%12;return y?(r?y+'년 '+r+'개월':y+'년'):r+'개월'}
  var eta=hit===0?'🎉 이미 목표 금액을 넘었어요':hit!==null?'지금 속도면 <b>'+fmtD(addM(T,hit))+'</b> 달성 예상 (약 '+dur(hit)+' 뒤)':'지금 속도로는 50년 안에 닿기 어려워요';
- h+='<div class="gnw"><div><span>현재</span><b>'+krw(now)+'</b></div><i></i><div><span>목표</span><b>'+krw(g.amt)+'</b></div></div><div class="mu geta">'+eta+'</div>'+
+ h+='<div class="gnw"><div><span>'+(now>g.amt?'목표보다 더':'남은 금액')+'</span><b>'+krw(Math.abs(g.amt-now))+'</b></div><i></i><div><span>목표</span><b>'+krw(g.amt)+'</b></div></div><div class="mu geta">'+eta+'</div>'+
   '<button type="button" class="gdt" id="gdt" aria-expanded="'+GDET+'" aria-controls="gdetail">'+(GDET?'접기 ▲':'자세히 보기 ▼')+'</button>'+
   '<div class="gl" id="gdetail"'+(GDET?'':' hidden')+'>'+
   '<div><span>목표일</span> <b>'+fmtD(gd)+'</b> '+(dd>0?'<span class="nw">('+dd.toLocaleString('ko-KR')+'일 남음)</span>':'(지났어요)')+'</div>'+
@@ -632,7 +638,7 @@ function renderSave(){var T=new Date(),L=S.assets.filter(function(a){return !a.d
 // (예전 1·3·5·10년 후 카드는 사용자 요청으로 없앴어요. 기간 선택은 맨 위 카드의 1년·3년… 버튼으로 해요)
 function renderYears(){}
 function sk(n){if(S.hide)return'';return n>=1e8?(n/1e8).toFixed(1).replace('.0','')+'억':Math.round(n/1e4).toLocaleString('ko-KR')+'만'}
-// 자산 구성 비율: 종류별(예금·적금·주식·현금)로 전체 자산의 몇 %인지, 그 안의 자산별 비율까지
+// 자산 구성 비율: 종류별(예·적금·주식·현금)로 전체 자산의 몇 %인지, 그 안의 자산별 비율까지
 // 그래프 보기: CHM='f'(앞으로) 또는 'p'(지난 기록). CMP_M은 고른 칸(지금부터 몇 달 뒤, 과거는 음수)
 var CHM='f',CMP_M=0,CH_F=[0,12,36,60,120];
 // 지난 기록 칸: 기록은 지우지 않고 계속 쌓여요. 가장 오래된 기록이 얼마나 됐는지에 따라 칸 간격이 자동으로 넓어져요(막대는 항상 5개)
@@ -691,7 +697,7 @@ function renderChart(){
   '<div class="cwrap"><svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block" role="img" aria-label="자산 변화: '+P.map(function(m,i){return chLab(m)+' '+(cols[i].none?'기록 없음':S.hide?'금액 숨김':krwRaw(cols[i].t))}).join(', ')+'"><line x1="0" x2="'+W+'" y1="'+(H-pb)+'" y2="'+(H-pb)+'" stroke="var(--bd)"/>'+g+'</svg>'+
   '<div class="cyr" role="group" aria-label="구성을 볼 시점">'+P.map(function(m,i){var on=m===CMP_M;return'<button type="button" data-m="'+m+'" aria-pressed="'+on+'" class="'+(on?'on':'')+'"><b>'+chLab(m)+'</b><span'+(m<0?' class="dt"':'')+'>'+(sub(cols[i],i)||'&nbsp;')+'</span></button>'}).join('')+'</div></div>'+
   (CHM==='p'?'<p class="mu chn">막대는 같은 간격으로 놓았지만 실제 시간 간격은 달라요(아래 날짜 참고). 기록은 이 기기에서 앱을 연 달에만 남아요.'+(noType?' 회색 막대는 종류별 기록을 시작하기 전이라 총액만 있어요.':'')+'</p>':'')+
-  (mat?'<p class="mu chn">만기가 된 예금·적금은 받은 돈을 <b>만기 받은 돈</b>으로 따로 칠했어요. 다시 예금하지 않는다고 보고 만기 뒤 이자는 넣지 않았어요.</p>':'');
+  (mat?'<p class="mu chn">만기가 된 예·적금은 받은 돈을 <b>만기 받은 돈</b>으로 따로 칠했어요. 다시 예금하지 않는다고 보고 만기 뒤 이자는 넣지 않았어요.</p>':'');
  $('leg').innerHTML=Object.keys(CL).filter(function(k){return used[k]}).map(function(k){return'<span><i style="background:'+CL[k][1]+'"></i>'+CL[k][0]+'</span>'}).join('')+(noType?'<span><i style="background:'+NOC+'"></i>총액만 기록</span>':'')}
 // 막대·버튼을 눌렀을 때: 같은 보기 안에서는 그래프를 다시 그리지 않고 표시만 옮겨요. 아래 구성 목록이 짧아져도 화면이 위로 튀지 않게, 목록 칸 높이는 줄이지 않아요
 $('chart').onclick=function(e){var c=$('cmp'),sy=window.scrollY,keep=function(){c.style.minHeight=c.offsetHeight+'px'},back=function(){if(window.scrollY!==sy)window.scrollTo(0,sy)};
@@ -699,7 +705,7 @@ $('chart').onclick=function(e){var c=$('cmp'),sy=window.scrollY,keep=function(){
  var b=e.target.closest('[data-m]');if(!b)return;var m=+b.getAttribute('data-m');if(m===CMP_M)return;CMP_M=m;
  var P=CHM==='p'?chP():CH_F,i=P.indexOf(m),hl=$('chl');if(hl)hl.setAttribute('x',(+hl.dataset.pl+i*+hl.dataset.sl+3));
  Array.prototype.forEach.call($('chart').querySelectorAll('.cyr button'),function(x){var on=+x.dataset.m===m;x.className=on?'on':'';x.setAttribute('aria-pressed',on)});
- keep();renderComp();back();var hd=$('cmp').querySelector('.cmph');if(hd){hd.classList.remove('fl');void hd.offsetWidth;hd.classList.add('fl')}};// n: 동물 이름(캐릭터 고르기에 표시), gn: 간식 이름(목표 그래프 설명에 표시)
+ keep();renderComp();back();var hd=$('cmp').querySelector('.cmph');if(hd){hd.classList.remove('cfx');void hd.offsetWidth;hd.classList.add('cfx')}};// n: 동물 이름(캐릭터 고르기에 표시), gn: 간식 이름(목표 그래프 설명에 표시)
 var PETS={cat:{e:'🐱',n:'고양이',g:'🐟',gn:'생선'},dog:{e:'🐶',n:'강아지',g:'🦴',gn:'뼈다귀'},rabbit:{e:'🐰',n:'토끼',g:'🥕',gn:'당근'},bear:{e:'🐻',n:'곰',g:'🍯',gn:'꿀'},hamster:{e:'🐹',n:'햄스터',g:'🌻',gn:'해바라기씨'},panda:{e:'🐼',n:'판다',g:'🎋',gn:'대나무'},monkey:{e:'🐵',n:'원숭이',g:'🍌',gn:'바나나'},mouse:{e:'🐭',n:'생쥐',g:'🧀',gn:'치즈'}};
 function renderPets(){var P=PETS[S.pet]||PETS.cat;$('gpick').innerHTML='<span style="font-size:1.125rem">'+P.e+' → '+P.g+'</span> <span class="mu">'+P.n+' · 눌러서 바꾸기</span>'}
 function openPets(){var cur=S.pet||'cat',o=document.createElement('div');o.className='cel';o.id='pmodal';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','응원 캐릭터 선택');
@@ -708,7 +714,7 @@ function openPets(){var cur=S.pet||'cat',o=document.createElement('div');o.class
  document.body.appendChild(o)}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var m=$('pmodal');if(m)m.remove();var m2=$('mpop');if(m2)m2.click();var m3=$('rpop');if(m3)m3.remove();var m4=$('ipop');if(m4)m4.remove()}});
 var FQ={d:365/12,w:365/84,m:1,y:1/12},FL={d:'매일',w:'매주',m:'매월',y:'매년'};
-function applyFreq(a,t){var f=t==='sav'?$('freq').value:(t==='inv'||t==='pen')?$('freqi').value:'m';a.freq=f;if(t==='sav'){a.per=a.amt;a.amt=a.per*FQ[f]}if(t==='inv'||t==='pen'){a.addPer=a.add;a.add=a.addPer*FQ[f]}}
+function applyFreq(a,t){var f=t==='sav'?$('freq').value:(t==='inv'||t==='pen'||t==='cash')?$('freqi').value:'m';a.freq=f;if(t==='sav'){a.per=a.amt;a.amt=a.per*FQ[f]}if(t==='inv'||t==='pen'||t==='cash'){a.addPer=a.add;a.add=a.addPer*FQ[f]}}
 function fqTxt(a,eff,per){return(!a.freq||a.freq==='m')?'월 '+krw(eff):FL[a.freq]+' '+krw(per||eff)+' (월 환산 '+krw(eff)+')'}
 var roll=null;
 function paidN(x,d){var e=mb(new Date(x.start),d);if(e<0)return 0;var n=x.term>0?x.term:Infinity;return e>=n?n:Math.floor(e)+1}
@@ -723,7 +729,7 @@ function checkMat(){var tk=todayKey(),ch=false;
  showNext()}
 function showNext(){if($('mpop')||$('pmodal'))return;var a=S.assets.filter(function(x){return x.done&&x.auto&&!x.ack})[0];if(a)matPop(a)}
 function matPop(a){var f=fin(a),k=Math.floor(Math.random()*MSG.length),o=document.createElement('div');o.className='cel';o.id='mpop';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
- o.innerHTML=confetti()+'<div class="cb" style="width:100%;max-width:380px"><div class="ce">'+EM[k]+'</div><b>'+esc(a.name||TY[a.type][0])+' 만기됐어요!</b><div class="mu" style="margin-top:6px">'+MSG[k]+'</div><div style="margin:12px 0;font-size:1rem">받은 금액 <b>'+krw(f.got)+'</b><div class="mu">이자 +'+krw(f.i)+(f.g?' · 정부 지원금 +'+krw(f.g):'')+'</div></div><div class="mu" style="margin-bottom:10px">이 돈을 다시 예금·적금에 넣을까요?<br>고르지 않으면 <b>현금 자산</b>으로 보관돼요.</div><div style="display:grid;gap:8px"><button class="btn p" data-r="dep">예금으로 다시 넣기</button><button class="btn p" data-r="sav">적금으로 다시 넣기</button><button class="btn" data-r="cash">현금으로 둘게요</button></div></div>';
+ o.innerHTML=confetti()+'<div class="cb" style="width:100%;max-width:380px"><div class="ce">'+EM[k]+'</div><b>'+esc(a.name||TY[a.type][0])+' 만기됐어요!</b><div class="mu" style="margin-top:6px">'+MSG[k]+'</div><div style="margin:12px 0;font-size:1rem">받은 금액 <b>'+krw(f.got)+'</b><div class="mu">이자 +'+krw(f.i)+(f.g?' · 정부 지원금 +'+krw(f.g):'')+'</div></div><div class="mu" style="margin-bottom:10px">이 돈을 다시 예·적금에 넣을까요?<br>고르지 않으면 <b>현금 자산</b>으로 보관돼요.</div><div style="display:grid;gap:8px"><button class="btn p" data-r="dep">예금으로 다시 넣기</button><button class="btn p" data-r="sav">적금으로 다시 넣기</button><button class="btn" data-r="cash">현금으로 둘게요</button></div></div>';
  o.onclick=function(e){var b=e.target.closest('[data-r]');if(!b&&e.target!==o)return;var r=b?b.dataset.r:'cash';a.ack=true;save();o.remove();if(r==='dep'||r==='sav')startRoll(a,r,f);showNext()};
  document.body.appendChild(o)}
 function startRoll(a,kind,f){reset();roll={cid:a.cashId,kind:kind};$('type').value=kind;fields();$('name').value=a.name||'';setBank(a.bank||'');if(kind==='dep')setM('amt',Math.floor(f.got));$('start').value=todayKey();
@@ -768,37 +774,51 @@ function bk(){$('gbo').style.display=$('bank').value==='__o'?'':'none'}
 function setBank(b){var has=Array.prototype.some.call($('bank').options,function(o){return o.value===b||o.text===b});$('bank').value=!b?'':has?b:'__o';$('bank2').value=(b&&!has)?b:'';bk()}
 // '종류' 목록에는 상품(청년미래적금, ISA 등)도 들어 있어요. 상품을 고르면 실제 종류는 그 상품의 종류예요
 // cap: 보통 한 달에 넣을 수 있는 최대 금액(참고용). 넘게 입력하면 경고만 하고 저장은 막지 않아요
-var PRES={x1:{t:'sav',n:'청년미래적금',term:36,gp:6,cap:500000},x2:{t:'sav',n:'청년미래적금',term:36,gp:12,cap:500000},x3:{t:'sav',n:'주택청약종합저축',cap:500000},
- x4:{t:'pen',n:'ISA',pk:'isa'},x5:{t:'pen',n:'연금저축',pk:'pension'},x6:{t:'pen',n:'IRP',pk:'irp'},x7:{t:'cash',n:'파킹통장'},x8:{t:'cash',n:'비상금'},x9:{t:'sav',n:'청년내일저축계좌',term:36,gf:300000,cap:500000}};
-function capHint(){var h=$('hcap'),pr=PRES[$('type').value],n=parseM($('amt').value),f=$('freq').value,m=f==='d'?30.4:f==='w'?4.3:f==='y'?1/12:1;
- if(!h)return;if(pr&&pr.cap&&n*m>pr.cap){h.textContent='참고: '+pr.n+'은 보통 한 달에 '+krwRaw(pr.cap)+'까지 넣을 수 있어요. 실제 조건이 다르면 그대로 두셔도 돼요.';h.style.display=''}else h.style.display='none'}
-['amt','freq','type'].forEach(function(id){$(id).addEventListener(id==='amt'?'input':'change',capHint)});
+var PRES={x1:{t:'sav',l:'청년미래적금 (일반형)',n:'청년미래적금',term:36,gp:6,cap:500000},x2:{t:'sav',l:'청년미래적금 (우대형)',n:'청년미래적금',term:36,gp:12,cap:500000},x3:{t:'sav',l:'주택청약종합저축',n:'주택청약종합저축',cap:500000},
+ x4:{t:'pen',l:'ISA',n:'ISA',pk:'isa'},x5:{t:'pen',l:'연금저축',n:'연금저축',pk:'pension'},x6:{t:'pen',l:'IRP',n:'IRP',pk:'irp'},x7:{t:'cash',l:'파킹통장',n:'파킹통장'},x8:{t:'cash',l:'비상금',n:'비상금'},x9:{t:'sav',l:'청년내일저축계좌',n:'청년내일저축계좌',term:36,gf:300000,cap:500000},
+ // 채권: 따로 종류를 만들지 않고 '주식·펀드'로 저장해요(그래프·목록을 단순하게). 수익률은 해마다 크게 달라서 미리 채우지 않아요
+ // 금(금 통장·실물): 오래 모아 두는 안전자산이라 '현금·기타'로 저장해요. 금 ETF는 주식처럼 사고팔아서 '주식·펀드'에 둬요. ah: 금액 칸 아래 안내
+ x10:{t:'inv',l:'채권·채권형 펀드',n:'채권',prod:'채권형 펀드',rh:'채권은 금리에 따라 수익률이 달라져요. 모르면 0으로 두세요'},x11:{t:'cash',l:'금 (금 통장·실물)',n:'금',ah:'지금까지 모은 금액을 넣어요. 매달 사 모으면 아래에 매달 모으는 돈도 넣어 주세요'}};
+function capHint(){var h=$('hcap'),pr=PRES[pkey()],n=parseM($('amt').value),f=$('freq').value,m=f==='d'?30.4:f==='w'?4.3:f==='y'?1/12:1;
+ if(!h)return;if(pr&&pr.cap&&n*m>pr.cap){h.textContent='참고: '+pr.n+'은 보통 한 달에 '+krwRaw(pr.cap)+'까지 넣을 수 있어요. 실제 조건이 다르면 그대로 두셔도 돼요.';h.style.display=''}else if(pr&&pr.ah){h.textContent=pr.ah;h.style.display=''}else h.style.display='none'}
+['amt','freq','type','pre'].forEach(function(id){$(id).addEventListener(id==='amt'?'input':'change',capHint)});
 function tval(){var v=$('type').value;return PRES[v]?PRES[v].t:v}
+// 지금 고른 상품(없으면 '')
+function pkey(){var v=$('pre').value;return PRES[v]&&PRES[v].t===$('type').value?v:''}
+// 상품 칸: 고른 종류의 상품만 보여요. ISA·연금은 계좌 종류를 꼭 골라야 해서 '선택 안 함'이 없어요. 상품이 없는 종류(예금)는 칸을 숨겨요
+function preOpts(){var t=$('type').value,s=$('pre'),cur=s.value,ks=Object.keys(PRES).filter(function(k){return PRES[k].t===t});
+ $('gpre').style.display=ks.length?'':'none';$('lpre').textContent=t==='pen'?'계좌 종류':'상품 (선택)';
+ s.innerHTML=(t==='pen'?'':'<option value="">선택 안 함</option>')+ks.map(function(k){return'<option value="'+k+'">'+PRES[k].l+'</option>'}).join('');
+ if(ks.indexOf(cur)>=0||(cur===''&&t!=='pen'))s.value=cur}
 function fields(){
- if(window.fClear)fClear();var t=tval();$('type').dataset.pt=t;$('preh').style.display=PRES[$('type').value]?'':'none';
+ if(window.fClear)fClear();preOpts();var t=tval();$('type').dataset.pt=t;$('preh').style.display=pkey()&&t!=='pen'?'':'none';$('pkind').closest('.f').style.display='none';
  $('gd').style.display=(t==='dep'||t==='sav')?'':'none';$('gfq').style.display=t==='sav'?'':'none';$('gprod').style.display=(t==='inv'||t==='pen')?'':'none';
  $('gpen').style.display=t==='pen'?'':'none';$('gpent').style.display=t==='pen'?'':'none';
- $('ga').style.display=(t==='inv'||t==='pen'||t==='sub')?'':'none';$('gl2').style.display=(t==='dep'||t==='sav')?'':'none';$('gg').style.display=t==='sav'?'':'none';$('adv').style.display=(t==='dep'||t==='sav')?'':'none';
+ $('ga').style.display=(t==='inv'||t==='pen'||t==='sub'||t==='cash')?'':'none';$('gl2').style.display=(t==='dep'||t==='sav')?'':'none';$('gg').style.display=t==='sav'?'':'none';$('adv').style.display=(t==='dep'||t==='sav')?'':'none';
  $('gr').style.display=t==='cash'?'none':'';
  $('la').textContent={dep:'넣은 원금(원)',sav:'납입액(원, 1회당)',inv:'현재 평가금액(원)',pen:'현재 계좌 잔액(원)',sub:'현재 납입 잔액(원)',cash:'금액(원)'}[t];
  // 라벨은 짧게 두고, 설명은 입력 칸 아래에 보여 줘요(같은 줄 칸끼리 높이가 어긋나지 않게)
- $('lr').textContent=(t==='inv'||t==='pen')?'연 예상 수익률(%)':'연 이율(%)';$('hr').textContent=t==='sav'?'변동금리면 현재 금리, 모르면 비워두세요':'';$('hr').style.display=t==='sav'?'':'none';
- document.querySelector('label[for=add]').textContent=t==='sub'?'매월 납입액(원)':t==='pen'?'추가 납입금(원, 1회당)':'추가 투자금(원, 1회당)';
- document.querySelector('label[for=freqi]').textContent=t==='pen'?'추가 납입 주기':'추가 투자 주기';
+ $('lr').textContent=(t==='inv'||t==='pen')?'연 예상 수익률(%)':'연 이율(%)';var prh=(PRES[pkey()]||{}).rh;$('hr').textContent=prh||(t==='sav'?'변동금리면 현재 금리, 모르면 비워두세요':'');$('hr').style.display=(prh||t==='sav')?'':'none';
+ document.querySelector('label[for=add]').textContent=t==='sub'?'매월 납입액(원)':t==='pen'?'추가 납입금(원, 1회당)':t==='cash'?'더 모으는 돈(원, 1회당)':'추가 투자금(원, 1회당)';
+ document.querySelector('label[for=freqi]').textContent=t==='pen'?'추가 납입 주기':t==='cash'?'모으는 주기':'추가 투자 주기';
  $('ht').textContent=t==='sav'?'계속 넣는 적금(주택청약 등)은 비워두세요':'';$('ht').style.display=t==='sav'?'':'none';
 }
-function reset(){edit=null;if(window.amtWarn)amtWarn(false);$('adv').open=false;['name','amt','rate','term','add','bank','bank2'].forEach(function(i){$(i).value=''});bk();$('low').checked=false;$('lrate').value='1.4';$('lowo').style.display='none';$('gov').checked=false;$('gp').value='';$('gf').value='';$('notax').checked=false;$('govo').style.display='none';$('start').value=new Date().toISOString().slice(0,10);$('ft').textContent='자산 추가';$('save').textContent='추가하기';$('prod').value='';$('pkind').value='isa';$('pstart').value='';$('freq').value='m';$('freqi').value='m';roll=null;$('rollnote').style.display='none';$('cancel').style.display='';if(PRES[$('type').value])$('type').value=PRES[$('type').value].t;fields()}
+function reset(){edit=null;if(window.amtWarn)amtWarn(false);$('adv').open=false;['name','amt','rate','term','add','bank','bank2'].forEach(function(i){$(i).value=''});bk();$('low').checked=false;$('lrate').value='1.4';$('lowo').style.display='none';$('gov').checked=false;$('gp').value='';$('gf').value='';$('notax').checked=false;$('govo').style.display='none';$('start').value=new Date().toISOString().slice(0,10);$('ft').textContent='자산 추가';$('save').textContent='추가하기';$('prod').value='';$('pkind').value='isa';$('pstart').value='';$('freq').value='m';$('freqi').value='m';roll=null;$('rollnote').style.display='none';$('cancel').style.display='';// 상품을 골랐던 경우 다음 입력은 그 상품의 기본 종류로 돌려요. ISA·연금처럼 기본 종류 항목이 없으면 그 상품을 다시 미리 채워요
+ $('type').dataset.pk='';if($('type').value!=='pen')$('pre').value='';fields();if(pkey())onKind()}
 // 상품을 고르면 이름·기간·정부 지원 등 복잡한 칸을 미리 채워요(금리·금액은 그대로 둬요)
 // 적금 ↔ 다른 종류로 바꾸면 금액 칸의 뜻(매번 넣는 돈 ↔ 전체 금액)이 달라져요. 입력해 둔 금액이 있으면 확인하라고 알려 줘요
 function amtWarn(on){var w=$('amtw');if(!on){if(w)w.remove();return}
  if(!w){w=document.createElement('div');w.id='amtw';w.className='fwarn';w.setAttribute('role','status');$('amt').insertAdjacentElement('afterend',w)}
  w.textContent='종류를 바꿔서 금액 칸의 뜻이 달라졌어요. 지금은 "'+$('la').textContent.replace(/\(원\)|원,\s*/g,'').trim()+'"이에요. 금액이 맞는지 확인해 주세요'}
 $('amt').addEventListener('input',function(){amtWarn(false)});
-$('type').onchange=function(){var p=PRES[this.value],nm=$('name').value,pt=this.dataset.pt||'';fields();var nt=tval();this.dataset.pt=nt;
+function onKind(){var ty=$('type'),nm=$('name').value,pt=ty.dataset.pt||'';fields();var p=PRES[pkey()],nt=tval();ty.dataset.pt=nt;
+ // 앞서 고른 상품이 미리 채운 기간·정부 지원은, 다른 상품·종류로 바꾸면 지워요(직접 고친 값은 남겨요)
+ var pk0=ty.dataset.pk||'',p0=PRES[pk0];ty.dataset.pk=pkey();if(p0&&pkey()!==pk0){if(p0.term&&+$('term').value===p0.term)$('term').value='';if(p0.gp||p0.gf){$('gov').checked=false;$('govo').style.display='none';$('gp').value='';$('gf').value='';$('notax').checked=false;$('adv').open=false}}
  amtWarn(!!$('amt').value.trim()&&!!pt&&(pt==='sav')!==(nt==='sav'));
- if(!p){if(Object.keys(PRES).some(function(k){return PRES[k].n===nm}))$('name').value='';return}
+ if(!p){if(Object.keys(PRES).some(function(k){return PRES[k].n===nm}))$('name').value='';if(Object.keys(PRES).some(function(k){return PRES[k].prod&&PRES[k].prod===$('prod').value}))$('prod').value='';return}
+ var pp=Object.keys(PRES).some(function(k){return PRES[k].prod&&PRES[k].prod===$('prod').value});if(p.prod){if(!$('prod').value||pp)$('prod').value=p.prod}else if(pp)$('prod').value=''
  $('name').value=p.n;if(p.t==='sav')$('term').value=p.term||'';if(p.pk)$('pkind').value=p.pk;
- if(p.t==='sav'){var gv=!!(p.gp||p.gf);$('gov').checked=gv;$('govo').style.display=gv?'':'none';$('gp').value=p.gp||'';if(p.gf)setM('gf',p.gf);else $('gf').value='';$('notax').checked=!!p.gp;if(gv)$('adv').open=true}};$('bank').onchange=bk;$('low').onchange=function(){$('lowo').style.display=this.checked?'':'none'};
+ if(p.t==='sav'){var gv=!!(p.gp||p.gf);$('gov').checked=gv;$('govo').style.display=gv?'':'none';$('gp').value=p.gp||'';if(p.gf)setM('gf',p.gf);else $('gf').value='';$('notax').checked=!!p.gp;if(gv)$('adv').open=true}};$('type').onchange=onKind;$('pre').onchange=onKind;$('bank').onchange=bk;$('low').onchange=function(){$('lowo').style.display=this.checked?'':'none'};
 // 입력 오류 안내: 칸 아래 ⓘ 아이콘·문구 + 빨간 테두리·옅은 빨강 바탕 + 화면 읽기용 aria. (칸을 누를 때 테두리는 진한 글자색이라 오류와 헷갈리지 않아요) 고치기 시작하면 바로 사라져요
 function fErr(id,msg){var el=$(id),f=el.closest('.f')||el.parentNode,m=$('err-'+id);if(!m){m=document.createElement('div');m.className='ferr';m.id='err-'+id;el.insertAdjacentElement('afterend',m)}
  m.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5h.01"/></svg>';m.appendChild(document.createTextNode(msg));el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby','err-'+id);f.classList.add('bad')}
@@ -847,7 +867,7 @@ $('list').onclick=function(e){var gb=e.target.closest('.gh');if(gb){var t=gb.dat
  var d=e.target.dataset;
  if(d.k){var a0=S.assets.filter(function(o){return o.id==d.k})[0];if(a0){a0.done=true;a0.doneAt=new Date().toISOString().slice(0,10);save();render();cele(a0)}return}
  if(d.d){delAsset(d.d);return}
- if(d.e){var a=S.assets.filter(function(o){return o.id==d.e})[0];if(!a)return;edit=a.id;$('type').value=a.type;fields();$('name').value=a.name;setM('amt',a.per||a.amt);$('prod').value=a.prod||'';$('pkind').value=a.pk||'isa';$('pstart').value=a.ps||'';$('freq').value=a.freq||'m';$('freqi').value=a.freq||'m';$('rate').value=a.rate;$('start').value=a.start||'';$('term').value=a.term||'';setM('add',a.addPer||a.add);setBank(a.bank||'');$('low').checked=!!a.low;$('lrate').value=a.lrate||1.4;$('lowo').style.display=a.low?'':'none';$('gov').checked=!!(a.gp||a.gf||a.notax);$('gp').value=a.gp||'';setM('gf',a.gf);$('notax').checked=!!a.notax;$('govo').style.display=$('gov').checked?'':'none';$('adv').open=!!(a.low||$('gov').checked);$('ft').textContent='자산 수정';$('save').textContent='수정 저장';$('cancel').style.display='';showTab('add');$('ft').scrollIntoView({behavior:'smooth'})}};
+ if(d.e){var a=S.assets.filter(function(o){return o.id==d.e})[0];if(!a)return;edit=a.id;$('type').value=a.type;$('type').dataset.pk='';$('pre').value='';fields();if(a.type==='pen'){$('pre').value={isa:'x4',pension:'x5',irp:'x6'}[a.pk]||'x4';fields()}$('name').value=a.name;setM('amt',a.per||a.amt);$('prod').value=a.prod||'';$('pkind').value=a.pk||'isa';$('pstart').value=a.ps||'';$('freq').value=a.freq||'m';$('freqi').value=a.freq||'m';$('rate').value=a.rate;$('start').value=a.start||'';$('term').value=a.term||'';setM('add',a.addPer||a.add);setBank(a.bank||'');$('low').checked=!!a.low;$('lrate').value=a.lrate||1.4;$('lowo').style.display=a.low?'':'none';$('gov').checked=!!(a.gp||a.gf||a.notax);$('gp').value=a.gp||'';setM('gf',a.gf);$('notax').checked=!!a.notax;$('govo').style.display=$('gov').checked?'':'none';$('adv').open=!!(a.low||$('gov').checked);$('ft').textContent='자산 수정';$('save').textContent='수정 저장';$('cancel').style.display='';showTab('add');$('ft').scrollIntoView({behavior:'smooth'})}};
 $('clr').onclick=function(){if(Date.now()-TOFF<1000)return;if(S.assets.length&&!this.dataset.c){this.dataset.c=1;this.textContent='한 번 더 누르면 모두 삭제돼요';var b=this;setTimeout(function(){delete b.dataset.c;b.textContent='자산 전체 지우기'},3000);return}
  BAK=JSON.stringify(S.assets);try{localStorage.setItem('assets-v1-bak',BAK)}catch(e){}S.assets=[];save();render();this.textContent='자산 전체 지우기';delete this.dataset.c;$('undo').style.display=BAK==='[]'?'none':'';};
 $('gsave').onclick=function(){var a=mv('gamt'),d=$('gdate').value;if(!(a>0)){$('gamt').focus();return}if(!d){$('gdate').focus();return}var yy=+d.split('-')[0];if(yy<2000||yy>2100){$('gdate').style.borderColor='var(--dg)';$('gdate').focus();return}$('gdate').style.borderColor='';S.goal={amt:a,date:d};msMark();gedit=false;save();renderGoal();gview();$('gcard').scrollIntoView({behavior:'smooth',block:'start'})};
@@ -955,13 +975,13 @@ var TIPS=[
   '<p>💰 <b>예금</b>은 이미 있는 <b>목돈을 넣어 두는</b> 통장이에요.<br>🐷 <b>적금</b>은 <b>매달 돈을 모아서 목돈을 만드는</b> 통장이에요.</p>'+
   '<ul><li>모아 둔 돈이 있다 → <b>예금</b></li><li>이제부터 모으고 싶다 → <b>적금</b></li></ul>'+
   '<p><b>꿀팁</b> · 적금은 금리가 같아도 이자가 예금보다 적어요. 마지막 달에 넣은 돈은 이자가 거의 안 붙거든요. 그래서 "연 4% 적금"의 실제 이자는 같은 돈을 예금에 넣었을 때의 <b>절반쯤</b>이에요.</p>'},
- {c:'세금',t:'예금 이자, 세금 줄이고 싶다면?',d:'2026.12',b:
-  '<p>은행 예금은 이자에서 <b>15.4%</b>를 세금으로 떼요. 이자 10만 원이면 1만 5천 원 정도가 빠지는 셈이에요.</p>'+
-  '<p>그런데 <b>농협·수협·신협·새마을금고</b>에서 <b>조합원</b>이 되면 세금이 <b>1.4%</b>로 확 줄어요. 이자 10만 원이면 1,400원만 내요.</p>'+
+ {c:'세금',t:'예·적금 이자, 세금 줄이고 싶다면?',d:'2026.12',b:
+  '<p>은행 예·적금은 이자에서 <b>15.4%</b>를 세금으로 떼요. 이자 10만 원이면 1만 5천 원 정도가 빠지는 셈이에요.</p>'+
+  '<p>그런데 <b>농협·수협·신협·새마을금고</b>에서 <b>조합원</b>이 되면 예·적금 이자 세금이 <b>1.4%</b>로 확 줄어요. 이자 10만 원이면 1,400원만 내요.</p>'+
   '<ul><li><b>조합원 되는 법</b>: 창구에서 출자금(조합마다 달라요)을 내고 가입하면 돼요.</li>'+
-  '<li><b>한도</b>: 한 사람당 <b>3천만 원</b>까지만 혜택을 받아요. 넘는 돈은 일반 세금(15.4%)이에요.</li>'+
+  '<li><b>한도</b>: 예·적금을 합쳐 한 사람당 <b>3천만 원</b>까지만 혜택을 받아요. 넘는 돈은 일반 세금(15.4%)이에요.</li>'+
   '<li><b>주의</b>: 소득이 높으면 세율이 조금 더 붙을 수 있어요.</li></ul>'+
-  '<p><b>꿀팁</b> · 이 앱에서 예금·적금을 추가할 때 "조합원 저율과세"에 체크하면 줄어든 세금으로 계산해 줘요. 조건은 바뀔 수 있으니 가입 전에 창구에서 꼭 확인하세요.</p>'},
+  '<p><b>꿀팁</b> · 이 앱에서 예·적금을 추가할 때 "조합원 저율과세"에 체크하면 줄어든 세금으로 계산해 줘요. 조건은 바뀔 수 있으니 가입 전에 창구에서 꼭 확인하세요.</p>'},
  {c:'세금',t:'ISA·연금저축, 왜 다들 하라는 걸까?',d:'2026.12',b:
   '<p>둘 다 <b>세금 혜택을 주는 특별한 통장</b>이에요. 대신 돈을 일정 기간 묶어 둬야 해요.</p>'+
   '<p>🧺 <b>ISA</b> · 예금·펀드·ETF를 한 바구니에 담는 계좌예요.</p>'+
@@ -972,7 +992,7 @@ var TIPS=[
  {c:'세금',t:'이자소득, 왜 꼭 확인해야 할까?',d:'2026.12',b:
   '<p>이자에 붙는 세금은 <b>1년 단위</b>로 계산해요. 그래서 이 앱의 <b>이자소득</b> 탭도 연도별로 나눠 보여 줘요.</p>'+
   '<p>📅 <b>이자는 \'받은 해\'의 소득이에요</b></p>'+
-  '<ul><li>예금·적금 이자는 보통 <b>만기에 한꺼번에</b> 받아요. 그래서 2025년에 가입해도 2027년에 만기면 <b>2027년 소득</b>이에요.</li><li>만기가 한 해에 몰리면 그해 이자만 확 커질 수 있어요.</li></ul>'+
+  '<ul><li>예·적금 이자는 보통 <b>만기에 한꺼번에</b> 받아요. 그래서 2025년에 가입해도 2027년에 만기면 <b>2027년 소득</b>이에요.</li><li>만기가 한 해에 몰리면 그해 이자만 확 커질 수 있어요.</li></ul>'+
   '<p>💸 <b>세금 떼고 실제로 받는 돈</b></p>'+
   '<ul><li>은행이 말하는 이자는 세금 떼기 <b>전</b> 금액이에요. 보통 <b>15.4%</b>를 떼고 받아요.</li><li>예: 이자 100만 원이면 약 15만 4천 원을 떼고 <b>84만 6천 원</b>을 받아요.</li></ul>'+
   '<p>📏 <b>1년에 2천만 원이 넘으면 세금이 더 붙어요</b></p>'+
@@ -987,8 +1007,10 @@ function renderTips(){var TP=TIPS.filter(function(x){return x.b}),few=TP.length<
  $('tcat').style.display=few?'none':'';$('tcat').innerHTML=cs.map(function(c){return'<button type="button" data-tc="'+esc(c)+'" class="'+(c===TIP_C?'on':'')+'" aria-pressed="'+(c===TIP_C)+'">'+esc(c)+'</button>'}).join('');
  var L=TP.filter(function(x){return TIP_C==='전체'||x.c===TIP_C});
  $('tips').innerHTML=L.map(function(x){return'<details class="tip"><summary><span><span class="tg">'+esc(x.c)+'</span>'+esc(x.t)+'</span></summary><div class="tb">'+(x.b||'<p class="mu">내용 준비 중이에요. 곧 채워질 예정이에요 ✍️</p>')+(x.d?'<div class="mu">'+esc(x.d)+' 기준</div>':'')+'</div></details>'}).join('')}
+// 펼친 글이 화면에 다 들어가면 꿀팁 카드 제목부터 보이게, 길면 글 제목이 화면 위에서 조금 떨어져 보이게 올려요
+function tipScroll(d){var c=d.closest('.c'),y=window.scrollY,ct=c.getBoundingClientRect().top+y,dt=d.getBoundingClientRect().top+y,db=d.getBoundingClientRect().bottom+y,vh=window.innerHeight-90;window.scrollTo(0,Math.max(0,db-ct+16<=vh?ct-16:dt-56))}
 // 꿀팁 바로가기: 꿀팁 탭으로 가서 그 글을 펼쳐 보여 줘요(쓰던 입력 내용은 그대로 남아요)
-document.addEventListener('click',function(e){var b=e.target.closest('[data-tip]');if(!b)return;TIP_C='전체';renderTips();showTab('tips');var d=[].filter.call($('tips').querySelectorAll('details'),function(x){return x.querySelector('summary').textContent.indexOf(b.dataset.tip)>=0})[0];if(d){d.open=true;setTimeout(function(){d.scrollIntoView({block:'start'});d.querySelector('summary').focus({preventScroll:true})},0)}});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-tip]');if(!b)return;TIP_C='전체';renderTips();showTab('tips');var d=[].filter.call($('tips').querySelectorAll('details'),function(x){return x.querySelector('summary').textContent.indexOf(b.dataset.tip)>=0})[0];if(d){d.open=true;setTimeout(function(){tipScroll(d);d.querySelector('summary').focus({preventScroll:true})},0)}});
 $('tcat').onclick=function(e){var b=e.target.closest('[data-tc]');if(b){TIP_C=b.dataset.tc;renderTips()}};
 renderTips();
 var TABMAP=['home','home','home','int','assets','assets','assets','assets','add','tips'];
