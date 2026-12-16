@@ -217,6 +217,10 @@ body{font-variant-numeric:tabular-nums}
 /* 6) 이자소득: 연도마다 세전·세금·세후 요약 한 줄 + 상품별 줄 맞춘 표 */
 .iy{padding:16px 0;border-top:1px solid var(--bd)}.iy:first-child{border-top:0;padding-top:4px}
 .iy h3{font-size:1.125rem;margin:0 0 10px}
+/* 내 돈이 번 돈: 이자소득 탭 맨 위 요약. 좁은 화면에선 두 숫자를 위아래로 */
+.earn{background:var(--nw);border-radius:14px;padding:14px 14px 12px;margin:0 0 16px;container-type:inline-size}.earn .eh{font-weight:700;margin-bottom:10px}
+.eg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.eg span{display:block;font-size:.8125rem;color:var(--mu)}.eg b{display:block;font-size:1.375rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:2px 0}.eg small{display:block;font-size:.75rem;color:var(--mu)}
+.earn p{margin:10px 0 0;font-size:.8125rem;color:var(--mu)}@container (max-width:15em){.eg{grid-template-columns:1fr}}
 .isum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
 .isum span{display:block;font-size:.75rem;color:var(--mu)}.isum b{font-size:1rem}.isum .iac{color:var(--ac)}
 .icap{font-size:.75rem;color:var(--mu);margin:2px 0 6px}
@@ -376,7 +380,8 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
 <div class="c">
   <h2>연도별 이자소득 (만기 기준)</h2>
   <!-- 세금 설정: 앱 전체 금액에 영향을 주는 설정이라 이자·세금을 다루는 이 탭에 둬요 -->
-  <div class="taxs"><label><input type="checkbox" id="tax"> 이자에 세금(15.4%) 빼고 보기</label><div class="mu">켜면 홈 총자산·만기 예상 금액도 세금을 뺀 금액(세후)으로 보여요</div><button type="button" class="tlk" data-tip="세금 줄이고">💡 예금 이자 세금 줄이는 법 꿀팁에서 보기</button></div>
+  <div id="earn"></div>
+  <div class="taxs"><label><input type="checkbox" id="tax"> 이자에 세금(15.4%) 빼고 보기</label><div class="mu">켜면 홈 총자산·만기 예상 금액도 세금을 뺀 금액(세후)으로 보여요</div><button type="button" class="tlk" data-tip="이자소득, 왜">💡 이자소득, 왜 꼭 확인해야 할까?</button></div>
   <div id="ibox"></div>
   <p class="mu" style="margin-bottom:0">예금·적금 이자는 만기에 지급된 해의 소득으로 계산했어요. 주식 배당, 비과세·세금우대 상품은 포함하지 않았고, 이자·배당이 합쳐 연 2천만 원을 넘으면 금융소득종합과세 대상이 될 수 있어요. 정확한 세금은 세무 전문가나 국세청에 확인하세요.</p>
 </div>
@@ -426,7 +431,7 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
   </div>
   <!-- 자주 안 쓰는 세금·정부 지원 옵션은 접어 둬요(해당하는 사람만 열면 돼요) -->
   <details class="adv" id="adv"><summary>세금 혜택·정부 지원 <span class="mu">(해당하는 경우만)</span></summary>
-  <button type="button" class="tlk" data-tip="세금 줄이고">💡 조합원 저율과세가 뭔지 꿀팁에서 보기</button>
+  <button type="button" class="tlk" data-tip="세금 줄이고">💡 예금 이자, 세금 줄이고 싶다면?</button>
   <div class="f" id="gl2"><label style="display:flex;gap:8px;align-items:center;cursor:pointer;color:var(--tx)"><input type="checkbox" id="low" style="width:auto"> 조합원 저율과세 예탁금 (농협·수협·신협·새마을금고 등)</label>
     <div id="lowo" style="display:none;margin-top:8px"><label for="lrate">적용 세율</label><select id="lrate"><option value="1.4">1.4% (농특세만, 일반 조합원)</option><option value="5">5% (고소득 준조합원, 2026년)</option><option value="9">9% (고소득 준조합원, 2027년~)</option></select><div class="mu" style="margin-top:4px">예탁금 합계 3천만 원까지만 적용되고, 초과분은 일반 세율(15.4%)로 계산해요. 저율과세 분리과세 이자는 종합과세 판단에서 빼요. 가입 시기·소득 요건에 따라 달라질 수 있어 실제 적용 여부는 금융기관에 확인하세요.</div></div></div>
   <div class="f" id="gg"><label style="display:flex;gap:8px;align-items:center;cursor:pointer;color:var(--tx)"><input type="checkbox" id="gov" style="width:auto"> 정부 지원금이 붙는 적금 (청년미래적금·청년내일저축계좌 등)</label>
@@ -437,7 +442,7 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
   </details>
   <div class="row" id="gpen"><div class="f"><label for="pkind">계좌 종류</label><select id="pkind"><option value="isa">ISA</option><option value="pension">연금저축</option><option value="irp">IRP</option></select></div>
     <div class="f"><label for="pstart">가입일</label><input id="pstart" type="date" min="2000-01-01" max="2100-12-31"><div class="mu" style="margin-top:4px">모르면 비워두세요</div></div></div>
-  <div class="row" id="gpent"><button type="button" class="tlk" data-tip="ISA·연금저축">💡 ISA·연금저축 혜택을 꿀팁에서 보기</button></div>
+  <div class="row" id="gpent"><button type="button" class="tlk" data-tip="ISA·연금저축">💡 ISA·연금저축, 왜 다들 하라는 걸까?</button></div>
   <div class="row" id="gprod"><div class="f"><label for="prod">투자 상품 (종목·펀드명, 쉼표로 여러 개)</label><input id="prod" list="prodl" autocomplete="off" placeholder="예: 삼성전자, S&amp;P500 ETF"><datalist id="prodl"><option value="국내 주식"><option value="해외 주식"><option value="S&amp;P500 ETF"><option value="나스닥100 ETF"><option value="국내 ETF"><option value="채권형 펀드"><option value="TDF 펀드"><option value="연금저축펀드"><option value="IRP"><option value="금(ETF)"></datalist></div></div>
   <div class="row" id="ga"><div class="f"><label for="freqi">추가 투자 주기</label><select id="freqi"><option value="d">매일</option><option value="w">매주</option><option value="m" selected>매월</option><option value="y">매년</option></select></div><div class="f"><label for="add">매월 추가 투자금(원, 없으면 비워두세요)</label><input id="add" class="mon" inputmode="numeric" autocomplete="off" placeholder="예: 30만"></div></div>
   <div class="row"><button class="btn p" id="save">추가하기</button><button class="btn" id="cancel">취소</button></div>
@@ -557,14 +562,27 @@ var E={},ES={};
 function txL(){return S.tax?'세후':'세전'}
 function taxR(a){return !S.tax?0:a.notax?0:(a.low&&E[a.id]!==undefined?E[a.id]:0.154)}
 function calcE(){E={};ES={};var rem=3e7;S.assets.forEach(function(a){if(!a.low||(a.type!=='dep'&&a.type!=='sav'))return;var p=a.type==='dep'?a.amt:a.amt*a.term,u=Math.min(p,rem),sh=p>0?u/p:0;rem-=u;ES[a.id]=sh;E[a.id]=(a.lrate/100)*sh+0.154*(1-sh)})}
-function renderInt(){
+// 돈이 번 돈: 지금까지 받은 이자(만기 끝난 예금·적금)와 올해 받는 이자를 위에 크게 보여 줘요. 세금 설정과 상관없이 항상 세후 금액이에요
+function earnSum(){var h=S.tax;S.tax=true;var o={got:0,n:0,yr:0,yn:0,nx:null,any:false},y0=new Date().getFullYear();
+ S.assets.forEach(function(a){if(a.type!=='dep'&&a.type!=='sav')return;o.any=true;
+  if(a.done){var i=fin(a).i;if(i>0){o.got+=i;o.n++}}
+  if(!a.term)return;var y=addM(new Date(a.start),a.term).getFullYear(),v=intr(a)*(1-taxR(a));
+  if(y===y0){o.yr+=v;o.yn++}else if(y>y0){if(!o.nx||y<o.nx.y)o.nx={y:y,i:v};else if(y===o.nx.y)o.nx.i+=v}});
+ S.tax=h;return o}
+function renderEarn(){var el=$('earn'),o=earnSum(),y0=new Date().getFullYear();if(!o.any){el.innerHTML='';return}
+ el.innerHTML='<div class="earn"><div class="eh">💰 내 돈이 번 돈</div><div class="eg">'+
+  '<div><span>지금까지 받은 이자</span><b class="gain">'+(o.got>0&&!S.hide?'+':'')+krw(o.got)+'</b><small>'+(o.n?'만기 끝난 예금·적금 '+o.n+'건 · 세후':'첫 만기를 기다리는 중이에요 🌱')+'</small></div>'+
+  '<div><span>올해 받는 이자</span><b>'+(o.yr>0&&!S.hide?'+':'')+krw(o.yr)+'</b><small>'+(o.yn?y0+'년 만기 '+o.yn+'건 · 세후':o.nx?'올해는 만기 없음 · '+o.nx.y+'년 '+(S.hide?'':'+')+krw(o.nx.i):'올해 만기되는 예금·적금이 없어요')+'</small></div>'+
+  '</div><p>일하지 않아도 내 돈이 스스로 벌어 온 돈이에요.</p></div>'}
+function renderInt(){renderEarn();
  var T=new Date(),y0=T.getFullYear(),by={};
  S.assets.forEach(function(a){if(a.type!=='dep'&&a.type!=='sav')return;var e=addM(new Date(a.start),a.term);if(e.getFullYear()<y0)return;if(a.type==='sav'&&!a.term)return;var y=e.getFullYear(),i=intr(a),sh=a.notax?1:a.low?(ES[a.id]||0):0,o=by[y]=by[y]||{i:0,t:0,g:0,l:[]};o.i+=i;o.t+=i*taxR(a);o.g+=i*(1-sh);o.l.push({n:a.name||TY[a.type][0],b:a.bank,i:i,e:e,tr:Math.round(taxR(a)*1000)/10,low:a.low})});
  var ys=Object.keys(by).sort();
  $('ibox').innerHTML=ys.length?ys.map(function(y){var o=by[y],i=o.i;
   return'<div class="iy"><h3>'+y+'년 이자소득</h3>'+
   '<div class="isum"><div><span>세전</span><b>'+krw(i)+'</b></div><div><span>세금</span><b>'+krw(o.t)+'</b></div><div><span>세후</span><b class="iac">'+krw(i-o.t)+'</b></div></div>'+
-  (o.g>0?'<div class="bar lim'+(o.g>=2e7?' lx':o.g>=1.6e7?' lw':'')+'" title="종합과세 기준(2천만원)까지"><i style="width:'+Math.min(100,o.g/2e5)+'%"></i></div><div class="icap">종합과세 기준(연 2천만원)에 들어가는 이자 '+krw(o.g)+' · 기준의 '+pctTxt(o.g,2e7)+(o.g>2e7?' <span class="bad">· 기준 초과</span>':'')+'</div>':'<div class="icap">이 해 이자는 모두 비과세·분리과세라 종합과세 기준(연 2천만원)에 들어가지 않아요</div>')+
+  // 종합과세 막대는 기준(연 2천만원)의 50%를 넘을 때만 보여요. 그보다 적으면 걱정할 필요가 없어서 숨겨요
+  (o.g>=1e7?'<div class="bar lim'+(o.g>=2e7?' lx':o.g>=1.6e7?' lw':'')+'" title="종합과세 기준(2천만원)까지"><i style="width:'+Math.min(100,o.g/2e5)+'%"></i></div><div class="icap">종합과세 기준(연 2천만원)에 들어가는 이자 '+krw(o.g)+' · 기준의 '+pctTxt(o.g,2e7)+(o.g>2e7?' <span class="bad">· 기준 초과</span>':'')+'</div>':'')+
   o.l.map(function(x){return'<div class="irow"><div class="irn"><b>'+esc(x.n)+'</b><span>'+(x.b?esc(x.b)+' · ':'')+'<span class="nw">'+fmtD(x.e)+' 만기</span></span></div><div class="irv"><b>+'+krw(x.tr?x.i*(1-x.tr/100):x.i)+'</b><span>'+(x.tr?'세전 +'+krw(x.i)+' · 세율 '+x.tr+'%'+(x.low?'(조합)':''):'비과세')+'</span></div></div>'}).join('')+'</div>'}).join(''):'<div class="emp">만기가 있는 예금·적금을 추가하면 이자소득이 계산돼요.</div>'}
 function act(){var od={dep:0,sav:1,inv:2,pen:3,cash:4};function en(a){return((a.type==='dep'||a.type==='sav')&&a.term>0)?addM(new Date(a.start),a.term).getTime():Infinity}
  return S.assets.filter(function(a){return !a.done}).sort(function(a,b){var x=en(a),y=en(b);return (od[a.type]-od[b.type])||(x===y?a.id-b.id:x<y?-1:1)})}
@@ -951,6 +969,15 @@ var TIPS=[
   '<p>👵 <b>연금저축·IRP</b> · 노후를 위해 모으는 계좌예요.</p>'+
   '<ul><li>넣은 돈의 <b>13.2~16.5%</b>를 연말정산 때 돌려받아요. 연금저축은 1년 600만 원, IRP와 합쳐 900만 원까지예요.</li><li>예: 1년에 600만 원 넣으면 약 <b>79만~99만 원</b> 환급!</li><li>대신 <b>55세 이후</b>에 연금으로 받아야 해요. 중간에 깨면 돌려받은 세금을 토해 낼 수 있어요.</li></ul>'+
   '<p><b>꿀팁</b> · 이 앱에서 종류를 <b>ISA·연금</b>으로 추가하면 따로 모아 보여 주고, 연금저축·IRP는 세액공제 예상액도 계산해 줘요. 한도와 세율은 바뀔 수 있으니 가입 전 금융사에서 꼭 확인하세요.</p>'},
+ {c:'세금',t:'이자소득, 왜 꼭 확인해야 할까?',d:'2026.12',b:
+  '<p>이자에 붙는 세금은 <b>1년 단위</b>로 계산해요. 그래서 이 앱의 <b>이자소득</b> 탭도 연도별로 나눠 보여 줘요.</p>'+
+  '<p>📅 <b>이자는 \'받은 해\'의 소득이에요</b></p>'+
+  '<ul><li>예금·적금 이자는 보통 <b>만기에 한꺼번에</b> 받아요. 그래서 2025년에 가입해도 2027년에 만기면 <b>2027년 소득</b>이에요.</li><li>만기가 한 해에 몰리면 그해 이자만 확 커질 수 있어요.</li></ul>'+
+  '<p>💸 <b>세금 떼고 실제로 받는 돈</b></p>'+
+  '<ul><li>은행이 말하는 이자는 세금 떼기 <b>전</b> 금액이에요. 보통 <b>15.4%</b>를 떼고 받아요.</li><li>예: 이자 100만 원이면 약 15만 4천 원을 떼고 <b>84만 6천 원</b>을 받아요.</li></ul>'+
+  '<p>📏 <b>1년에 2천만 원이 넘으면 세금이 더 붙어요</b></p>'+
+  '<ul><li>이자·배당을 합쳐 1년에 <b>2천만 원</b>보다 많이 받으면, 넘는 부분은 다른 소득과 합쳐 세금을 다시 계산해요(금융소득종합과세). 소득이 많을수록 세율이 높아져요.</li><li>소득이 늘면 <b>건강보험료</b>가 오르거나 피부양자 자격에 영향을 줄 수도 있어요.</li><li>다만 이자 2천만 원을 받으려면 이율 3%로 예금이 <b>6억 원</b>쯤 있어야 해요. 처음 모으는 단계라면 걱정하지 않아도 돼요.</li></ul>'+
+  '<p><b>꿀팁</b> · 큰 예금이 여러 개라면 만기를 <b>여러 해로 나누면</b> 한 해에 이자가 몰리지 않아요. 비과세나 저율과세 상품의 이자는 이 2천만 원 계산에서 빠져요. 이 앱의 이자소득 탭에서 해마다 받을 이자와 세후 금액을 확인해 보세요. 세율과 기준은 바뀔 수 있으니 정확한 건 국세청이나 금융기관에서 확인하세요.</p>'},
  {c:'정책',t:'새로 나온 정부 지원 저축 상품',d:'',b:''}
 ];
 var TIP_C='전체';
