@@ -642,8 +642,12 @@ function sk(n){if(S.hide)return'';return n>=1e8?(n/1e8).toFixed(1).replace('.0',
 // 그래프 보기: CHM='f'(앞으로) 또는 'p'(지난 기록). CMP_M은 고른 칸(지금부터 몇 달 뒤, 과거는 음수)
 var CHM='f',CMP_M=0,CH_F=[0,12,36,60,120];
 // 지난 기록 칸: 기록은 지우지 않고 계속 쌓여요. 가장 오래된 기록이 얼마나 됐는지에 따라 칸 간격이 자동으로 넓어져요(막대는 항상 5개)
-function chP(){var ks=Object.keys(S.hist||{}).sort(),T=new Date(),A=0;if(ks.length){var o=ks[0];A=(T.getFullYear()-+o.slice(0,4))*12+(T.getMonth()+1-+o.slice(5))}
- return A>=120?[-120,-60,-36,-12,0]:A>=60?[-60,-36,-12,-6,0]:A>=36?[-36,-24,-12,-6,0]:A>=24?[-24,-12,-6,-3,0]:[-12,-6,-3,-1,0]}
+// 가장 오래된 기록이 몇 달 전인지
+function chAge(){var ks=Object.keys(S.hist||{}).sort(),T=new Date();if(!ks.length)return 0;var o=ks[0];return(T.getFullYear()-+o.slice(0,4))*12+(T.getMonth()+1-+o.slice(5))}
+// 지난 기록은 3달 전 기록이 생긴 뒤부터 보여요(그 전엔 '앞으로'만). 처음 2년은 3달 간격으로 고르게
+function chOK(){return chAge()>=3}
+function chP(){var A=chAge();
+ return A>=120?[-120,-60,-36,-12,0]:A>=60?[-60,-36,-12,-6,0]:A>=36?[-36,-24,-12,-6,0]:A>=24?[-24,-12,-6,-3,0]:[-12,-9,-6,-3,0]}
 function pctTxt(v,t){var p=v/t*100;return(p>0&&p<1?'1% 미만':Math.round(p)+'%')}
 // 지난 기록 찾기: 그 달 기록이 없으면 가까운 달 기록을 써요(몇 달 단위 칸은 바로 전 달까지, 몇 년 단위 칸은 앞뒤 3달까지). 막대 아래에 실제 기록한 달이 나와요. 그래도 없으면 '기록 없음'
 function pastRec(m){var T=new Date(),b=new Date(T.getFullYear(),T.getMonth(),1);S.hist=S.hist||{};S.histD=S.histD||{};
@@ -677,6 +681,7 @@ function renderComp(full){var el=$('cmp');if(full)el.style.minHeight='';if(!S.as
 // 자산 변화 그래프: [지난 기록 | 앞으로]를 바꿔 가며 막대 5개로 보여 주고, 막대를 누르면 아래에 그때의 구성 비율이 나와요
 function renderChart(){
  if(!S.assets.length){$('chart').innerHTML='<div class="emp">자산을 추가하면 그래프가 나타나요.</div>';$('leg').innerHTML='';return}
+ if(!chOK())CHM='f';
  var T=new Date(),P=CHM==='p'?chP():CH_F,W=360,H=200,pt=26,pb=1,pl=6,sl=(W-2*pl)/5,bw=44,g='',used={},si=P.indexOf(CMP_M),NOC='#cfc3bb',noType=false;
  if(si<0){CMP_M=0;si=P.indexOf(0)}
  var cols=P.map(function(m){var c={};if(m>=0){var d=addM(T,m);c.t=total(d);for(var k in CL){c[k]=total(d,k);if(c[k]>0)used[k]=1}return c}
@@ -693,10 +698,10 @@ function renderChart(){
  var mat=CHM==='f'&&S.assets.some(function(a){return !a.done&&(a.type==='dep'||a.type==='sav')&&a.term>0&&a.start&&addM(new Date(a.start),a.term)<=addM(T,120)});
  var sub=function(c,i){var m=P[i];// 지난 기록 칸 아래 날짜: 몇 년 단위 칸은 '2021년', 몇 달 단위 칸은 '9월'
   if(m<0)return c.k?(m<=-12?c.k.slice(0,4)+'년':(+c.k.slice(5))+'월'):'';if(!m||!(n0>0)||S.hide)return'&nbsp;';var dv=c.t-n0;return(dv>=0?'+':'-')+sk(Math.abs(dv))};
- $('chart').innerHTML='<div class="seg chm" role="group" aria-label="그래프 기간">'+[['p','지난 기록'],['f','앞으로']].map(function(o){var on=CHM===o[0];return'<button type="button" data-cm="'+o[0]+'" aria-pressed="'+on+'" class="'+(on?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div>'+
+ $('chart').innerHTML=(chOK()?'<div class="seg chm" role="group" aria-label="그래프 기간">'+[['p','지난 기록'],['f','앞으로']].map(function(o){var on=CHM===o[0];return'<button type="button" data-cm="'+o[0]+'" aria-pressed="'+on+'" class="'+(on?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div>':'')+
   '<div class="cwrap"><svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block" role="img" aria-label="자산 변화: '+P.map(function(m,i){return chLab(m)+' '+(cols[i].none?'기록 없음':S.hide?'금액 숨김':krwRaw(cols[i].t))}).join(', ')+'"><line x1="0" x2="'+W+'" y1="'+(H-pb)+'" y2="'+(H-pb)+'" stroke="var(--bd)"/>'+g+'</svg>'+
   '<div class="cyr" role="group" aria-label="구성을 볼 시점">'+P.map(function(m,i){var on=m===CMP_M;return'<button type="button" data-m="'+m+'" aria-pressed="'+on+'" class="'+(on?'on':'')+'"><b>'+chLab(m)+'</b><span'+(m<0?' class="dt"':'')+'>'+(sub(cols[i],i)||'&nbsp;')+'</span></button>'}).join('')+'</div></div>'+
-  (CHM==='p'?'<p class="mu chn">막대는 같은 간격으로 놓았지만 실제 시간 간격은 달라요(아래 날짜 참고). 기록은 이 기기에서 앱을 연 달에만 남아요.'+(noType?' 회색 막대는 종류별 기록을 시작하기 전이라 총액만 있어요.':'')+'</p>':'')+
+  (CHM==='p'?'<p class="mu chn">'+(P[1]===-9?'':'막대는 같은 간격으로 놓았지만 실제 시간 간격은 달라요(아래 날짜 참고). ')+'기록은 이 기기에서 앱을 연 달에만 남아요.'+(noType?' 회색 막대는 종류별 기록을 시작하기 전이라 총액만 있어요.':'')+'</p>':'')+
   (mat?'<p class="mu chn">만기가 된 예·적금은 받은 돈을 <b>만기 받은 돈</b>으로 따로 칠했어요. 다시 예금하지 않는다고 보고 만기 뒤 이자는 넣지 않았어요.</p>':'');
  $('leg').innerHTML=Object.keys(CL).filter(function(k){return used[k]}).map(function(k){return'<span><i style="background:'+CL[k][1]+'"></i>'+CL[k][0]+'</span>'}).join('')+(noType?'<span><i style="background:'+NOC+'"></i>총액만 기록</span>':'')}
 // 막대·버튼을 눌렀을 때: 같은 보기 안에서는 그래프를 다시 그리지 않고 표시만 옮겨요. 아래 구성 목록이 짧아져도 화면이 위로 튀지 않게, 목록 칸 높이는 줄이지 않아요
