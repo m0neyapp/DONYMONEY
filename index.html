@@ -472,6 +472,8 @@ var CL=Object.assign({mat:['만기 받은 돈','var(--c-mat)']},TY);
 var PK={isa:['ISA',0],pension:['연금저축',6e6],irp:['IRP',9e6]};
 var S={assets:[],tax:true,yrs:10,goal:null},edit=null;
 try{var x=localStorage.getItem('assets-v1');if(x)S=Object.assign(S,JSON.parse(x))}catch(e){}
+// 자산 목록은 앱을 열 때마다 모두 접힌 상태로 시작해요(펼친 상태는 쓰는 동안만 기억해요)
+S.gopen={};
 function migrate(){S.assets.forEach(function(a){if(a.type==='sub'){a.type='sav';a.start=new Date().toISOString().slice(0,10);a.term=0;a.amt=a.add||a.amt;a.add=0}})}
 migrate();
 function save(){try{localStorage.setItem('assets-v1',JSON.stringify(S))}catch(e){}}
@@ -547,8 +549,8 @@ function render(){calcE();
  $('tax').checked=!!S.tax;$('gamt').classList.toggle('hidv',!!S.hide);$('nowb').textContent=S.assets.some(function(a){return a.type==='dep'||a.type==='sav'})?'· 이자 '+txL():'';renderPets();renderGoal();gview();renderChart();renderYears();renderSave();renderInt();renderDone();bkInfo();renderComp(true);
  setTimeout(checkMs,0);
  // list
- // 내 자산 목록: 종류별로 접고 펼칠 수 있어요. 직접 접거나 펼친 적이 없으면 자산이 6개 이하일 땐 펼쳐 두고, 많으면 접어 둬요
- var lastT='';S.gopen=S.gopen||{};var dOpen=act().length<=6;$('list').innerHTML=act().length?act().map(function(a){var op=S.gopen[a.type]===undefined?dOpen:!!S.gopen[a.type],gh='';
+ // 내 자산 목록: 종류별로 접고 펼칠 수 있어요. 기본은 모두 접혀 있고, 이번에 펼친 종류만 펼쳐 둬요
+ var lastT='';S.gopen=S.gopen||{};var dOpen=false;$('list').innerHTML=act().length?act().map(function(a){var op=S.gopen[a.type]===undefined?dOpen:!!S.gopen[a.type],gh='';
   if(a.type!==lastT){var L=act().filter(function(x){return x.type===a.type}),sm=L.reduce(function(s,x){return s+val(x,T)},0);
    // 그룹 합계와 각 줄 금액은 모두 홈 총자산과 같은 기준(오늘까지 붙은 이자 포함)이에요. 예금은 원금을 아래에 작게 보여 줘요
    gh='<button type="button" class="gh" data-gt="'+a.type+'" aria-expanded="'+op+'"><span class="cdot" style="background:'+TY[a.type][1]+'"></span><span class="ghn">'+TY[a.type][0]+' <small>'+L.length+'건</small></span>'+(a.type==='dep'?'<small class="ghx'+(L.length<2?' g1':'')+'">이자 포함</small>':'')+'<b'+(L.length<2?' class="g1"':'')+'>'+krw(sm)+'</b><i>'+(op?'▲':'▼')+'</i></button>'}
@@ -589,8 +591,8 @@ function renderInt(){renderEarn();
  S.assets.forEach(function(a){if(a.type!=='dep'&&a.type!=='sav')return;var e=addM(new Date(a.start),a.term);if(e.getFullYear()<y0)return;if(a.type==='sav'&&!a.term)return;var y=e.getFullYear(),i=intr(a),sh=a.notax?1:a.low?(ES[a.id]||0):0,o=by[y]=by[y]||{i:0,t:0,g:0,l:[]};o.i+=i;o.t+=i*taxR(a);o.g+=i*(1-sh);o.l.push({n:a.name||TY[a.type][0],b:a.bank,i:i,e:e,tr:Math.round(taxR(a)*1000)/10,low:a.low})});
  var ys=Object.keys(by).sort();
  $('ibox').innerHTML=ys.length?ys.map(function(y){var o=by[y],i=o.i;
-  var v=S.tax?i-o.t:i,first=y===ys[0],nm=o.l.length>1?o.l.length+'건':esc(o.l[0].n);
-  return'<div class="iy"><details'+(first?' open':'')+'><summary><span class="iyl"><b>'+y+'년</b><span>'+nm+'</span></span><span class="iyv">'+krw(v)+'</span></summary>'+
+  var v=S.tax?i-o.t:i,nm=o.l.length>1?o.l.length+'건':esc(o.l[0].n);
+  return'<div class="iy"><details><summary><span class="iyl"><b>'+y+'년</b><span>'+nm+'</span></span><span class="iyv">'+krw(v)+'</span></summary>'+
   '<div class="iyx">'+(!S.tax?'세금을 떼기 전 금액이에요':o.t<1?'비과세라 세금 없이 그대로 들어와요':'세금 '+krw(o.t)+'을 떼고 들어와요 · 세전 '+krw(i))+'</div>'+
   o.l.map(function(x){return'<div class="irow"><div class="irn"><b>'+esc(x.n)+'</b><span>'+(x.b?esc(x.b)+' · ':'')+'<span class="nw">'+fmtD(x.e)+' 만기</span></span></div><div class="irv"><b>'+krw(x.tr?x.i*(1-x.tr/100):x.i)+'</b><span>'+(!S.tax?'세전':x.tr?'세율 '+x.tr+'%'+(x.low?'(조합)':''):'비과세')+'</span></div></div>'}).join('')+'</details>'+
   // 종합과세 막대는 기준(연 2천만원)의 50%를 넘을 때만, 접어도 보이게 줄 아래에 둬요
