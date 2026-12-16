@@ -250,7 +250,7 @@ input[type=checkbox]{flex:none;width:20px;min-width:20px;height:20px;margin:0}
 /* 11) 그래프 하나로: 연도 버튼이 막대 바로 아래 같은 칸에 붙어 있어요 */
 /* 막대를 누르면 아래 구성 제목이 잠깐 옅게 반짝여서, 어디가 바뀌었는지 알려 줘요 */
 @keyframes cfl{from{background:var(--nw)}to{background:transparent}}.cmph.cfx{animation:cfl 1.2s ease-out;border-radius:8px}@media (prefers-reduced-motion:reduce){.cmph.cfx{animation:none}}
-.cwrap{max-width:520px;margin:0 auto}.seg.chm{margin:0 0 10px}.cyr button span.dt{color:var(--mu);font-weight:500;letter-spacing:0}
+.cwrap{max-width:520px;margin:0 auto}.chh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.chsw{flex:none;background:none;border:0;padding:10px 0 10px 12px;margin:-10px 0;color:var(--ac);font:inherit;font-size:.875rem;font-weight:600;cursor:pointer;white-space:nowrap}.cyr button span.dt{color:var(--mu);font-weight:500;letter-spacing:0}
 .cyr{display:grid;grid-template-columns:repeat(5,1fr);padding:0 1.667%}
 .cyr button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;margin:0 .8333%;padding:4px 0 6px;background:none;border:0;border-radius:0 0 10px 10px;color:var(--mu);cursor:pointer;font:inherit}
 .cyr button b{font-size:.875rem;font-weight:600}.cyr button span{font-size:.75rem;color:var(--up);font-weight:600;white-space:nowrap;letter-spacing:-.03em}
@@ -376,7 +376,6 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
   <div class="row" id="gbtn" style="margin-top:12px"><button class="btn p" id="gedit">목표 수정하기</button><button class="btn p" id="gsave">목표 저장</button><button class="btn" id="gcan">취소</button><button class="btn lnk" id="gclr">목표 지우기</button></div>
 </div>
 <div class="c">
-  <h2>자산 변화</h2>
   <div class="chart" id="chart"></div>
   <div class="leg" id="leg"></div>
   <div class="cmp" id="cmp"></div>
@@ -606,7 +605,7 @@ function renderDone(){
  var L=S.assets.filter(function(a){return a.done});
  if(!L.length){$('dbox').innerHTML='<div class="emp">만기가 되면 자산이 자동으로 여기에 모여요. 첫 만기를 기다리고 있어요 🌱</div>';return}
  var tot=0,ti=0,h=L.map(function(a){var f=fin(a);tot+=f.got;ti+=f.i;
-  return'<div class="as"><span class="dot" style="background:'+TY[a.type][1]+'"></span><div class="m"><b>'+esc(a.name||TY[a.type][0])+'</b><span class="tag">'+(a.bank?esc(a.bank)+' · ':'')+(a.type==='pen'&&PK[a.pk]?PK[a.pk][0]:TY[a.type][0])+'</span><div class="mu">'+fmtD(new Date(a.start))+' → '+fmtD(f.end)+' · '+(fmtD(new Date(a.doneAt))===fmtD(f.end)?'만기 완료':fmtD(new Date(a.doneAt))+' 완료')+'</div></div><div style="text-align:right"><b>'+krw(f.got)+'</b><div class="mu">'+txL()+' 이자 <span class="gain">+'+krw(f.i)+'</span></div>'+(f.g?'<div class="mu">정부 지원금 <span class="gain">+'+krw(f.g)+'</span></div>':'')+'<div>'+(a.auto?'':'<button class="sm" data-u="'+a.id+'">되돌리기</button>')+'<button class="sm" data-x="'+a.id+'">삭제</button></div></div></div>'}).join('');
+  return'<div class="as"><span class="dot" style="background:'+TY[a.type][1]+'"></span><div class="m"><b>'+esc(a.name||TY[a.type][0])+'</b><span class="tag">'+(a.bank?esc(a.bank)+' · ':'')+(a.type==='pen'&&PK[a.pk]?PK[a.pk][0]:TY[a.type][0])+'</span><div class="mu">'+fmtD(new Date(a.start))+' → '+fmtD(f.end)+(fmtD(new Date(a.doneAt))===fmtD(f.end)?'':' · '+fmtD(new Date(a.doneAt))+' 완료')+'</div></div><div style="text-align:right"><b>'+krw(f.got)+'</b><div class="mu">'+txL()+' 이자 <span class="gain">+'+krw(f.i)+'</span></div>'+(f.g?'<div class="mu">정부 지원금 <span class="gain">+'+krw(f.g)+'</span></div>':'')+'<div>'+(a.auto?'':'<button class="sm" data-u="'+a.id+'">되돌리기</button>')+'<button class="sm" data-x="'+a.id+'">삭제</button></div></div></div>'}).join('');
  $('dbox').innerHTML=(L.length>1?'<div class="mu">지금까지 완료 '+L.length+'건 · 받은 금액 <b>'+krw(tot)+'</b> · '+txL()+' 이자 <span class="gain">+'+krw(ti)+'</span></div>':'')+h}
 var MSG=['만기 축하해요! 꾸준히 모은 당신, 정말 고생했어요','고양이도 박수 짝짝! 끝까지 버틴낸 당신이 최고예요','해냈다! 부자 레벨이 한 칸 올랐어요','작은 씨앗이 열매가 됐어요. 고생 많았어요, 축하해요!','통장아 수고했어! 이제 다음 목표로 가볼까요?'],EM=['🎉','🐱','💰','🌱','🥳'],CF=['🎉','✨','🪙','🎊','💖'];
 function cele(a){var k=Math.floor(Math.random()*MSG.length),f=fin(a),o=document.createElement('div');o.className='cel';o.setAttribute('role','status');
@@ -648,12 +647,12 @@ function renderSave(){var T=new Date(),L=S.assets.filter(function(a){return !a.d
 function renderYears(){}
 function sk(n){if(S.hide)return'';return n>=1e8?(n/1e8).toFixed(1).replace('.0','')+'억':Math.round(n/1e4).toLocaleString('ko-KR')+'만'}
 // 자산 구성 비율: 종류별(예·적금·주식·현금)로 전체 자산의 몇 %인지, 그 안의 자산별 비율까지
-// 그래프 보기: CHM='f'(앞으로) 또는 'p'(지난 기록). CMP_M은 고른 칸(지금부터 몇 달 뒤, 과거는 음수)
+// 그래프 보기: CHM='f'(미래 예상) 또는 'p'(지난 기록). CMP_M은 고른 칸(지금부터 몇 달 뒤, 과거는 음수)
 var CHM='f',CMP_M=0,CH_F=[0,12,36,60,120];
 // 지난 기록 칸: 기록은 지우지 않고 계속 쌓여요. 가장 오래된 기록이 얼마나 됐는지에 따라 칸 간격이 자동으로 넓어져요(막대는 항상 5개)
 // 가장 오래된 기록이 몇 달 전인지
 function chAge(){var ks=Object.keys(S.hist||{}).sort(),T=new Date();if(!ks.length)return 0;var o=ks[0];return(T.getFullYear()-+o.slice(0,4))*12+(T.getMonth()+1-+o.slice(5))}
-// 지난 기록은 3달 전 기록이 생긴 뒤부터 보여요(그 전엔 '앞으로'만). 처음 2년은 3달 간격으로 고르게
+// 지난 기록은 3달 전 기록이 생긴 뒤부터 보여요(그 전엔 '미래 예상'만). 처음 2년은 3달 간격으로 고르게
 function chOK(){return chAge()>=3}
 function chP(){var A=chAge();
  return A>=120?[-120,-60,-36,-12,0]:A>=60?[-60,-36,-12,-6,0]:A>=36?[-36,-24,-12,-6,0]:A>=24?[-24,-12,-6,-3,0]:[-12,-9,-6,-3,0]}
@@ -672,7 +671,7 @@ function compRows(by,t){var ks=Object.keys(CL).filter(function(k){return by[k]})
  return ks.map(function(k){var o=by[k];o.l.sort(function(a,b){return b.v-a.v});
   return'<div class="crow"><span class="cdot" style="background:'+CL[k][1]+'"></span><span class="cn">'+CL[k][0]+'</span><span class="mu">'+krw(o.v)+'</span><b>'+pctTxt(o.v,t)+'</b></div>'+
    ((o.l.length>1||o.l.some(function(x){return x.n.indexOf('만기')>=0}))?'<div class="csub mu">'+o.l.map(function(x){return'<div>'+x.n+(o.l.length>1||k==='mat'?' · '+pctTxt(x.v,t):'')+'</div>'}).join('')+'</div>':'')}).join('')}
-function chLab(m){return m===0?'현재':m>0?(m/12)+'년':m===-1?'지난달':m%12===0?(-m/12)+'년 전':(-m)+'달 전'}
+function chLab(m){return m===0?'현재':m>0?(m/12)+'년 뒤':m===-1?'지난달':m%12===0?(-m/12)+'년 전':(-m)+'달 전'}
 function renderComp(full){var el=$('cmp');if(full)el.style.minHeight='';if(!S.assets.some(function(a){return !a.done})){el.innerHTML='';return}
  var hint=seen('cmp')?'<span class="mu">위에서 막대를 누르면 그때의 구성을 볼 수 있어요</span>':'',by={},t=0;
  if(CMP_M<0){var r=pastRec(CMP_M),h='<div class="cmph"><b>'+chLab(CMP_M)+' 자산 구성'+(r?' <small class="mu" style="font-weight:400">('+ymTxt(r.k)+' 기록)</small>':'')+'</b>'+hint+'</div>';
@@ -689,7 +688,7 @@ function renderComp(full){var el=$('cmp');if(full)el.style.minHeight='';if(!S.as
  el.innerHTML=h+compRows(by,t)}
 // 자산 변화 그래프: [지난 기록 | 앞으로]를 바꿔 가며 막대 5개로 보여 주고, 막대를 누르면 아래에 그때의 구성 비율이 나와요
 function renderChart(){
- if(!S.assets.length){$('chart').innerHTML='<div class="emp">자산을 추가하면 그래프가 나타나요.</div>';$('leg').innerHTML='';return}
+ if(!S.assets.length){$('chart').innerHTML='<h2 class="chh"><span>자산 변화</span></h2><div class="emp">자산을 추가하면 그래프가 나타나요.</div>';$('leg').innerHTML='';return}
  if(!chOK())CHM='f';
  var T=new Date(),P=CHM==='p'?chP():CH_F,W=360,H=200,pt=26,pb=1,pl=6,sl=(W-2*pl)/5,bw=44,g='',used={},si=P.indexOf(CMP_M),NOC='#cfc3bb',noType=false;
  if(si<0){CMP_M=0;si=P.indexOf(0)}
@@ -707,7 +706,8 @@ function renderChart(){
  var mat=CHM==='f'&&S.assets.some(function(a){return !a.done&&(a.type==='dep'||a.type==='sav')&&a.term>0&&a.start&&addM(new Date(a.start),a.term)<=addM(T,120)});
  var sub=function(c,i){var m=P[i];// 지난 기록 칸 아래 날짜: 몇 년 단위 칸은 '2021년', 몇 달 단위 칸은 '9월'
   if(m<0)return c.k?(m<=-12?c.k.slice(0,4)+'년':(+c.k.slice(5))+'월'):'';if(!m||!(n0>0)||S.hide)return'&nbsp;';var dv=c.t-n0;return(dv>=0?'+':'-')+sk(Math.abs(dv))};
- $('chart').innerHTML=(chOK()?'<div class="seg chm" role="group" aria-label="그래프 기간">'+[['p','지난 기록'],['f','앞으로']].map(function(o){var on=CHM===o[0];return'<button type="button" data-cm="'+o[0]+'" aria-pressed="'+on+'" class="'+(on?'on':'')+'">'+o[1]+'</button>'}).join('')+'</div>':'')+
+ // 제목 옆 작은 링크로 '미래 예상'과 '지난 기록'을 오가요(지난 기록은 3달 치 기록이 쌓인 뒤부터)
+ $('chart').innerHTML='<h2 class="chh"><span>'+(CHM==='p'?'지난 기록':'자산 변화')+'</span>'+(chOK()?'<button type="button" class="chsw" data-cm="'+(CHM==='p'?'f':'p')+'">'+(CHM==='p'?'‹ 미래 예상':'지난 기록 ›')+'</button>':'')+'</h2>'+
   '<div class="cwrap"><svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block" role="img" aria-label="자산 변화: '+P.map(function(m,i){return chLab(m)+' '+(cols[i].none?'기록 없음':S.hide?'금액 숨김':krwRaw(cols[i].t))}).join(', ')+'"><line x1="0" x2="'+W+'" y1="'+(H-pb)+'" y2="'+(H-pb)+'" stroke="var(--bd)"/>'+g+'</svg>'+
   '<div class="cyr" role="group" aria-label="구성을 볼 시점">'+P.map(function(m,i){var on=m===CMP_M;return'<button type="button" data-m="'+m+'" aria-pressed="'+on+'" class="'+(on?'on':'')+'"><b>'+chLab(m)+'</b><span'+(m<0?' class="dt"':'')+'>'+(sub(cols[i],i)||'&nbsp;')+'</span></button>'}).join('')+'</div></div>'+
   (function(){var n=CHM==='p'?(P[1]===-9?'':'막대는 같은 간격으로 놓았지만 실제 시간 간격은 달라요(아래 날짜 참고). ')+'기록은 이 기기에서 앱을 연 달에만 남아요.'+(noType?' 회색 막대는 종류별 기록을 시작하기 전이라 총액만 있어요.':''):mat?'만기가 된 예·적금은 받은 돈을 <b>만기 받은 돈</b>으로 따로 칠했어요. 다시 예금하지 않는다고 보고 만기 뒤 이자는 넣지 않았어요.':'';
@@ -715,7 +715,7 @@ function renderChart(){
  $('leg').innerHTML=Object.keys(CL).filter(function(k){return used[k]}).map(function(k){return'<span><i style="background:'+CL[k][1]+'"></i>'+CL[k][0]+'</span>'}).join('')+(noType?'<span><i style="background:'+NOC+'"></i>총액만 기록</span>':'')}
 // 막대·버튼을 눌렀을 때: 같은 보기 안에서는 그래프를 다시 그리지 않고 표시만 옮겨요. 아래 구성 목록이 짧아져도 화면이 위로 튀지 않게, 목록 칸 높이는 줄이지 않아요
 $('chart').onclick=function(e){var c=$('cmp'),sy=window.scrollY,keep=function(){c.style.minHeight=c.offsetHeight+'px'},back=function(){if(window.scrollY!==sy)window.scrollTo(0,sy)};
- var mb=e.target.closest('[data-cm]');if(mb){if(mb.dataset.cm===CHM)return;CHM=mb.dataset.cm;CMP_M=0;keep();renderChart();renderComp();var f=$('chart').querySelector('[data-cm="'+CHM+'"]');if(f)f.focus({preventScroll:true});back();return}
+ var mb=e.target.closest('[data-cm]');if(mb){if(mb.dataset.cm===CHM)return;CHM=mb.dataset.cm;CMP_M=0;keep();renderChart();renderComp();var f=$('chart').querySelector('.chsw');if(f)f.focus({preventScroll:true});back();return}
  var b=e.target.closest('[data-m]');if(!b)return;var m=+b.getAttribute('data-m');if(m===CMP_M)return;CMP_M=m;
  var P=CHM==='p'?chP():CH_F,i=P.indexOf(m),hl=$('chl');if(hl)hl.setAttribute('x',(+hl.dataset.pl+i*+hl.dataset.sl+3));
  Array.prototype.forEach.call($('chart').querySelectorAll('.cyr button'),function(x){var on=+x.dataset.m===m;x.className=on?'on':'';x.setAttribute('aria-pressed',on)});
