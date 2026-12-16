@@ -315,7 +315,7 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
 /* 덜 중요한(되돌릴 수 있는) 동작은 상자 없는 글자 버튼으로 작게 */
 #gbtn .btn.lnk{flex:0 0 auto;margin-left:auto;background:none;border:0;color:var(--mu);font-weight:500;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 6px}#gbtn .btn.lnk:hover{color:var(--dg)}
 @media (max-width:360px){#chkbtn .hi{display:none}}
-.toast[hidden]{display:none}body.tst .w{padding-bottom:180px}.tlk{display:inline-flex;align-items:center;gap:6px;width:auto;min-height:44px;margin:8px 0 0;padding:8px 14px 8px 12px;border:0;border-radius:999px;background:var(--ac2);color:var(--tx);font:inherit;font-size:.875rem;font-weight:600;text-align:left;cursor:pointer}.tlk::after{content:"›";font-size:1.125rem;line-height:1;color:var(--act);margin-left:2px}.tlk .hi{stroke:var(--act);margin:0}.tlk:hover{background:var(--nwp)}
+.toast[hidden]{display:none}body.tst .w{padding-bottom:180px}.tlk{display:inline-flex;align-items:center;gap:6px;width:auto;min-height:44px;margin:8px 0 0;padding:8px 14px 8px 12px;border:0;border-radius:999px;background:var(--ac2);color:var(--tx);font:inherit;font-size:.875rem;font-weight:600;text-align:left;cursor:pointer}.tlk::after{content:"›";font-size:1.125rem;line-height:1;color:var(--act);margin-left:2px}.tlk .hi{stroke:var(--act);margin:0}.tlk:hover{background:var(--nwp)}.cpy{margin:20px 0 8px;text-align:center;font-size:.75rem;line-height:1.6;color:var(--mu)}.cpy a{color:inherit;text-underline-offset:2px}
 .toast span{flex:1;min-width:0;overflow-wrap:anywhere}
 .toast button{flex:none;min-height:40px;padding:0 14px;border:0;border-radius:10px;background:transparent;color:var(--bg);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .msk{display:inline-block;width:3.4em;height:.8em;border-radius:999px;background:currentColor;opacity:.14;vertical-align:-.05em}
@@ -462,6 +462,8 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
   <div id="tips"></div>
   <p class="mu" style="margin-bottom:0">일반적인 정보를 쉽게 정리한 글이에요. 금리·세금·정책은 바뀔 수 있으니 가입 전에 금융기관이나 정부 누리집에서 꼭 확인하세요.</p>
 </div>
+<!-- 저작권 표시: 꿀팁 탭 맨 아래에 작게 -->
+<p class="cpy" id="cpy" style="display:none">© 2026 시드로그 · 무단 복제·배포 금지<br>글꼴 Pretendard (<a href="pretendard-license.txt" target="_blank" rel="noopener">SIL OFL 1.1</a>)</p>
 </div>
 <script>
 // 자산 종류와 그래프 색: 숲초록과 어울리는 색이에요. 밝은·어두운 화면용 색은 CSS 변수(--c-*)에 따로 있어서 화면에 따라 저절로 바뀌어요
@@ -1032,7 +1034,7 @@ var TABMAP=['home','home','home','int','assets','assets','assets','assets','add'
 Array.prototype.forEach.call(document.querySelectorAll('.w>.c'),function(c,i){c.dataset.tab=TABMAP[i]});
 // 탭마다 맨 위 제목이 바뀌어서 지금 어느 화면인지 알 수 있어요
 var TTL={home:'시드로그',assets:'내 자산',add:'내 자산',int:'이자소득',tips:'꿀팁'};
-function showTab(t){$('ttl').textContent=TTL[t]||TTL.home;$('logo').style.display=TTL[t]&&t!=='home'?'none':'';$('bkr').classList.toggle('offtab',t!=='home');$('chkr').classList.toggle('offtab',t!=='home');Array.prototype.forEach.call(document.querySelectorAll('.w>.c'),function(c){c.style.display=c.dataset.tab===t?'':'none'});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){var on=b.dataset.t===(t==='add'?'assets':t);b.className=on?'on':'';b.setAttribute('aria-current',on?'page':'false')});window.scrollTo(0,0)}
+function showTab(t){$('ttl').textContent=TTL[t]||TTL.home;$('logo').style.display=TTL[t]&&t!=='home'?'none':'';$('bkr').classList.toggle('offtab',t!=='home');$('chkr').classList.toggle('offtab',t!=='home');$('cpy').style.display=t==='tips'?'':'none';Array.prototype.forEach.call(document.querySelectorAll('.w>.c'),function(c){c.style.display=c.dataset.tab===t?'':'none'});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){var on=b.dataset.t===(t==='add'?'assets':t);b.className=on?'on':'';b.setAttribute('aria-current',on?'page':'false')});window.scrollTo(0,0)}
 (function(){var nav=document.createElement('nav');nav.id='tabs';nav.setAttribute('aria-label','화면 이동');nav.innerHTML=[['home','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg>','홈'],['assets','<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="18" height="13" rx="2.5"/><path d="M8.5 6.5V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5"/><path d="M3 12h18"/></svg>','내 자산'],['int','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg>','이자소득'],['tips','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>','꿀팁']].map(function(x){return'<button data-t="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join('');nav.onclick=function(e){var b=e.target.closest('button');if(b)showTab(b.dataset.t)};document.body.appendChild(nav)})();
 reset();render();showTab('home');
 // 설치형 앱(PWA): 서비스 워커 등록과 "앱으로 설치" 버튼
