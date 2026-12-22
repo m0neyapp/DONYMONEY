@@ -315,7 +315,7 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
 /* 덜 중요한(되돌릴 수 있는) 동작은 상자 없는 글자 버튼으로 작게 */
 #gbtn .btn.lnk{flex:0 0 auto;margin-left:auto;background:none;border:0;color:var(--mu);font-weight:500;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 6px}#gbtn .btn.lnk:hover{color:var(--dg)}
 @media (max-width:360px){#chkbtn .hi{display:none}}
-.toast[hidden]{display:none}body.tst .w{padding-bottom:180px}.tlk{display:inline-flex;align-items:center;gap:6px;width:auto;min-height:44px;margin:8px 0 0;padding:8px 14px 8px 12px;border:0;border-radius:999px;background:var(--ac2);color:var(--tx);font:inherit;font-size:.875rem;font-weight:600;text-align:left;cursor:pointer}.tlk::after{content:"›";font-size:1.125rem;line-height:1;color:var(--act);margin-left:2px}.tlk .hi{stroke:var(--act);margin:0}.tlk:hover{background:var(--nwp)}.pday{display:flex;align-items:center;gap:8px;margin:10px 0 0}.pday select{width:auto;min-width:88px}.pday span{color:var(--mu);font-size:.875rem}#pushbox .row{margin-top:10px}#pushbox .pon{margin:0;font-size:.9375rem}#pushbox .pon b{color:var(--act)}.cpy{margin:20px 0 8px;text-align:center;font-size:.75rem;line-height:1.6;color:var(--mu)}
+.toast[hidden]{display:none}body.tst .w{padding-bottom:180px}.tlk{display:inline-flex;align-items:center;gap:6px;width:auto;min-height:44px;margin:8px 0 0;padding:8px 14px 8px 12px;border:0;border-radius:999px;background:var(--ac2);color:var(--tx);font:inherit;font-size:.875rem;font-weight:600;text-align:left;cursor:pointer}.tlk::after{content:"›";font-size:1.125rem;line-height:1;color:var(--act);margin-left:2px}.tlk .hi{stroke:var(--act);margin:0}.tlk:hover{background:var(--nwp)}.hdr{display:flex;align-items:center;gap:6px;margin-bottom:12px}.gear{flex:none;width:44px;height:44px;margin-right:-8px;display:grid;place-items:center;border:0;border-radius:12px;background:none;color:var(--mu);cursor:pointer}.gear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.gear:hover,.gear.on{color:var(--tx);background:var(--nw)}.taxnow{margin:0 0 2px}.taxnow .lk{border:0;background:none;padding:0;font:inherit;color:var(--act);font-weight:600;text-decoration:underline;text-underline-offset:2px;cursor:pointer}.appinfo{font-size:.8125rem;line-height:1.7}#setdisp .taxs{border:0;padding:0;margin:0}#setdisp .taxs .mu{font-size:.8125rem}.bkr .lk{display:inline-block;margin-top:4px;border:0;background:none;padding:0;font:inherit;font-size:.8125rem;font-weight:600;color:var(--act);cursor:pointer}.pday{display:flex;align-items:center;gap:8px;margin:10px 0 0}.pday select{width:auto;min-width:88px}.pday span{color:var(--mu);font-size:.875rem}#pushbox .row{margin-top:10px}#pushbox .pon{margin:0;font-size:.9375rem}#pushbox .pon b{color:var(--act)}.cpy{margin:20px 0 8px;text-align:center;font-size:.75rem;line-height:1.6;color:var(--mu)}
 .toast span{flex:1;min-width:0;overflow-wrap:anywhere}
 .toast button{flex:none;min-height:40px;padding:0 14px;border:0;border-radius:10px;background:transparent;color:var(--bg);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .msk{display:inline-block;width:3.4em;height:.8em;border-radius:999px;background:currentColor;opacity:.14;vertical-align:-.05em}
@@ -347,7 +347,7 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
 <!-- 시작 화면: 앱을 켜면 로고가 잠깐 보였다가 사라져요(누르면 바로 넘어가요) -->
 <div id="splash" aria-hidden="true"><img src="icon-192.png" alt="" width="96" height="96"><b>시드로그</b><span>차곡차곡, 나만 보는 자산 관리</span></div>
 <div class="w">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h1 class="ttlw"><span id="ttl">시드로그</span><svg id="logo" viewBox="58 13 29 34" width="17" height="20" aria-hidden="true" focusable="false"><path class="lgt" d="M72.5 45V27"/><path class="lgs" d="M72.5 32C66 32 61.5 28 60.5 22C67 22 71.5 26 72.5 32ZM72.5 28C73 21 78 16 85 16C85 23 80 28 72.5 28Z"/></svg></h1><button class="btn" id="inst" style="display:none;margin-bottom:12px"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg>앱으로 설치</button></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h1 class="ttlw"><span id="ttl">시드로그</span><svg id="logo" viewBox="58 13 29 34" width="17" height="20" aria-hidden="true" focusable="false"><path class="lgt" d="M72.5 45V27"/><path class="lgs" d="M72.5 32C66 32 61.5 28 60.5 22C67 22 71.5 26 72.5 32ZM72.5 28C73 21 78 16 85 16C85 23 80 28 72.5 28Z"/></svg></h1><div class="hdr"><button class="btn" id="inst" style="display:none"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg>앱으로 설치</button><button type="button" class="gear" id="gear" aria-label="설정"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></div>
 <div id="iab" class="iab" role="alert" style="display:none"></div>
 <div id="bkr" class="bkr" role="status" style="display:none"></div>
 <div id="chkr" class="bkr" role="status" style="display:none"></div>
@@ -384,7 +384,7 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
   <h2><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 13.5C7.5 13.5 5 11 5 7c4.5 0 7 2.5 7 6.5z"/><path d="M12 11c0-4 2.5-6.5 7-6.5 0 4-2.5 6.5-7 6.5z"/></svg>내 돈이 번 돈</h2>
   <!-- 세금 설정: 앱 전체 금액에 영향을 주는 설정이라 이자·세금을 다루는 이 탭에 둬요 -->
   <div id="earn"></div>
-  <div class="taxs"><label><input type="checkbox" id="tax"> 이자에 세금(15.4%) 빼고 보기<button type="button" class="ib" aria-expanded="false" aria-controls="taxx" aria-label="설명 보기">ⓘ</button></label><div class="mu ibx" id="taxx" hidden>켜면 홈 총자산·만기 예상 금액도 세금을 뺀 금액(세후)으로 보여요</div><button type="button" class="tlk" data-tip="이자소득, 왜"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>이자소득, 왜 꼭 확인해야 할까?</button></div>
+  <div class="taxs"><div class="mu taxnow" id="taxnow"></div><button type="button" class="tlk" data-tip="이자소득, 왜"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>이자소득, 왜 꼭 확인해야 할까?</button></div>
   <h3 class="ifh">앞으로 받을 이자 <span>만기되는 해 기준</span></h3><div id="ibox"></div>
   <p class="mu" style="margin-bottom:0">예·적금 이자를 만기된 해의 소득으로 단순 계산한 참고용이에요(주식 배당 제외). 정확한 세금은 국세청이나 세무 전문가에게 확인하세요.</p>
 </div>
@@ -400,23 +400,6 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
   <h2><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>만기 완료한 자산<button type="button" class="ib" aria-expanded="false" aria-controls="dnx" aria-label="설명 보기">ⓘ</button></h2>
   <div class="mu ibx" id="dnx" hidden style="margin:-4px 0 8px">만기된 자산은 자동으로 이곳으로 옮겨지고, 받은 돈은 현금 자산으로 추가돼요. 다시 예·적금에 넣으면 그만큼 현금에서 빠져요.</div>
   <div id="dbox"></div>
-</div>
-<!-- 매달 알림: 앱이 꺼져 있어도 고른 날 아침 9시에 잔액 업데이트 알림을 보내요. 서버에는 알림 주소와 날짜만 저장돼요 -->
-<div class="c">
-  <h2><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>매달 알림</h2>
-  <div id="pushbox"><div class="mu">알림 설정을 확인하는 중이에요…</div></div>
-  <div class="mu" id="pushmsg" role="status" style="margin-top:8px"></div>
-  <p class="mu" style="margin-bottom:0">알림을 보내려고 서버에는 '이 기기로 알림 보내는 주소'와 고른 날짜만 저장돼요. 자산·금액 정보는 보내지 않아요.</p>
-</div><div class="c">
-  <h2><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg>백업·복원</h2>
-  <div class="mu" id="bkinfo"></div>
-  <div class="row" style="margin-top:10px"><button class="btn p" id="bkout">백업 파일 저장</button><button class="btn" id="bkin">백업 파일 불러오기</button></div>
-  <input type="file" id="bkfile" accept=".json,application/json" style="display:none">
-  <div class="mu" id="bkmsg" role="status" style="margin-top:8px"></div>
-  <button class="btn" id="bkundo" style="display:none;width:100%;margin-top:8px">불러오기 전 상태로 되돌리기</button>
-  <!-- 모든 자산 삭제는 되돌리기 어려운 일이라 백업 바로 옆, 맨 아래에 위험 버튼 모양으로 둬요 -->
-  <div class="row" style="margin-top:14px"><button class="btn dz" id="clr">자산 전체 지우기</button><button class="btn" id="undo" style="display:none">방금 지운 자산 되돌리기</button></div>
-  <p class="mu" style="margin-bottom:0">금융 정보가 담긴 파일이니 다른 사람과 공유하지 마세요.</p>
 </div>
 <div class="c">
   <h2 id="ft">자산 추가</h2>
@@ -468,9 +451,32 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
   <div id="tips"></div>
   <p class="mu" style="margin-bottom:0">일반적인 정보를 쉽게 정리한 글이에요. 금리·세금·정책은 바뀔 수 있으니 가입 전에 금융기관이나 정부 누리집에서 꼭 확인하세요.</p>
 </div>
-<!-- 저작권 표시: 꿀팁 탭 맨 아래에 작게 -->
-<p class="cpy" id="cpy" style="display:none">© 2026 시드로그 · 무단 복제·배포 금지<br>글꼴 Pretendard (SIL OFL 1.1)</p>
+<!-- ===== 설정 화면(오른쪽 위 톱니바퀴): 자주 쓰지 않는 설정을 한곳에 모아요 ===== -->
+<div class="c" id="setdisp">
+  <h2><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h4"/><path d="M12 17h8"/><circle cx="10" cy="17" r="2"/></svg>표시 설정</h2>
+  <div class="taxs"><label><input type="checkbox" id="tax"> 이자에 세금(15.4%) 빼고 보기<button type="button" class="ib" aria-expanded="false" aria-controls="taxx" aria-label="설명 보기">ⓘ</button></label><div class="mu ibx" id="taxx" hidden>켜면 홈 총자산·만기 예상 금액도 세금을 뺀 금액(세후)으로 보여요</div></div>
 </div>
+<!-- 매달 알림: 앱이 꺼져 있어도 고른 날 아침 9시에 잔액 업데이트 알림을 보내요. 서버에는 알림 주소와 날짜만 저장돼요 -->
+<div class="c">
+  <h2><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>매달 알림</h2>
+  <div id="pushbox"><div class="mu">알림 설정을 확인하는 중이에요…</div></div>
+  <div class="mu" id="pushmsg" role="status" style="margin-top:8px"></div>
+  <p class="mu" style="margin-bottom:0">알림을 보내려고 서버에는 '이 기기로 알림 보내는 주소'와 고른 날짜만 저장돼요. 자산·금액 정보는 보내지 않아요.</p>
+</div><div class="c">
+  <h2><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg>백업·복원</h2>
+  <div class="mu" id="bkinfo"></div>
+  <div class="row" style="margin-top:10px"><button class="btn p" id="bkout">백업 파일 저장</button><button class="btn" id="bkin">백업 파일 불러오기</button></div>
+  <input type="file" id="bkfile" accept=".json,application/json" style="display:none">
+  <div class="mu" id="bkmsg" role="status" style="margin-top:8px"></div>
+  <button class="btn" id="bkundo" style="display:none;width:100%;margin-top:8px">불러오기 전 상태로 되돌리기</button>
+  <!-- 모든 자산 삭제는 되돌리기 어려운 일이라 백업 바로 옆, 맨 아래에 위험 버튼 모양으로 둬요 -->
+  <div class="row" style="margin-top:14px"><button class="btn dz" id="clr">자산 전체 지우기</button><button class="btn" id="undo" style="display:none">방금 지운 자산 되돌리기</button></div>
+  <p class="mu" style="margin-bottom:0">금융 정보가 담긴 파일이니 다른 사람과 공유하지 마세요.</p>
+</div>
+<div class="c">
+  <h2><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5v.5"/></svg>앱 정보</h2>
+  <div class="mu appinfo">시드로그 · 차곡차곡, 나만 보는 자산 관리<br>© 2026 시드로그 · 무단 복제·배포 금지<br>글꼴 Pretendard (SIL OFL 1.1)</div>
+</div></div>
 <script>
 // 자산 종류와 그래프 색: 숲초록과 어울리는 색이에요. 밝은·어두운 화면용 색은 CSS 변수(--c-*)에 따로 있어서 화면에 따라 저절로 바뀌어요
 var TY={dep:['예금','var(--c-dep)'],sav:['적금','var(--c-sav)'],inv:['주식·펀드','var(--c-inv)'],pen:['ISA·연금','var(--c-pen)'],cash:['현금·기타','var(--c-cash)']};
@@ -554,7 +560,7 @@ function fmtD(d){return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0
 function render(){calcE();
  var T=new Date(),n0=total(T);
  $('now').innerHTML=krw(n0);renderMom(n0);eyeBtn();
- $('tax').checked=!!S.tax;$('gamt').classList.toggle('hidv',!!S.hide);$('nowb').textContent=S.assets.some(function(a){return a.type==='dep'||a.type==='sav'})?'· 이자 '+txL():'';renderPets();renderGoal();gview();renderChart();renderYears();renderSave();renderInt();renderDone();bkInfo();renderComp(true);
+ $('tax').checked=!!S.tax;$('taxnow').innerHTML='금액은 <b>'+(S.tax?'세금 뗀 금액(세후)':'세금 떼기 전 금액(세전)')+'</b> 기준이에요 · <button type="button" class="lk" data-go="setdisp">설정에서 바꾸기</button>';$('gamt').classList.toggle('hidv',!!S.hide);$('nowb').textContent=S.assets.some(function(a){return a.type==='dep'||a.type==='sav'})?'· 이자 '+txL():'';renderPets();renderGoal();gview();renderChart();renderYears();renderSave();renderInt();renderDone();bkInfo();renderComp(true);
  setTimeout(checkMs,0);
  // list
  // 내 자산 목록: 종류별로 접고 펼칠 수 있어요. 기본은 모두 접혀 있고, 이번에 펼친 종류만 펼쳐 둬요
@@ -920,7 +926,7 @@ function chkCur(a){return Math.round(val(a,new Date()))}
 function chkRemind(){var el=$('chkr'),now=Date.now(),L=chkList(),mk=todayKey().slice(0,7);$('chkbtn').style.display=L.length?'':'none';
  // 알림은 한 번에 하나만: 백업 알림이 떠 있으면(데이터 보호가 먼저) 잔액 알림은 기다려요
  if(!L.length||S.chk===mk||(S.chkSnooze&&S.chkSnooze>now)||$('bkr').style.display!=='none'){el.style.display='none';return}
- el.innerHTML='<div><b><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>'+(+todayKey().slice(5,7))+'월 잔액 업데이트</b><div class="mu">자산 '+L.length+'개 · 30초면 끝나요</div></div><div class="bkrb"><button type="button" class="btn p" id="chkgo">업데이트</button><button type="button" class="btn" id="chkla">나중에</button></div>';
+ el.innerHTML='<div><b><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>'+(+todayKey().slice(5,7))+'월 잔액 업데이트</b><div class="mu">자산 '+L.length+'개 · 30초면 끝나요</div>'+(S.push||!pushOK()?'':'<button type="button" class="lk" data-go="pushbox">매달 알림 받기 ›</button>')+'</div><div class="bkrb"><button type="button" class="btn p" id="chkgo">업데이트</button><button type="button" class="btn" id="chkla">나중에</button></div>';
  el.style.display='';$('chkgo').onclick=openChk;$('chkla').onclick=function(){S.chkSnooze=now+3*864e5;save();el.style.display='none'}}
 function openChk(){var L=chkList();$('chkh').hidden=!seen('chk');
  $('chkl').innerHTML=L.length?L.map(function(a){return'<div class="chki"><div class="cn"><span class="cd" style="background:'+TY[a.type][1]+'"></span>'+esc(a.name||TY[a.type][0])+'<small>'+(a.upd?'지난번 업데이트 '+fmtD(new Date(a.upd)):'아직 업데이트 안 함')+'</small></div>'+
@@ -957,11 +963,14 @@ function bkRemind(t){var el=$('bkr'),now=Date.now();
  var days=t?Math.floor((now-new Date(t.replace(/\./g,'-')+'T00:00:00').getTime())/864e5):null;
  if(t&&!(days>=30)){el.style.display='none';return}
  el.innerHTML='<div><b><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg>'+(t?'백업한 지 '+days+'일 지났어요':'아직 백업한 적이 없어요')+'</b><div class="mu">폰을 바꾸면 기록이 사라질 수 있어요</div></div><div class="bkrb"><button type="button" class="btn s" id="bkrgo">백업하기</button><button type="button" class="btn" id="bkrno">나중에</button></div>';
- el.style.display='';$('bkrgo').onclick=function(){$('bkout').click()};$('bkrno').onclick=function(){S.bkSnooze=now+7*864e5;save();el.style.display='none';chkRemind()}}
+ el.style.display='';$('bkrgo').onclick=function(){goSet('bkout');$('bkout').click()};$('bkrno').onclick=function(){S.bkSnooze=now+7*864e5;save();el.style.display='none';chkRemind()}}
 // 잔액 업데이트 알림은 총자산 카드 바로 아래, 백업 알림은 목표 카드 아래로 옮겨요(총자산과 목표가 먼저 보이게)
 (function(){var hc=document.querySelector('.w>.c');if(hc)hc.after($('chkr'));$('gcard').after($('bkr'))})();
 function isApp(){return(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
-// ===== 매달 알림(푸시) =====
+// 설정 화면: 오른쪽 위 톱니바퀴로 열어요. goSet(id)는 설정 화면의 그 카드로 바로 이동해요
+function goSet(id){showTab('set');var c=id&&$(id);c=c&&c.closest('.c');if(c)setTimeout(function(){c.scrollIntoView({block:'start'});window.scrollBy(0,-12)},0)}
+$('gear').onclick=function(){goSet()};
+document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)goSet(b.dataset.go)});// ===== 매달 알림(푸시) =====
 // 서버 주소와 공개 열쇠. 서버를 다시 만들면 여기만 바꾸면 돼요
 var PUSH_API='https://seedlog-push.seedlog-app.workers.dev',VAPID_PUB='BM8Wq4H8jkmSnQMe_5B4nGPm9c2P405XWPt78JxSZn_4WIGiJ-zeAYfWLzJiBF58NYw6xXsTji8p8wmVWYjuNlc';
 function pushOK(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window}
@@ -979,6 +988,7 @@ function renderPush(){var el=$('pushbox');if(!el)return;
   if(S.push&&!sub){S.push=null;save()}
   if(S.push&&sub){el.innerHTML='<p class="pon">매달 <b>'+S.push.day+'일 아침 9시</b>에 잔액 업데이트 알림을 보내 드려요.</p>'+daySel(S.push.day)+'<div class="row"><button class="btn" id="ptest">테스트 알림 보내기</button><button class="btn" id="poff">알림 끄기</button></div>'}
   else el.innerHTML='<div class="mu">앱을 열지 않아도, 매달 정한 날 아침에 잔액을 업데이트할 때라고 알려 드려요.</div>'+daySel(1)+'<div class="row"><button class="btn p" id="pon">알림 켜기</button></div>'
+  chkRemind()
  }).catch(function(){el.innerHTML='<div class="mu">알림 설정을 불러오지 못했어요. 앱을 다시 열어 주세요.</div>'})}
 function pushSave(day,sub){return pushPost('/subscribe',{sub:sub.toJSON(),day:day}).then(function(j){if(!j.ok)throw new Error('srv');S.push={day:day};save()})}
 function pushBusy(b){[].forEach.call($('pushbox').querySelectorAll('button,select'),function(x){x.disabled=b})}
@@ -1068,11 +1078,11 @@ function tipScroll(d){var c=d.closest('.c'),y=window.scrollY,ct=c.getBoundingCli
 document.addEventListener('click',function(e){var b=e.target.closest('[data-tip]');if(!b)return;TIP_C='전체';renderTips();showTab('tips');var d=[].filter.call($('tips').querySelectorAll('details'),function(x){return x.querySelector('summary').textContent.indexOf(b.dataset.tip)>=0})[0];if(d){d.open=true;setTimeout(function(){tipScroll(d);d.querySelector('summary').focus({preventScroll:true})},0)}});
 $('tcat').onclick=function(e){var b=e.target.closest('[data-tc]');if(b){TIP_C=b.dataset.tc;renderTips()}};
 renderTips();
-var TABMAP=['home','home','home','int','assets','assets','assets','assets','assets','add','tips'];
+var TABMAP=['home','home','home','int','assets','assets','assets','add','tips','set','set','set','set'];
 Array.prototype.forEach.call(document.querySelectorAll('.w>.c'),function(c,i){c.dataset.tab=TABMAP[i]});
 // 탭마다 맨 위 제목이 바뀌어서 지금 어느 화면인지 알 수 있어요
-var TTL={home:'시드로그',assets:'내 자산',add:'내 자산',int:'이자소득',tips:'꿀팁'};
-function showTab(t){$('ttl').textContent=TTL[t]||TTL.home;$('logo').style.display=TTL[t]&&t!=='home'?'none':'';$('bkr').classList.toggle('offtab',t!=='home');$('chkr').classList.toggle('offtab',t!=='home');$('cpy').style.display=t==='tips'?'':'none';Array.prototype.forEach.call(document.querySelectorAll('.w>.c'),function(c){c.style.display=c.dataset.tab===t?'':'none'});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){var on=b.dataset.t===(t==='add'?'assets':t);b.className=on?'on':'';b.setAttribute('aria-current',on?'page':'false')});window.scrollTo(0,0)}
+var TTL={home:'시드로그',assets:'내 자산',add:'내 자산',int:'이자소득',tips:'꿀팁',set:'설정'};
+function showTab(t){$('ttl').textContent=TTL[t]||TTL.home;$('logo').style.display=TTL[t]&&t!=='home'?'none':'';$('bkr').classList.toggle('offtab',t!=='home');$('chkr').classList.toggle('offtab',t!=='home');$('gear').classList.toggle('on',t==='set');$('gear').setAttribute('aria-current',t==='set'?'page':'false');Array.prototype.forEach.call(document.querySelectorAll('.w>.c'),function(c){c.style.display=c.dataset.tab===t?'':'none'});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){var on=b.dataset.t===(t==='add'?'assets':t);b.className=on?'on':'';b.setAttribute('aria-current',on?'page':'false')});window.scrollTo(0,0)}
 (function(){var nav=document.createElement('nav');nav.id='tabs';nav.setAttribute('aria-label','화면 이동');nav.innerHTML=[['home','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg>','홈'],['assets','<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="18" height="13" rx="2.5"/><path d="M8.5 6.5V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5"/><path d="M3 12h18"/></svg>','내 자산'],['int','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg>','이자소득'],['tips','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>','꿀팁']].map(function(x){return'<button data-t="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join('');nav.onclick=function(e){var b=e.target.closest('button');if(b)showTab(b.dataset.t)};document.body.appendChild(nav)})();
 reset();render();showTab('home');
 // 설치형 앱(PWA): 서비스 워커 등록과 "앱으로 설치" 버튼
