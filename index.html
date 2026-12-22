@@ -409,6 +409,7 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
   <div class="mu" id="rollnote" style="display:none;margin-bottom:10px"></div>  <div class="row">
     <div class="f"><label for="type">종류</label><select id="type"><option value="dep">예금</option><option value="sav">적금</option><option value="inv">주식·펀드</option><option value="pen">ISA·연금</option><option value="cash">현금·기타</option></select></div>
   </div>
+  <div class="row" id="gdvs" style="margin-bottom:12px"><button type="button" class="tlk" data-tip="예금 vs 적금"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>예금 vs 적금, 뭐가 다를까?</button></div>
   <!-- 상품(선택): 종류에 맞는 상품만 보여요. 고르면 이름·기간·정부 지원 등을 미리 채워요 -->
   <div class="row" id="gpre">
     <div class="f"><label for="pre" id="lpre">상품 (선택)</label><select id="pre"></select><div class="mu" id="preh" style="margin-top:4px;display:none">조건을 미리 채웠어요 (참고용, 다르면 고쳐 주세요)</div></div>
@@ -456,7 +457,7 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
 </div>
 <!-- ===== 설정 화면(오른쪽 위 톱니바퀴): 자주 쓰지 않는 설정을 한곳에 모아요 ===== -->
 <!-- 설정 첫 화면: 항목 목록만 보여 주고, 누르면 그 항목 화면으로 들어가요 -->
-<div class="c sm0" id="setmenu"><button type="button" class="smr" data-s="s-disp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h4"/><path d="M12 17h8"/><circle cx="10" cy="17" r="2"/></svg><span class="smt">표시 설정</span><span class="smv" id="smv-disp"></span><i aria-hidden="true">›</i></button><button type="button" class="smr" data-s="s-push"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span class="smt">매달 알림</span><span class="smv" id="smv-push"></span><i aria-hidden="true">›</i></button><button type="button" class="smr" data-s="s-bk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg><span class="smt">백업·복원</span><span class="smv" id="smv-bk"></span><i aria-hidden="true">›</i></button></div><div class="c sm0"><button type="button" class="smr" data-s="tips"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span class="smt">재테크 꿀팁</span><span class="smv" id="smv-tips"></span><i aria-hidden="true">›</i></button></div>
+<div class="c sm0" id="setmenu"><button type="button" class="smr" data-s="s-disp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h4"/><path d="M12 17h8"/><circle cx="10" cy="17" r="2"/></svg><span class="smt">표시 설정</span><span class="smv" id="smv-disp"></span><i aria-hidden="true">›</i></button><button type="button" class="smr" data-s="s-push"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span class="smt">매달 알림</span><span class="smv" id="smv-push"></span><i aria-hidden="true">›</i></button><button type="button" class="smr" data-s="s-bk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg><span class="smt">백업·복원</span><span class="smv" id="smv-bk"></span><i aria-hidden="true">›</i></button></div>
 <div class="c" id="setdisp">
   <h2><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h4"/><path d="M12 17h8"/><circle cx="10" cy="17" r="2"/></svg>표시 설정</h2>
   <div class="taxs"><label><input type="checkbox" id="tax"> 이자에 세금(15.4%) 빼고 보기<button type="button" class="ib" aria-expanded="false" aria-controls="taxx" aria-label="설명 보기">ⓘ</button></label><div class="mu ibx" id="taxx" hidden>켜면 홈 총자산·만기 예상 금액도 세금을 뺀 금액(세후)으로 보여요</div></div>
@@ -835,7 +836,7 @@ function preOpts(){var t=$('type').value,s=$('pre'),cur=s.value,ks=Object.keys(P
 function fields(){
  if(window.fClear)fClear();preOpts();var t=tval();$('type').dataset.pt=t;$('preh').style.display=pkey()&&t!=='pen'?'':'none';$('pkind').closest('.f').style.display='none';
  $('gd').style.display=(t==='dep'||t==='sav')?'':'none';$('gfq').style.display=t==='sav'?'':'none';$('gprod').style.display=(t==='inv'||t==='pen')?'':'none';
- $('gpen').style.display=t==='pen'?'':'none';$('gpent').style.display=t==='pen'?'':'none';
+ $('gpen').style.display=t==='pen'?'':'none';$('gpent').style.display=t==='pen'?'':'none';$('gdvs').style.display=(t==='dep'||t==='sav')?'':'none';
  $('ga').style.display=(t==='inv'||t==='pen'||t==='sub'||t==='cash')?'':'none';$('gl2').style.display=(t==='dep'||t==='sav')?'':'none';$('gg').style.display=t==='sav'?'':'none';$('adv').style.display=(t==='dep'||t==='sav')?'':'none';
  $('gr').style.display=t==='cash'?'none':'';
  $('la').textContent={dep:'넣은 원금(원)',sav:'납입액(원, 1회당)',inv:'현재 평가금액(원)',pen:'현재 계좌 잔액(원)',sub:'현재 납입 잔액(원)',cash:'금액(원)'}[t];
@@ -1020,7 +1021,6 @@ function setMenu(){var b=null;try{b=localStorage.getItem(LBK)}catch(e){}
  $('smv-disp').textContent=S.tax?'세후 금액':'세전 금액';
  $('smv-push').textContent=S.push?'매달 '+S.push.day+'일':'꺼짐';
  $('smv-bk').textContent=b?b+' 백업':'아직 안 했어요';$('smv-bk').classList.toggle('warn',!b);
- $('smv-tips').textContent=TIPS.filter(function(x){return x.b}).length+'개';
 }
 document.addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(b)showTab(b.dataset.s)});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)goSet(b.dataset.go)});// ===== 매달 알림(푸시) =====
@@ -1132,7 +1132,7 @@ function tipScroll(d){var c=d.closest('.c'),y=window.scrollY,ct=c.getBoundingCli
 document.addEventListener('click',function(e){var b=e.target.closest('[data-tip]');if(!b)return;TIP_C='전체';renderTips();showTab('tips');var d=[].filter.call($('tips').querySelectorAll('details'),function(x){return x.querySelector('summary').textContent.indexOf(b.dataset.tip)>=0})[0];if(d){d.open=true;setTimeout(function(){tipScroll(d);d.querySelector('summary').focus({preventScroll:true})},0)}});
 $('tcat').onclick=function(e){var b=e.target.closest('[data-tc]');if(b){TIP_C=b.dataset.tc;renderTips()}};
 renderTips();
-var TABMAP=['home','home','home','int','assets','assets','assets','add','tips','set','set','s-disp','s-push','s-bk','x','set'];
+var TABMAP=['home','home','home','int','assets','assets','assets','add','tips','set','s-disp','s-push','s-bk','x','set'];
 Array.prototype.forEach.call(document.querySelectorAll('.w>.c'),function(c,i){c.dataset.tab=TABMAP[i]});
 // 탭마다 맨 위 제목이 바뀌어서 지금 어느 화면인지 알 수 있어요
 var TTL={home:'시드로그',assets:'내 자산',add:'내 자산',int:'이자',tips:'재테크 꿀팁',set:'설정','s-disp':'표시 설정','s-push':'매달 알림','s-bk':'백업·복원'};
