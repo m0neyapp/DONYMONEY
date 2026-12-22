@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- 보안 설정: 앱이 외부 서버와 통신하지 못하게 막아요(자산 정보 유출 방지). GitHub Pages는 서버 설정을 못 바꿔서 여기에 적어요. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://seedlog-push.seedlog-app.workers.dev; font-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>시드로그</title>
 <meta name="claude:search" content="예금, 적금, 주식, 현금을 입력하면 현재 총자산과 만기일, 몇 년 뒤 예상 자산을 계산해 주는 개인 자산관리 페이지입니다. 연도별 자산 변화를 막대그래프로 보여주며, 입력한 내용은 이 브라우저에 저장됩니다. 가계부, 재테크 계산기와 비슷합니다.">
@@ -315,7 +315,7 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
 /* 덜 중요한(되돌릴 수 있는) 동작은 상자 없는 글자 버튼으로 작게 */
 #gbtn .btn.lnk{flex:0 0 auto;margin-left:auto;background:none;border:0;color:var(--mu);font-weight:500;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 6px}#gbtn .btn.lnk:hover{color:var(--dg)}
 @media (max-width:360px){#chkbtn .hi{display:none}}
-.toast[hidden]{display:none}body.tst .w{padding-bottom:180px}.tlk{display:inline-flex;align-items:center;gap:6px;width:auto;min-height:44px;margin:8px 0 0;padding:8px 14px 8px 12px;border:0;border-radius:999px;background:var(--ac2);color:var(--tx);font:inherit;font-size:.875rem;font-weight:600;text-align:left;cursor:pointer}.tlk::after{content:"›";font-size:1.125rem;line-height:1;color:var(--act);margin-left:2px}.tlk .hi{stroke:var(--act);margin:0}.tlk:hover{background:var(--nwp)}.cpy{margin:20px 0 8px;text-align:center;font-size:.75rem;line-height:1.6;color:var(--mu)}
+.toast[hidden]{display:none}body.tst .w{padding-bottom:180px}.tlk{display:inline-flex;align-items:center;gap:6px;width:auto;min-height:44px;margin:8px 0 0;padding:8px 14px 8px 12px;border:0;border-radius:999px;background:var(--ac2);color:var(--tx);font:inherit;font-size:.875rem;font-weight:600;text-align:left;cursor:pointer}.tlk::after{content:"›";font-size:1.125rem;line-height:1;color:var(--act);margin-left:2px}.tlk .hi{stroke:var(--act);margin:0}.tlk:hover{background:var(--nwp)}.pday{display:flex;align-items:center;gap:8px;margin:10px 0 0}.pday select{width:auto;min-width:88px}.pday span{color:var(--mu);font-size:.875rem}#pushbox .row{margin-top:10px}#pushbox .pon{margin:0;font-size:.9375rem}#pushbox .pon b{color:var(--act)}.cpy{margin:20px 0 8px;text-align:center;font-size:.75rem;line-height:1.6;color:var(--mu)}
 .toast span{flex:1;min-width:0;overflow-wrap:anywhere}
 .toast button{flex:none;min-height:40px;padding:0 14px;border:0;border-radius:10px;background:transparent;color:var(--bg);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .msk{display:inline-block;width:3.4em;height:.8em;border-radius:999px;background:currentColor;opacity:.14;vertical-align:-.05em}
@@ -401,7 +401,13 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
   <div class="mu ibx" id="dnx" hidden style="margin:-4px 0 8px">만기된 자산은 자동으로 이곳으로 옮겨지고, 받은 돈은 현금 자산으로 추가돼요. 다시 예·적금에 넣으면 그만큼 현금에서 빠져요.</div>
   <div id="dbox"></div>
 </div>
+<!-- 매달 알림: 앱이 꺼져 있어도 고른 날 아침 9시에 잔액 업데이트 알림을 보내요. 서버에는 알림 주소와 날짜만 저장돼요 -->
 <div class="c">
+  <h2><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>매달 알림</h2>
+  <div id="pushbox"><div class="mu">알림 설정을 확인하는 중이에요…</div></div>
+  <div class="mu" id="pushmsg" role="status" style="margin-top:8px"></div>
+  <p class="mu" style="margin-bottom:0">알림을 보내려고 서버에는 '이 기기로 알림 보내는 주소'와 고른 날짜만 저장돼요. 자산·금액 정보는 보내지 않아요.</p>
+</div><div class="c">
   <h2><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg>백업·복원</h2>
   <div class="mu" id="bkinfo"></div>
   <div class="row" style="margin-top:10px"><button class="btn p" id="bkout">백업 파일 저장</button><button class="btn" id="bkin">백업 파일 불러오기</button></div>
@@ -955,7 +961,39 @@ function bkRemind(t){var el=$('bkr'),now=Date.now();
 // 잔액 업데이트 알림은 총자산 카드 바로 아래, 백업 알림은 목표 카드 아래로 옮겨요(총자산과 목표가 먼저 보이게)
 (function(){var hc=document.querySelector('.w>.c');if(hc)hc.after($('chkr'));$('gcard').after($('bkr'))})();
 function isApp(){return(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
-$('bkout').onclick=function(){var tk=todayKey(),fn='asset-backup-'+tk+'.json',o={app:'asset-manager',format:1,exportedAt:new Date().toISOString(),data:S},
+// ===== 매달 알림(푸시) =====
+// 서버 주소와 공개 열쇠. 서버를 다시 만들면 여기만 바꾸면 돼요
+var PUSH_API='https://seedlog-push.seedlog-app.workers.dev',VAPID_PUB='BM8Wq4H8jkmSnQMe_5B4nGPm9c2P405XWPt78JxSZn_4WIGiJ-zeAYfWLzJiBF58NYw6xXsTji8p8wmVWYjuNlc';
+function pushOK(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window}
+function isIOSDev(){return /iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
+function vapidKey(){var s=VAPID_PUB.replace(/-/g,'+').replace(/_/g,'/');s+='='.repeat((4-s.length%4)%4);var r=atob(s),a=new Uint8Array(r.length);for(var i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a}
+function pushPost(path,body){return fetch(PUSH_API+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){j.httpStatus=r.status;return j})})}
+function pushMsg(m){$('pushmsg').textContent=m||''}
+function daySel(v){var o='';for(var d=1;d<=28;d++)o+='<option value="'+d+'"'+(d===v?' selected':'')+'>'+d+'일</option>';return'<div class="pday"><span>매달</span><select id="pday" aria-label="알림 받을 날짜">'+o+'</select><span>아침 9시</span></div>'}
+function getSub(){return navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription()})}
+function renderPush(){var el=$('pushbox');if(!el)return;
+ if(!pushOK()){el.innerHTML=isIOSDev()&&!isApp()?'<div class="mu">아이폰은 <b>홈 화면에 설치한 앱</b>에서만 알림을 받을 수 있어요. 사파리 공유 버튼 → \'홈 화면에 추가\'로 설치한 뒤, 설치한 앱에서 알림을 켜 주세요.</div>':'<div class="mu">이 브라우저는 알림을 지원하지 않아요.</div>';return}
+ if(Notification.permission==='denied'){el.innerHTML='<div class="mu">알림이 차단돼 있어요. 휴대폰 설정에서 이 앱(또는 브라우저)의 알림을 허용한 뒤 다시 열어 주세요.</div>';return}
+ getSub().then(function(sub){
+  // 기기에서 구독이 사라졌으면(앱 삭제·브라우저 정리·백업 복원 등) 꺼진 상태로 보여요
+  if(S.push&&!sub){S.push=null;save()}
+  if(S.push&&sub){el.innerHTML='<p class="pon">매달 <b>'+S.push.day+'일 아침 9시</b>에 잔액 업데이트 알림을 보내 드려요.</p>'+daySel(S.push.day)+'<div class="row"><button class="btn" id="ptest">테스트 알림 보내기</button><button class="btn" id="poff">알림 끄기</button></div>'}
+  else el.innerHTML='<div class="mu">앱을 열지 않아도, 매달 정한 날 아침에 잔액을 업데이트할 때라고 알려 드려요.</div>'+daySel(1)+'<div class="row"><button class="btn p" id="pon">알림 켜기</button></div>'
+ }).catch(function(){el.innerHTML='<div class="mu">알림 설정을 불러오지 못했어요. 앱을 다시 열어 주세요.</div>'})}
+function pushSave(day,sub){return pushPost('/subscribe',{sub:sub.toJSON(),day:day}).then(function(j){if(!j.ok)throw new Error('srv');S.push={day:day};save()})}
+function pushBusy(b){[].forEach.call($('pushbox').querySelectorAll('button,select'),function(x){x.disabled=b})}
+var PUSH_NET='서버에 연결하지 못했어요. 인터넷 연결을 확인하고 잠시 후 다시 시도해 주세요.';
+$('pushbox').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.id==='pon'){var day=+$('pday').value;pushBusy(true);pushMsg('알림을 켜는 중이에요…');
+  Notification.requestPermission().then(function(p){if(p!=='granted'){pushMsg(p==='denied'?'알림을 허용하지 않아서 켜지 못했어요.':'');renderPush();return}
+   return navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription().then(function(s){return s||r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:vapidKey()})})}).then(function(sub){return pushSave(day,sub)}).then(function(){pushMsg('알림을 켰어요. 매달 '+day+'일 아침 9시에 알려 드릴게요.');renderPush()})
+  }).catch(function(){pushMsg(PUSH_NET);renderPush()})}
+ if(b.id==='poff'){pushBusy(true);getSub().then(function(sub){if(!sub)return;return pushPost('/unsubscribe',{endpoint:sub.endpoint}).catch(function(){}).then(function(){return sub.unsubscribe()})}).then(function(){S.push=null;save();pushMsg('알림을 껐어요. 서버에 저장된 알림 주소도 지웠어요.');renderPush()}).catch(function(){pushMsg(PUSH_NET);renderPush()})}
+ if(b.id==='ptest'){pushBusy(true);getSub().then(function(sub){return pushPost('/test',{sub:sub.toJSON(),day:S.push.day})}).then(function(j){pushMsg(j.ok?'테스트 알림을 보냈어요. 몇 초 안에 도착해요.':j.httpStatus===429?'테스트 알림은 1분에 한 번만 보낼 수 있어요.':'알림을 보내지 못했어요. 알림을 껐다가 다시 켜 보세요.');pushBusy(false)}).catch(function(){pushMsg(PUSH_NET);pushBusy(false)})}
+});
+$('pushbox').addEventListener('change',function(e){if(e.target.id!=='pday'||!S.push)return;var day=+e.target.value;pushBusy(true);
+ getSub().then(function(sub){return pushSave(day,sub)}).then(function(){pushMsg('알림 날짜를 매달 '+day+'일로 바꿨어요.');renderPush()}).catch(function(){pushMsg(PUSH_NET);renderPush()})});
+renderPush();$('bkout').onclick=function(){var tk=todayKey(),fn='asset-backup-'+tk+'.json',o={app:'asset-manager',format:1,exportedAt:new Date().toISOString(),data:S},
  txt=JSON.stringify(o,null,2),done=function(m){try{localStorage.setItem(LBK,fmtD(new Date()))}catch(e){}bkInfo();$('bkmsg').textContent=m};
  // 홈 화면 앱으로 열었을 때는 휴대폰의 공유 창으로 파일을 저장해요(아이폰 앱 모드에서는 일반 다운로드가 안 될 수 있어서)
  var file=null;try{file=new File([txt],fn,{type:'application/json'})}catch(e){}
@@ -1030,7 +1068,7 @@ function tipScroll(d){var c=d.closest('.c'),y=window.scrollY,ct=c.getBoundingCli
 document.addEventListener('click',function(e){var b=e.target.closest('[data-tip]');if(!b)return;TIP_C='전체';renderTips();showTab('tips');var d=[].filter.call($('tips').querySelectorAll('details'),function(x){return x.querySelector('summary').textContent.indexOf(b.dataset.tip)>=0})[0];if(d){d.open=true;setTimeout(function(){tipScroll(d);d.querySelector('summary').focus({preventScroll:true})},0)}});
 $('tcat').onclick=function(e){var b=e.target.closest('[data-tc]');if(b){TIP_C=b.dataset.tc;renderTips()}};
 renderTips();
-var TABMAP=['home','home','home','int','assets','assets','assets','assets','add','tips'];
+var TABMAP=['home','home','home','int','assets','assets','assets','assets','assets','add','tips'];
 Array.prototype.forEach.call(document.querySelectorAll('.w>.c'),function(c,i){c.dataset.tab=TABMAP[i]});
 // 탭마다 맨 위 제목이 바뀌어서 지금 어느 화면인지 알 수 있어요
 var TTL={home:'시드로그',assets:'내 자산',add:'내 자산',int:'이자소득',tips:'꿀팁'};

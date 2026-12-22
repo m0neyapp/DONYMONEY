@@ -1,7 +1,7 @@
 // 서비스 워커: 앱 파일을 휴대폰에 보관해 두고, 인터넷이 없어도 앱이 열리게 해요.
 // 자산 데이터는 여기서 다루지 않아요(데이터는 브라우저 저장소에만 있어요).
 // 앱 파일을 고친 뒤 배포할 때는 아래 버전 숫자를 하나 올려 주세요.
-var VERSION = 'asset-manager-v96';
+var VERSION = 'asset-manager-v97';
 var FILES = [
   './',
   './index.html',
@@ -40,5 +40,27 @@ self.addEventListener('fetch', function (e) {
       if (hit) { e.waitUntil(net); return hit; }
       return net;
     });
+  }));
+});
+
+// 매달 알림: 서버가 보낸 알림을 띄워요(앱이 꺼져 있어도 와요)
+self.addEventListener('push', function (e) {
+  var d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (x) {}
+  e.waitUntil(self.registration.showNotification(d.title || '시드로그', {
+    body: d.body || '🌱 이번 달 잔액 업데이트할 때예요.',
+    icon: './icon-192.png',
+    tag: 'seedlog-monthly',
+    data: { url: d.url || './' }
+  }));
+});
+
+// 알림을 누르면 앱을 열어요(이미 열려 있으면 그 창으로)
+self.addEventListener('notificationclick', function (e) {
+  e.notification.close();
+  var url = new URL((e.notification.data && e.notification.data.url) || './', self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (ws) {
+    for (var i = 0; i < ws.length; i++) { if (ws[i].url.indexOf(self.registration.scope) === 0 && 'focus' in ws[i]) return ws[i].focus(); }
+    return self.clients.openWindow(url);
   }));
 });
