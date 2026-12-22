@@ -72,6 +72,8 @@ input[type=date]::-webkit-datetime-edit{padding:0}
 label{display:block;font-size:.875rem;color:var(--mu);margin:0 0 4px}
 .f{margin-bottom:10px}
 .as{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--bd)}
+/* 자산 줄: 기본은 이름·한 줄 요약·금액만, 누르면 자세한 내용과 수정·삭제가 펼쳐져요 */
+.as[data-id]{cursor:pointer;flex-wrap:nowrap;padding:14px 0}.ax{display:block;width:100%;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;text-align:left;cursor:pointer}.ax .tag2{display:block;margin-bottom:0}.adt{margin-top:6px;cursor:auto}.adt[hidden]{display:none}.adt .cur2{margin-top:4px;white-space:normal}.asv{flex:none;display:flex;align-items:center;gap:8px;text-align:right;align-self:flex-start;padding-top:1px}.axc{width:8px;height:8px;border-right:2px solid var(--mu);border-bottom:2px solid var(--mu);transform:rotate(45deg);margin-top:-4px;transition:transform .15s}.as.xo .axc{transform:rotate(-135deg);margin-top:4px}.w .as[data-id]>div.asv{flex:none;display:flex;padding-left:0;width:auto}
 .as:first-of-type{border-top:0}
 .dot{width:10px;height:10px;border-radius:50%;margin-top:7px;flex:none}
 .as .m{flex:1;min-width:0}
@@ -563,6 +565,7 @@ function checkMs(){if(!S.ms){msMark();return}if($('mspop')||$('mpop')||$('pmodal
  o.onclick=function(e){if(e.target===o||e.target.tagName==='BUTTON'){o.remove();setTimeout(checkMs,300)}};document.body.appendChild(o);o.querySelector('button').focus()}
 function krwRaw(n){var h=S.hide;S.hide=false;var r=krw(n);S.hide=h;return r}
 function fmtD(d){return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')}
+var AX={};
 function render(){calcE();
  var T=new Date(),n0=total(T);
  $('now').innerHTML=krw(n0);renderMom(n0);eyeBtn();
@@ -577,12 +580,12 @@ function render(){calcE();
   lastT=a.type;return gh+(function(){
   var info='';
   if(a.type==='dep'||a.type==='sav'){var e=addM(new Date(a.start),a.term||0),dd=Math.ceil((e-T)/864e5);if(a.type==='sav'&&!a.term){var el=mb(new Date(a.start),T),pd=el<0?0:Math.floor(el)+1;info=fmtD(new Date(a.start))+' 시작 · 기간 없음(계속 납입)<br>지금까지 납입 '+krw(a.amt*pd)+' · '+S.yrs+'년 뒤 예상 <b>'+krw(val(a,addM(T,S.yrs*12)))+'</b>'}else
-   info='<span class="nw">'+fmtD(new Date(a.start))+' → '+fmtD(e)+'</span> '+(dd>0?'<span class="nw">· 만기까지 '+dd.toLocaleString('ko-KR')+'일</span>':'<span class="nw">· 만기됨</span>')+'<div class="matx"><span>만기 시 예상</span><b>'+krw(val(a,e))+'</b><em>'+txL()+' 이자 +'+krw(val(a,e)-(a.type==='sav'?a.amt*a.term+(a.amt*a.term*(a.gp||0)/100+(a.gf||0)*a.term):a.amt))+'</em></div>'+(a.type==='sav'?'<div class="mu">납입 원금 '+krw(a.amt*a.term)+(a.gp||a.gf?' + 정부 지원 '+krw(a.amt*a.term*(a.gp||0)/100+(a.gf||0)*a.term):'')+'</div>':'')}
+   info='<span class="nw">'+fmtD(new Date(a.start))+' → '+fmtD(e)+'</span><div class="matx"><span>만기 시 예상</span><b>'+krw(val(a,e))+'</b><em>'+txL()+' 이자 +'+krw(val(a,e)-(a.type==='sav'?a.amt*a.term+(a.amt*a.term*(a.gp||0)/100+(a.gf||0)*a.term):a.amt))+'</em></div>'+(a.type==='sav'?'<div class="mu">납입 원금 '+krw(a.amt*a.term)+(a.gp||a.gf?' + 정부 지원 '+krw(a.amt*a.term*(a.gp||0)/100+(a.gf||0)*a.term):'')+'</div>':'')}
   else if(a.type==='inv'||a.type==='sub')info=(a.prod?'투자 상품 · <b>'+esc(a.prod)+'</b><br>':'')+'연 '+(+a.rate||0)+'% 가정'+(a.add?' · '+fqTxt(a,a.add,a.addPer)+' 추가':'')+'<br>'+S.yrs+'년 뒤 예상 <b>'+krw(val(a,addM(T,S.yrs*12)))+'</b>';
   else if(a.type==='pen')info=penInfo(a,T);
   else if(a.type==='cash'&&a.add)info=fqTxt(a,a.add,a.addPer)+'씩 모으는 중<br>'+S.yrs+'년 뒤 예상 <b>'+krw(val(a,addM(T,S.yrs*12)))+'</b>';
-  var cur=krw(val(a,T)),cur2=a.type==='dep'?'<div class="mu cur2">원금 '+krw(a.amt)+'</div>':'';
-  return'<div class="as" data-g="'+a.type+'"'+(op?'':' hidden')+'><span class="dot" style="background:'+TY[a.type][1]+'"></span><div class="m"><b>'+esc(a.name||TY[a.type][0])+'</b>'+(function(){var p=[];if(a.bank)p.push(esc(a.bank));if(a.type==='pen'&&PK[a.pk]&&PK[a.pk][0]!==a.name)p.push(PK[a.pk][0]);if(a.type==='dep')p.push('연 '+a.rate+'%');if(a.type==='sav')p.push('연 '+a.rate+'%',fqTxt(a,a.amt,a.per));if(a.low)p.push('조합 저율 '+a.lrate+'%'+(ES[a.id]<1?' (일부 한도초과)':''));return p.length?'<div class="tag2">'+p.join(' · ')+'</div>':''})()+'<div class="mu">'+info+'</div></div><div style="text-align:right"><b>'+cur+'</b>'+cur2+'<div class="acts"><button class="sm" data-e="'+a.id+'" aria-label="'+esc(a.name||TY[a.type][0])+' 수정">수정</button><button class="sm" data-d="'+a.id+'" aria-label="'+esc(a.name||TY[a.type][0])+' 삭제">삭제</button></div></div></div>'})()}).join(''):'<div class="emp">아직 등록된 자산이 없어요. 아래에서 추가해 보세요.</div>';
+  var cur=krw(val(a,T)),cur2=a.type==='dep'?'<div class="mu cur2">원금 '+krw(a.amt)+' · 오늘까지 이자 포함</div>':'';
+  var xo=!!AX[a.id],nm=esc(a.name||TY[a.type][0]);return'<div class="as'+(xo?' xo':'')+'" data-g="'+a.type+'" data-id="'+a.id+'"'+(op?'':' hidden')+'><span class="dot" style="background:'+TY[a.type][1]+'"></span><div class="m"><button type="button" class="ax" aria-expanded="'+xo+'"><b>'+nm+'</b>'+(function(){var p=[];if(a.bank)p.push(esc(a.bank));if(a.type==='pen'&&PK[a.pk]&&PK[a.pk][0]!==a.name)p.push(PK[a.pk][0]);if(a.type==='dep')p.push('연 '+a.rate+'%');if(a.type==='sav')p.push('연 '+a.rate+'%',fqTxt(a,a.amt,a.per));if((a.type==='dep'||a.type==='sav')&&a.term){var dd2=Math.ceil((addM(new Date(a.start),a.term)-T)/864e5);p.push(dd2>0?'만기 D-'+dd2.toLocaleString('ko-KR'):'만기됨')}return p.length?'<span class="tag2">'+p.map(function(x){return'<span class="nw">'+x+'</span>'}).join(' · ')+'</span>':''})()+'</button><div class="adt"'+(xo?'':' hidden')+'><div class="mu">'+info+'</div>'+cur2+'<div class="acts"><button class="sm" data-e="'+a.id+'" aria-label="'+esc(a.name||TY[a.type][0])+' 수정">수정</button><button class="sm" data-d="'+a.id+'" aria-label="'+esc(a.name||TY[a.type][0])+' 삭제">삭제</button></div></div></div><div class="asv"><b>'+cur+'</b><span class="axc" aria-hidden="true"></span></div></div>'})()}).join(''):'<div class="emp">아직 등록된 자산이 없어요. 아래에서 추가해 보세요.</div>';
 }
 function intr(a){var r=(a.rate||0)/100;return a.type==='dep'?a.amt*r*a.term/12:a.amt*r/12*a.term*(a.term+1)/2}
 function renderIntOld(){
@@ -902,7 +905,7 @@ function toast(msg,undo){var el=$('toast');clearTimeout(TT);el.innerHTML='<span>
  if(undo){el.dataset.u=1;el.querySelector('button').onclick=function(){undo();clearTimeout(TT);toastHide()}}else delete el.dataset.u;toastArm()}
 function delAsset(id){var i=-1;S.assets.forEach(function(a,k){if(a.id==id)i=k});if(i<0)return;var a=S.assets[i];S.assets.splice(i,1);save();render();
  toast('"'+(a.name||TY[a.type][0])+'" 삭제했어요',function(){S.assets.splice(Math.min(i,S.assets.length),0,a);save();render()})}
-$('list').onclick=function(e){var gb=e.target.closest('.gh');if(gb){var t=gb.dataset.gt,op=gb.getAttribute('aria-expanded')!=='true';S.gopen[t]=op;save();gb.setAttribute('aria-expanded',op);gb.querySelector('i').textContent=op?'▲':'▼';[].forEach.call($('list').querySelectorAll('.as[data-g="'+t+'"]'),function(r){r.hidden=!op});return}
+$('list').onclick=function(e){var rw=e.target.closest('.as[data-id]');if(rw&&!e.target.closest('.adt')){var xid=rw.dataset.id,xo=!AX[xid];AX[xid]=xo;rw.classList.toggle('xo',xo);rw.querySelector('.adt').hidden=!xo;rw.querySelector('.ax').setAttribute('aria-expanded',xo);return}var gb=e.target.closest('.gh');if(gb){var t=gb.dataset.gt,op=gb.getAttribute('aria-expanded')!=='true';S.gopen[t]=op;save();gb.setAttribute('aria-expanded',op);gb.querySelector('i').textContent=op?'▲':'▼';[].forEach.call($('list').querySelectorAll('.as[data-g="'+t+'"]'),function(r){r.hidden=!op});return}
  var d=e.target.dataset;
  if(d.k){var a0=S.assets.filter(function(o){return o.id==d.k})[0];if(a0){a0.done=true;a0.doneAt=new Date().toISOString().slice(0,10);save();render();cele(a0)}return}
  if(d.d){delAsset(d.d);return}
@@ -1130,7 +1133,7 @@ document.addEventListener('click',function(e){var b=e.target.closest('[data-tip]
 $('tcat').onclick=function(e){var b=e.target.closest('[data-tc]');if(b){TIP_C=b.dataset.tc;renderTips()}};
 renderTips();
 var TABMAP=['home','home','home','int','assets','assets','assets','add','tips','set','set','s-disp','s-push','s-bk','x','set'];
-Array.prototype.forEach.call(document.querySelectorAll('.w>.c'),function(c,i){c.dataset.tab=TABMAP[i]});(function(){var s=document.querySelector('.sbc'),l=$('list').closest('.c');if(s&&l)l.after(s)})();
+Array.prototype.forEach.call(document.querySelectorAll('.w>.c'),function(c,i){c.dataset.tab=TABMAP[i]});
 // 탭마다 맨 위 제목이 바뀌어서 지금 어느 화면인지 알 수 있어요
 var TTL={home:'시드로그',assets:'내 자산',add:'내 자산',int:'이자',tips:'재테크 꿀팁',set:'설정','s-disp':'표시 설정','s-push':'매달 알림','s-bk':'백업·복원'};
 function showTab(t){navTo(t);if(t==='set')setMenu();$('ttl').textContent=TTL[t]||TTL.home;$('logo').style.display=TTL[t]&&t!=='home'?'none':'';$('bkr').classList.toggle('offtab',t!=='home');$('chkr').classList.toggle('offtab',t!=='home');$('ttlbk').hidden=!(t==='tips'||t.indexOf('s-')===0);Array.prototype.forEach.call(document.querySelectorAll('.w>.c'),function(c){c.style.display=c.dataset.tab===t?'':'none'});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){var on=b.dataset.t===tabOf(t);b.className=on?'on':'';b.setAttribute('aria-current',on?'page':'false')});window.scrollTo(0,0);navSync()}
