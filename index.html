@@ -21,113 +21,103 @@
 <style>
 /* 글꼴: Pretendard(SIL OFL)를 앱 안에 넣어 어느 기기에서나 같은 모양으로 보여요. 자주 쓰는 한글 2,350자 + 앱 글자만 담아 가볍게 했어요 */
 @font-face{font-family:"Pretendard";src:url("pretendard.woff2") format("woff2");font-weight:45 920;font-display:swap}
-:root{--bg:#f5f7f5;--card:#fdfefd;--tx:#1c2621;--mu:#57635d;--bd:#dde3df;--ac:#1f6a4f;--ac2:#e0efe7;--onac:#fff;--gn:#c4302b;--dg:#1c2621;--dg2:#e9eee7;--act:#1a5a43;--mut:#515d56;--up:#c4302b;--fc:#1c2621;--c-dep:#4a6f93;--c-mat:#8fb0cc;--c-sav:#c9a35f;--c-inv:#8a7fae;--c-pen:#93a98a;--c-cash:#b3b8b3;--c-none:#d2d7d3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121815;--card:#1a221e;--tx:#e9efea;--mu:#9fb0a6;--bd:#2a3630;--ac:#82cfa8;--ac2:#1a3328;--onac:#0f2219;--gn:#ff6b63;--dg:#e9efea;--dg2:#222c27;--act:#82cfa8;--mut:#9fb0a6;--up:#ff6b63;--fc:#e9efea;--c-dep:#7f9fc0;--c-mat:#b4cbe0;--c-sav:#d3b578;--c-inv:#ab9fcc;--c-pen:#a9bf9f;--c-cash:#959e97;--c-none:#48524c}}
-:root[data-theme="dark"]{--bg:#121815;--card:#1a221e;--tx:#e9efea;--mu:#9fb0a6;--bd:#2a3630;--ac:#82cfa8;--ac2:#1a3328;--onac:#0f2219;--gn:#ff6b63;--dg:#e9efea;--dg2:#222c27;--act:#82cfa8;--mut:#9fb0a6;--up:#ff6b63;--fc:#e9efea;--c-dep:#7f9fc0;--c-mat:#b4cbe0;--c-sav:#d3b578;--c-inv:#ab9fcc;--c-pen:#a9bf9f;--c-cash:#959e97;--c-none:#48524c}
+:root{--bg:#f5f7f5;--card:#fdfefd;--tx:#1c2621;--mu:#57635d;--bd:#dde3df;--ac:#1f6a4f;--ac2:#e0efe7;--onac:#fff;--gn:#a84a41;--dg:#1c2621;--dg2:#e9eee7;--act:#1a5a43;--mut:#515d56;--up:#a84a41;--fc:#1c2621;--c-dep:#4a6f93;--c-mat:#8fb0cc;--c-sav:#c9a35f;--c-inv:#8a7fae;--c-pen:#93a98a;--c-cash:#b3b8b3;--c-none:#d2d7d3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121815;--card:#1a221e;--tx:#e9efea;--mu:#9fb0a6;--bd:#2a3630;--ac:#74b997;--ac2:#1a3328;--onac:#0f2219;--gn:#dd8880;--dg:#e9efea;--dg2:#222c27;--act:#86c7a6;--mut:#9fb0a6;--up:#dd8880;--fc:#e9efea;--c-dep:#7f9fc0;--c-mat:#b4cbe0;--c-sav:#d3b578;--c-inv:#ab9fcc;--c-pen:#a9bf9f;--c-cash:#959e97;--c-none:#48524c}}
+:root[data-theme="dark"]{--bg:#121815;--card:#1a221e;--tx:#e9efea;--mu:#9fb0a6;--bd:#2a3630;--ac:#74b997;--ac2:#1a3328;--onac:#0f2219;--gn:#dd8880;--dg:#e9efea;--dg2:#222c27;--act:#86c7a6;--mut:#9fb0a6;--up:#dd8880;--fc:#e9efea;--c-dep:#7f9fc0;--c-mat:#b4cbe0;--c-sav:#d3b578;--c-inv:#ab9fcc;--c-pen:#a9bf9f;--c-cash:#959e97;--c-none:#48524c}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}/* 두 번 탭해서 확대되지 않게 해요(두 손가락으로 벌려 확대하는 건 그대로 돼요) */html,body,button,a,input,select,label,summary,textarea{touch-action:manipulation}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.5}
 .w{max-width:760px;margin:0 auto;padding:20px 16px 48px}
-h1{font-size:1.125rem;margin:4px 0 16px}
-h2{font-size:1rem;margin:0 0 10px}
-.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px}
-.big{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+h1{margin:4px 0 16px}
+h2{margin:0 0 10px}
+.c{background:var(--card);border:1px solid var(--bd)}
+.big{line-height:1.2}
 .mu{color:var(--mu);font-size:.875rem}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .row>*{flex:1 1 140px;min-width:0}
-.gain{color:var(--gn);font-weight:600}.okg{color:var(--ac);font-weight:700}
-.yb{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.gain{color:var(--gn);font-weight:600}.okg{color:var(--ac);font-weight:600}
+.yb{display:flex;margin:10px 0}
 button,select,input{font:inherit;color:inherit}
-.yb button,.btn{border:1px solid var(--bd);background:var(--card);border-radius:8px;padding:7px 12px;cursor:pointer}
-.btn.p{background:var(--ac);border-color:var(--ac);color:var(--onac)}
-.btn.p{font-weight:600}
+.yb button,.btn{cursor:pointer}
+.btn.p{border-color:var(--ac)}
 input,select{width:100%;border:1px solid var(--bd);background:var(--bg);border-radius:8px;padding:9px 10px}
 /* 아이폰 Safari: 날짜·숫자 칸이 정해진 폭보다 넓게 그려져 옆 칸을 침범하는 문제 방지 */
 input,select{min-width:0;max-width:100%;display:block;font-size:1rem}
-input:not([type=checkbox]),select{height:44px}
-input[type=date]{-webkit-appearance:none;appearance:none;text-align:left;line-height:normal}
+input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}
 input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0;line-height:44px}
 /* 아이폰: 날짜 글자가 칸 위쪽에 붙지 않고 세로 가운데에 오게 */
 input[type=date]{line-height:44px;padding-top:0;padding-bottom:0}
 input[type=date]::-webkit-datetime-edit{padding:0}
 .f{min-width:0}
-.gex{background:var(--ac2);border:1px solid var(--bd);border-radius:12px;padding:4px 14px;margin-top:12px}
+.gex{padding:4px 14px;margin-top:12px}
 .gex>.mu:last-child{margin-bottom:10px}
-.gxh{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;background:none;border:0;padding:8px 0;font-weight:700;font-size:1rem;text-align:left;cursor:pointer;color:var(--tx)}
+.gxh{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;background:none;border:0;padding:8px 0;font-weight:600;font-size:1rem;text-align:left;cursor:pointer;color:var(--tx)}
 .gxa{font-size:.75rem;color:var(--mu);flex:none}
 .cmp{margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)}.cmp:empty{display:none}
 .cmph{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}.cmph .mu{font-size:.75rem}
-.seg{display:flex;gap:4px}.seg button{flex:1;border:1px solid var(--bd);background:var(--card);border-radius:8px;padding:6px 0;font-size:.875rem;cursor:pointer;white-space:nowrap}
 .crow{display:flex;align-items:center;gap:8px;padding:7px 0 2px;font-size:.875rem}.cdot{width:10px;height:10px;border-radius:3px;flex:none}.cn{flex:1;min-width:0}.crow b{min-width:52px;text-align:right}
-.csub{padding:0 0 4px 18px;font-size:.75rem}
-.tcat{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}.tcat button{border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:5px 12px;font-size:.875rem;cursor:pointer}
+.csub{padding:0 0 8px 18px;font-size:.75rem}
+.tcat{display:flex;flex-wrap:wrap;margin:0 0 6px}.tcat button{border-radius:999px;cursor:pointer}
 .tip{border-top:1px solid var(--bd)}.tip:first-child{border-top:0}
 .tip summary{list-style:none;cursor:pointer;padding:13px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;font-size:1rem}
-.tip summary::-webkit-details-marker{display:none}.tip summary::after{content:'▼';font-size:.75rem;color:var(--mu);flex:none}.tip[open] summary::after{content:'▲'}
-.tg{display:inline-block;font-size:.75rem;font-weight:600;color:var(--ac);background:var(--ac2);border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:1px}
-.tb{padding:0 0 14px;font-size:.875rem;line-height:1.7}.tb p{margin:0 0 8px}/* 꿀팁 글: 글자 크기는 큰 글씨 1.125rem · 본문 .875rem · 작은 글씨 .75rem 세 가지만 써요(본문·작은 글씨는 앱 전체와 같은 크기) */
+.tip summary::-webkit-details-marker{display:none}
+.tip summary h2{margin:0;font:inherit;letter-spacing:inherit}.tip summary::after{content:'';font-size:.75rem;color:var(--mu);flex:none}
+.tg{display:inline-block;font-size:.75rem;color:var(--ac);background:var(--ac2);margin-right:6px;vertical-align:1px}
+.tb{padding:0 0 14px}.tb p{margin:0 0 8px}/* 꿀팁 글: 글자 크기는 한 줄 요약 1.125rem · 소제목과 예시 금액 1rem · 본문 .875rem · 작은 글씨 .75rem(본문·작은 글씨는 앱 전체와 같은 크기) */
 .tb{--tl:1.125rem;--tm:.875rem;--ts:.75rem;font-size:var(--tm);line-height:1.6;word-break:keep-all}.tb .mu{font-size:var(--ts)}
-.tb .tsum{margin:2px 0 18px;padding:14px 16px;border-radius:14px;background:#1f6a4f;color:#fff;font-size:var(--tl);font-weight:700;line-height:1.4;letter-spacing:-.02em}
-.tb h3{margin:26px 0 8px;font-size:var(--tm);font-weight:700;line-height:1.5}
-.tb strong{font-size:var(--tl);font-weight:700;line-height:1.35;letter-spacing:-.02em}
+.tb .tsum{margin:6px 0 20px;padding:14px 0 16px;border:solid var(--bd);border-width:1px 0;color:var(--tx);font-size:var(--tl);font-weight:600;line-height:1.45;letter-spacing:-.02em}
+.tsum small{display:block;margin-bottom:4px;color:var(--mu);font-size:var(--ts);font-weight:400;letter-spacing:0}
+.tb h3{margin:30px 0 8px;font-size:1rem;font-weight:600;line-height:1.45;letter-spacing:-.01em}
+.tb strong{font-size:1rem;font-weight:600;line-height:1.45;letter-spacing:-.01em}
 .tpair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}.tpair div{display:flex;flex-direction:column;padding:14px;border-radius:14px;background:var(--nw)}.tpair span{font-size:var(--ts);line-height:1.5;color:var(--mut)}.tpair svg{width:96px;height:48px;margin:0 0 10px -8px}
 .tbars{display:grid;gap:14px;margin:0 0 14px}.tbars div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 10px}.tbars strong{margin-left:auto}.tbars i{display:block;width:100%;height:12px;margin-top:4px;border-radius:5px;background:var(--nw);overflow:hidden}.tbars i b{display:block;height:100%;border-radius:5px}
-.trows{margin:0 0 14px}.trows div{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--bd)}.trows div:first-child{border-top:0}.trows dt{flex:none;width:3.25em;font-weight:700;color:var(--act)}.trows dd{margin:0;flex:1;min-width:0}
+.trows{margin:0 0 14px}.trows div{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--bd)}.trows div:first-child{border-top:0}.trows dt{flex:none;width:3.25em;font-weight:600;color:var(--act)}.trows dd{margin:0;flex:1;min-width:0}
 .thint{display:flex;gap:10px;margin:18px 0 12px;padding:14px;border-radius:14px;background:var(--ac2)}.thint .hi{flex:none;margin:2px 0 0;stroke:var(--act)}.tb .thint p{margin:0}
 .tb .tnote{font-size:var(--ts);color:var(--mu);line-height:1.55}
-
-
 .gex .yb{margin:8px 0 4px;flex-wrap:nowrap}.gex .yb button{flex:1;padding:6px 2px;font-size:.875rem;white-space:nowrap}
 .gx{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--bd)}.gx:first-of-type{border-top:0}
-.gx .m{flex:1;min-width:0}.gx b{font-size:1rem}.gx .btn{padding:6px 10px;font-size:.875rem;white-space:nowrap;flex:none}
+.gx .m{flex:1;min-width:0}.gx b{font-size:1rem}.gx .btn{white-space:nowrap;flex:none}
 label{display:block;font-size:.875rem;color:var(--mu);margin:0 0 4px}
-.f{margin-bottom:10px}
-.as{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--bd)}
+.as{display:flex;gap:12px;align-items:flex-start;border-top:1px solid var(--bd)}
 /* 자산 줄: 기본은 이름·한 줄 요약·금액만, 누르면 자세한 내용과 수정·삭제가 펼쳐져요 */
 .as[data-id]{cursor:pointer;flex-wrap:nowrap;padding:14px 0}.ax{display:block;width:100%;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;text-align:left;cursor:pointer}.ax .tag2{display:block;margin-bottom:0}.adt{margin-top:6px;cursor:auto}.adt[hidden]{display:none}.adt .cur2{margin-top:4px;white-space:normal}.asv{flex:none;display:flex;align-items:center;gap:8px;text-align:right;align-self:flex-start;padding-top:1px}.axc{width:8px;height:8px;border-right:2px solid var(--mu);border-bottom:2px solid var(--mu);transform:rotate(45deg);margin-top:-4px;transition:transform .15s}.as.xo .axc{transform:rotate(-135deg);margin-top:4px}.w .as[data-id]>div.asv{flex:none;display:flex;padding-left:0;width:auto}
 .as:first-of-type{border-top:0}
 .dot{width:10px;height:10px;border-radius:50%;margin-top:7px;flex:none}
 .as .m{flex:1;min-width:0}
 .as b{font-size:1rem}
-.tag{font-size:.75rem;color:var(--mu);margin-left:6px}
-.sm{background:none;border:0;color:var(--mu);cursor:pointer;padding:2px 6px;font-size:.875rem}
+.sm{background:none;border:0;color:var(--mu);cursor:pointer;font-size:.875rem}
 .sm:hover{color:var(--tx)}
 .chart{overflow-x:auto}
-.leg:empty{display:none}.chcap{margin-top:10px;font-size:.8125rem;line-height:1.55;color:var(--mu);word-break:keep-all}.chcap p{margin:0}.chcap p+p{margin-top:4px}.chcap b{color:var(--tx);font-weight:600}.capd{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:1px}.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:.75rem;color:var(--mu);margin-top:6px}
+.leg:empty{display:none}.chcap{margin-top:10px;font-size:.875rem;line-height:1.55;color:var(--mu);word-break:keep-all}.chcap p{margin:0}.chcap p+p{margin-top:4px}.chcap b{color:var(--tx);font-weight:600}.capd{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:1px}.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:.75rem;color:var(--mu);margin-top:6px}
 .leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
 .emp{text-align:center;padding:24px 8px;color:var(--mu)}
-.gl{margin-top:10px;font-size:.875rem}.gl div{padding:5px 0;border-top:1px solid var(--bd)}.gl div:first-child{border-top:0}.gl span{color:var(--mu)}.bad{color:var(--dg);font-weight:600}.bar{height:6px;background:var(--bd);border-radius:3px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ac)}
-.ck{display:inline-flex;gap:5px;align-items:center;font-size:.75rem;color:var(--mu);cursor:pointer;margin:0 6px 0 0}.ck input{width:auto}
-.gh{display:flex;align-items:center;gap:10px;width:100%;background:var(--nw);border:0;border-radius:14px;padding:14px;margin:8px 0 0;color:var(--tx);font:inherit;text-align:left;cursor:pointer}
- .gh .ghx{font-size:.75rem;color:var(--mu);font-weight:500;white-space:nowrap}
- .gh .cdot{width:10px;height:10px;border-radius:50%;flex:none}.gh .ghn{flex:1;font-weight:700;font-size:1rem}.gh small{font-weight:500;color:var(--mu);font-size:.75rem;margin-left:4px}.gh b{font-size:1rem}.gh i{font-style:normal;font-size:.75rem;color:var(--mu);width:14px;text-align:center}
+.gl{margin-top:10px;font-size:.875rem}.gl div{padding:5px 0;border-top:1px solid var(--bd)}.gl div:first-child{border-top:0}.gl span{color:var(--mu)}.bad{color:var(--dg);font-weight:600}.bar{background:var(--bd);overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--ac)}
+.gh{display:flex;align-items:center;gap:10px;width:100%;border:0;color:var(--tx);font:inherit;text-align:left;cursor:pointer}
+ .gh .ghx{font-size:.75rem;color:var(--mu);font-weight:400;white-space:nowrap}
+ .gh .cdot{width:10px;height:10px;border-radius:50%;flex:none}.gh .ghn{flex:1;font-weight:600;font-size:1rem}.gh small{font-weight:400;color:var(--mu);font-size:.75rem;margin-left:4px}.gh b{font-size:1rem}.gh>i{font-style:normal;font-size:.75rem;color:var(--mu);text-align:center}
  .as[hidden]{display:none!important}.gh[aria-expanded="true"] .g1{visibility:hidden}#list>.gh:first-child{margin-top:0}.gh+.as{border-top:0}
-.sv{background:var(--ac2);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px;text-align:center}.sv .big{font-size:1.5rem;color:var(--ac)}
-.pets{display:flex;flex-wrap:wrap;gap:6px}.pc{border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;flex:1 1 74px}.pc span{font-size:1.125rem;line-height:1.3;white-space:nowrap}.pc small{font-size:.75rem;color:var(--mu)}.pc.on{border-color:var(--ac);background:var(--ac2)}
+.sv{background:var(--ac2);padding:14px;margin-bottom:12px;text-align:center}.sv .big{font-size:1.5rem;color:var(--ac)}
+.pets{display:flex;flex-wrap:wrap;gap:6px}.pc{cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;flex:1 1 74px}.pc span{font-size:1.125rem;line-height:1.3;white-space:nowrap}.pc small{font-size:.75rem;color:var(--mu)}
 #grow label,#grow input{max-width:100%}
 .w{padding-bottom:100px}
-#tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:760px;display:flex;gap:4px;background:var(--card);border:1px solid var(--bd);border-bottom:0;border-radius:14px 14px 0 0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:20}
-#tabs button{flex:1;border:0;background:none;padding:6px 2px;border-radius:10px;font-size:.75rem;color:var(--mu);cursor:pointer;display:flex;flex-direction:column;gap:2px;align-items:center}
-#tabs button span{font-size:1.125rem;line-height:1}
-#tabs button.on{color:var(--ac);font-weight:700;background:var(--ac2)}
-.yc{flex:1 1 calc(50% - 10px);border:1px solid var(--bd);border-radius:10px;padding:8px 10px;cursor:pointer;text-align:center}.yc.on{border-color:var(--ac);background:var(--ac2)}
+#tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:760px;display:flex;gap:4px;background:var(--card);border:1px solid var(--bd);border-bottom:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:20}
+#tabs button{flex:1;border:0;background:none;border-radius:10px;color:var(--mu);cursor:pointer;display:flex;flex-direction:column;gap:2px;align-items:center}
+#tabs button span{line-height:1}
 .cel{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
-.cb{background:var(--card);border-radius:16px;padding:24px 20px;text-align:center;max-width:340px;animation:pop .35s ease-out}
+.cb{background:var(--card);text-align:center;max-width:340px;animation:pop .35s ease-out}
 .ce{font-size:3.25rem;line-height:1.1;margin-bottom:6px}
-.fl{position:fixed;top:-30px;font-size:1.5rem;animation:fall 2.8s linear forwards;pointer-events:none}
-@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
+.fl{position:fixed;top:-30px;font-size:1.125rem;animation:fall 2.8s linear forwards;pointer-events:none}
+@keyframes pop{from{transform:scale(.97);opacity:0}to{transform:none;opacity:1}}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-.gt{position:relative;padding-top:42px;margin:6px 18px 26px}
-.gp{position:absolute;top:2px;font-size:1.5rem;line-height:1;transform:translateX(-50%);animation:bob 2.2s ease-in-out infinite}
+.gt{position:relative;padding-top:42px;margin:6px 18px 18px}
+.gp{position:absolute;top:2px;font-size:1.5rem;line-height:1;transform:translateX(-50%)}
 .gfl{position:absolute;top:2px;right:-14px;font-size:1.5rem;line-height:1}
 .gb{position:relative;height:20px;border-radius:10px;background:var(--bd);overflow:hidden}
-.gb i{position:absolute;left:0;top:0;bottom:0;border-radius:10px;background:linear-gradient(90deg,#a3d3ba,var(--ac))}
+.gb i{position:absolute;left:0;top:0;bottom:0;border-radius:10px;background:var(--ac)}
 .gb u{position:absolute;top:0;bottom:0;background:var(--ac);opacity:.28;text-decoration:none}
 .gb em{position:absolute;top:0;bottom:0;width:2px;background:var(--card);opacity:.9}
-.gk{position:relative;height:16px;margin-top:5px;font-size:.75rem;color:var(--mu)}
-.gk span{position:absolute;transform:translateX(-50%)}.gk span:first-child{transform:none}.gk span:last-child{transform:translateX(-100%)}
-@keyframes bob{0%,100%{transform:translateX(-50%)}50%{transform:translateX(-50%) translateY(-5px)}}
-@media(prefers-reduced-motion:reduce){.cb{animation:none}.fl{display:none}.gp{animation:none}}
+
+@media(prefers-reduced-motion:reduce){.cb{animation:none}.fl{display:none}}
 :focus-visible{outline:2px solid var(--fc);outline-offset:2px}
 </style>
 <style id="seed">
@@ -137,63 +127,58 @@ label{display:block;font-size:.875rem;color:var(--mu);margin:0 0 4px}
    - 탭·기간 선택: 회색 트랙 위에 흰 알약이 올라간 Segmented Control
    - 분류 버튼: 알약 모양 Chip
    - 입력칸: 회색 배경, 누르면 테두리 강조 */
-:root{--nw:#ebf0ed;--nwp:#dfe6e2;--sh:0 1px 2px rgba(20,40,30,.05),0 2px 10px rgba(20,40,30,.06)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--nw:#222c27;--nwp:#2c3832;--sh:none}}
-:root[data-theme="dark"]{--nw:#222c27;--nwp:#2c3832;--sh:none}
+:root{--ib:#87948c;--nw:#ebf0ed;--nwp:#dfe6e2;--sh:0 1px 2px rgba(20,40,30,.05),0 2px 10px rgba(20,40,30,.06)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ib:#66776d;--nw:#222c27;--nwp:#2c3832;--sh:none}}
+:root[data-theme="dark"]{--ib:#66776d;--nw:#222c27;--nwp:#2c3832;--sh:none}
 body{letter-spacing:-.01em;-webkit-tap-highlight-color:transparent}
-h1{font-size:1.5rem;font-weight:700;letter-spacing:-.02em}.ttlw{display:flex;align-items:center;gap:6px}.sm0{padding:4px 16px}.smr{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:6px 0;border:0;border-top:1px solid var(--bd);background:none;color:var(--tx);font:inherit;font-size:1rem;font-weight:600;text-align:left;cursor:pointer}.smr:first-child{border-top:0}.smr svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--act);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.smt{flex:1}.smv{font-size:.875rem;font-weight:500;color:var(--mu);white-space:nowrap}.smv.warn{color:var(--err)}.smr i{font-style:normal;color:var(--mu);font-size:1.25rem;margin-left:2px}.smr:hover .smt{text-decoration:underline;text-underline-offset:3px}.c[data-tab^="s-"]>h2{display:none}.ttlbk{flex:none;width:40px;height:44px;margin:0 -4px 0 -12px;display:grid;place-items:center;border:0;border-radius:12px;background:none;color:var(--tx);cursor:pointer}.ttlbk[hidden]{display:none}.ttlbk:hover{background:var(--nw)}.ttlbk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#logo{flex:none;margin-top:-4px}#logo .lgs{fill:var(--lgs)}#logo .lgt{stroke:var(--lgs);stroke-width:4;stroke-linecap:round;fill:none}:root{--lg2:#1f6a4f;--lgs:#3f9a5a}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--lg2:#9cc9ad;--lgs:#9fd07a}}:root[data-theme="dark"]{--lg2:#9cc9ad;--lgs:#9fd07a}
-h2{font-size:1.125rem;font-weight:700;letter-spacing:-.02em;margin-bottom:12px}
-.c{border-radius:20px;padding:20px 18px;margin-bottom:12px;border-color:transparent;box-shadow:var(--sh)}
+h1{font-size:1.5rem;letter-spacing:-.02em}.ttlw{display:flex;align-items:center;gap:6px}.sm0{padding:4px 16px}.smr{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:6px 0;border:0;border-top:1px solid var(--bd);background:none;color:var(--tx);font:inherit;font-size:1rem;font-weight:600;text-align:left;cursor:pointer}.smr:first-child{border-top:0}.smr svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--act);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.smt{flex:1}.smv{font-size:.875rem;font-weight:400;color:var(--mu);white-space:nowrap}.smv.warn{color:var(--err)}.smr i{font-style:normal;color:var(--mu);font-size:1.25rem;margin-left:2px}.smr:hover .smt{text-decoration:underline;text-underline-offset:3px}.c[data-tab^="s-"]>h2{display:none}.ttlbk{flex:none;width:44px;height:44px;margin:0 -6px 0 -14px;display:grid;place-items:center;border:0;border-radius:12px;background:none;color:var(--tx);cursor:pointer}.ttlbk[hidden]{display:none}.ttlbk:hover{background:var(--nw)}.ttlbk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#logo{flex:none;margin-top:-4px}#logo .lgs{fill:var(--lgs)}#logo .lgt{stroke:var(--lgs);stroke-width:4;stroke-linecap:round;fill:none}:root{--lg2:#1f6a4f;--lgs:#3f9a5a}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--lg2:#9cc9ad;--lgs:#9fd07a}}:root[data-theme="dark"]{--lg2:#9cc9ad;--lgs:#9fd07a}
+h2{font-size:1.125rem;font-weight:600;letter-spacing:-.02em;margin-bottom:12px}
+.c{border-radius:20px;padding:20px 18px;margin-bottom:12px;box-shadow:none}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .c{border-color:var(--bd)}}
 :root[data-theme="dark"] .c{border-color:var(--bd)}
-.big{font-size:1.5rem;font-weight:800;letter-spacing:-.03em}
+.big{font-size:1.5rem;font-weight:600;letter-spacing:-.03em}
 /* 버튼 */
 .btn,.yb button{border:0;background:var(--nw);border-radius:10px;padding:0 14px;min-height:44px;font-size:1rem;font-weight:600;transition:background-color .15s,transform .1s}
-.btn:active,.yb button:active,.seg button:active,.tcat button:active,.pc:active{transform:scale(.97)}
+.btn:active,.yb button:active,.tcat button:active,.pc:active{transform:scale(.97)}
 .btn:hover,.yb button:hover{background:var(--nwp)}
 .btn.p{background:var(--ac);color:var(--onac)}
-.btn.p{min-height:52px;font-size:1rem;font-weight:700;border-radius:12px}
+.btn.p{min-height:52px;font-size:1rem;font-weight:600;border-radius:12px}
 .btn.p:hover{filter:brightness(.95);background:var(--ac)}
 .gx .btn{min-height:34px;padding:0 12px;font-size:.875rem;border-radius:8px}
 /* 기간 선택(1년·3년…)·구성 비율 시점: Segmented Control */
-.yb,.seg{background:var(--nw);border-radius:12px;padding:3px;gap:2px;flex-wrap:nowrap}
-.yb button,.seg button{flex:1;background:none;border:0;border-radius:9px;min-height:34px;padding:0 2px;font-size:.875rem;font-weight:500;color:var(--mu);white-space:nowrap}
-.yb button:hover,.seg button:hover{background:none;color:var(--tx)}
-
-
-
+.yb{background:var(--nw);border-radius:12px;padding:3px;gap:2px;flex-wrap:nowrap}
+.yb button{flex:1;background:none;border:0;border-radius:9px;min-height:34px;padding:0 2px;font-size:.875rem;font-weight:400;color:var(--mu);white-space:nowrap}
+.yb button:hover{background:none;color:var(--tx)}
 .gex .yb{background:var(--card)}
 /* 꿀팁 분류: Chip */
 .tcat{gap:8px;margin-bottom:8px}
-.tcat button{border:1px solid var(--bd);background:var(--card);min-height:34px;padding:0 14px;font-size:.875rem;font-weight:500}
+.tcat button{border:1px solid var(--bd);background:var(--card);min-height:34px;padding:0 14px;font-size:.875rem;font-weight:400}
 /* 선택 표시는 두 가지로 통일: 작은 선택 버튼(분류·기간·카드)은 초록 테두리+연한 초록 바탕, 실행 버튼은 초록 채움 */
-.tcat button.on,.seg button.on,.yb button.on,:root .seg button.on,:root .yb button.on,:root:not([data-theme="light"]) .seg button.on,:root:not([data-theme="light"]) .yb button.on{background:var(--ac2);border-color:var(--ac);color:var(--tx);font-weight:700;box-shadow:inset 0 0 0 1px var(--ac)}
+.tcat button.on,.yb button.on,:root .yb button.on,:root:not([data-theme="light"]) .yb button.on{background:var(--ac2);border-color:var(--ac);color:var(--tx);font-weight:600;box-shadow:inset 0 0 0 1px var(--ac)}
 /* 입력칸 */
-input:not([type=checkbox]),select{background:var(--nw);border:1.5px solid transparent;border-radius:10px;padding:0 12px;height:48px;transition:border-color .15s,background-color .15s}
+input:not([type=checkbox]),select{background:var(--nw);border:1px solid var(--ib);border-radius:10px;padding:0 12px;height:48px;transition:border-color .15s,background-color .15s}
 input:not([type=checkbox]):focus,select:focus{outline:none;border-color:var(--fc);background:var(--card);box-shadow:0 0 0 3px var(--nw)}
 /* 입력칸 예시 글씨: 연한 회색은 읽기 어려워서(2.6:1) 진하게(4.5:1 이상) */
 input::placeholder{color:var(--mu);opacity:1}
 label:not(:has(input)){font-size:.875rem;font-weight:600;color:var(--tx);margin-bottom:6px}
 .f{margin-bottom:14px}
 .f .mu{margin-top:4px;font-size:.75rem}
-input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px}
+input[type=checkbox]{accent-color:var(--ac)}
 /* 목록·태그 */
 .as{padding:14px 0}
-.tg{border-radius:4px;font-weight:700;padding:2px 6px}
+.tg{border-radius:4px;font-weight:600;padding:2px 6px}
 .sm{border-radius:6px;padding:4px 8px}.sm:hover{background:var(--nw)}
 .gex{border:0;border-radius:14px;background:var(--nw)}
 .sv{border:0;border-radius:16px}
-.sbc{padding:0;overflow:hidden}.sbc.none{display:none!important}.sv1{display:flex;gap:10px;align-items:center;padding:12px 16px;font-size:.9375rem;line-height:1.5;word-break:keep-all}.sv1 b{color:var(--act)}.sv1 .mu{font-size:.8125rem}.sv1e{font-size:1.375rem;flex:none}.sbc .sv{margin:0;border-radius:inherit;padding:22px 16px}
-.yc{border:1.5px solid transparent;background:var(--nw);border-radius:14px;padding:12px 10px;transition:border-color .15s}
-.yc.on{border-color:var(--ac);background:var(--ac2)}
+.sbc{padding:0;overflow:hidden}.sbc.none{display:none!important}.sv1{display:flex;gap:10px;align-items:center;padding:12px 16px;font-size:1rem;line-height:1.5;word-break:keep-all}.sv1 b{color:var(--act)}.sv1 .mu{font-size:.875rem}.sv1e{font-size:1.25rem;flex:none}.sbc .sv{margin:0;border-radius:inherit;padding:22px 16px}
 .pc{border:1.5px solid transparent;background:var(--nw);border-radius:12px;padding:8px 4px}
 .pc.on{border-color:var(--ac);background:var(--ac2)}
 .bar{height:8px;border-radius:4px}.bar i{border-radius:4px}
 /* 하단 탭: Bottom Navigation — 배경 강조 없이 색과 굵기로만 */
 #tabs{border-radius:0;border-left:0;border-right:0;padding-top:4px;box-shadow:0 -1px 0 var(--bd)}
-#tabs button{padding:6px 2px 4px;font-size:.75rem;font-weight:500}
-#tabs button.on{background:none;color:var(--tx);font-weight:700}
-#tabs button span{font-size:1.5rem;filter:grayscale(1);opacity:.55;transition:opacity .15s,filter .15s}
+#tabs button{padding:6px 2px 4px;font-size:.75rem;font-weight:400}
+#tabs button.on{background:none;color:var(--tx);font-weight:600}
+#tabs button span{font-size:1.5rem;transition:opacity .15s,filter .15s}
 #tabs button.on span{filter:none;opacity:1}
 /* 시작 화면 */
 #splash{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:opacity .4s ease,visibility .4s}
@@ -201,19 +186,27 @@ input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px}
 #splash b{font-size:1.5rem;letter-spacing:-.03em;animation:spIn .6s .1s cubic-bezier(.2,.8,.2,1) both}
 #splash span{font-size:.875rem;color:var(--mu);animation:spIn .6s .18s cubic-bezier(.2,.8,.2,1) both}
 #splash.out{opacity:0;visibility:hidden}
+#lock{position:fixed;inset:0;z-index:90;background:var(--bg);display:none;align-items:center;justify-content:center;overflow:auto;overscroll-behavior:contain;padding:calc(16px + env(safe-area-inset-top,0px)) 20px calc(16px + env(safe-area-inset-bottom,0px))}
+html.locked #lock,html.cover #lock{display:flex}html.cover:not(.locked) .lkb{visibility:hidden}html.locked body>*:not(#lock):not(#splash){visibility:hidden!important}
+.lkb{width:100%;max-width:300px;margin:auto;text-align:center}.lkb .lki{display:block;width:32px;height:32px;margin:0 auto 12px;fill:none;stroke:var(--act);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lkb h2{display:block;margin:0;font-size:1.125rem;outline:none}.lkm{min-height:44px;margin:8px 0 0;font-size:.875rem;line-height:1.5;color:var(--mu)}.lkm.er{color:var(--err);font-weight:600}
+.lkd{display:flex;justify-content:center;gap:18px;margin:12px 0 24px}.lkd i{width:14px;height:14px;border-radius:50%;border:2px solid var(--mu);box-sizing:border-box}.lkd i.on{background:var(--act);border-color:var(--act)}
+.lkd.no{animation:lkno .35s}@keyframes lkno{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-4px)}}@media(prefers-reduced-motion:reduce){.lkd.no{animation:none}}
+.lkp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.lkp button{min-height:60px;border:0;border-radius:14px;background:var(--card);color:var(--tx);font:inherit;font-size:1.5rem;font-weight:600;cursor:pointer;-webkit-user-select:none;user-select:none}.lkp button:active{background:var(--ac2)}.lkp button.t{background:none;font-size:.875rem;color:var(--mu)}.lkp button:disabled{opacity:.4;cursor:default}
+.lkp button.t svg{display:block;width:30px;height:30px;margin:auto;fill:none;stroke:var(--act);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lkf{margin-top:12px;min-height:44px;padding:0 12px;border:0;background:none;color:var(--mu);font:inherit;font-size:.875rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lkx{display:grid;gap:8px;margin-top:20px}.lkx .btn{min-height:48px}.lkn{margin:12px 0;padding:12px;border-radius:12px;background:var(--nw);font-size:.875rem;line-height:1.55;color:var(--tx)}#lockbox .bt{display:grid;gap:8px}#lockbox .bt .btn{min-height:48px;width:100%}
 @keyframes spIn{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#splash img,#splash b,#splash span{animation:none}}
 .gxp{font-size:.875rem;color:var(--tx);margin-top:2px}.gx .gxp b{font-size:.875rem;color:var(--ac);white-space:nowrap}
 /* 홈 첫 카드: 금액 가리기 버튼, 지난달 대비 */
 .toph{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.eye .hi{stroke:currentColor;margin-right:5px}.eye{border:0;background:var(--nw);color:var(--mu);border-radius:999px;padding:0 14px;min-height:40px;margin:-5px 0;font-size:.875rem;font-weight:600;cursor:pointer;position:relative}
+.eye .hi{stroke:currentColor;margin-right:5px}.eye{border:0;background:var(--nw);color:var(--mu);border-radius:999px;padding:0 14px;margin:-5px 0;font-size:.875rem;font-weight:600;cursor:pointer;position:relative}
 .eye::after{content:"";position:absolute;inset:-2px -4px}
-.nw{white-space:nowrap}
 /* ── 디자인 정리(v37) ──
    1) 주인공은 총자산 하나: 총자산 28px(앱에서 가장 큰 숫자), 목표 %는 22px
    글자 크기 단계: 12(작은 설명·태그) · 14(보조 글) · 16(본문·버튼) · 18(카드 제목) · 22~24(화면 제목·강조 숫자) · 28(총자산) */
-#now{font-size:1.75rem;line-height:1.2;letter-spacing:-.03em;margin:2px 0 4px}
-#gbox .big{font-size:1.375rem;font-weight:800}
+#now{line-height:1.2;letter-spacing:-.03em;margin:2px 0 4px}
 /* 2) 초록은 주 버튼·강조 숫자에만. 칭찬·정보 상자, 분류 태그는 중립색으로 */
 .sbc .sv{background:var(--card)}
 .c .tg,.c .cmd{color:var(--mut);background:var(--nw)}
@@ -228,21 +221,19 @@ body{font-variant-numeric:tabular-nums}
 .hi{width:1.1em;height:1.1em;vertical-align:-.18em;margin-right:6px;flex:none;fill:none;stroke:var(--ac);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .btn .hi{stroke:currentColor}
 /* 6) 이자소득: 연도마다 세전·세금·세후 요약 한 줄 + 상품별 줄 맞춘 표 */
-.ifh{font-size:1rem;font-weight:700;margin:0 0 4px}.ifh span{font-size:.75rem;font-weight:500;color:var(--mu);margin-left:4px}.iy{border-top:1px solid var(--bd);padding-bottom:2px}.iy:first-child{border-top:0}.iy summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;padding:8px 0;cursor:pointer;list-style:none}.iy summary::-webkit-details-marker{display:none}.iyl{display:flex;flex-direction:column;min-width:0}.iyl b{font-size:1rem}.iyl span{font-size:.75rem;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.iyv{display:flex;align-items:center;gap:8px;font-size:1.0625rem;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}.iyv::after{content:"▼";font-size:.625rem;color:var(--mu);font-weight:400}.iy details[open] .iyv::after{content:"▲"}.iyx{font-size:.8125rem;color:var(--mu);margin:-2px 0 6px}
+.ifh{font-size:1rem;font-weight:600;margin:0 0 4px}.ifh span{font-size:.75rem;font-weight:400;color:var(--mu);margin-left:4px}.iy{border-top:1px solid var(--bd);padding-bottom:2px}.iy:first-child{border-top:0}.iy summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;padding:8px 0;cursor:pointer;list-style:none}.iy summary::-webkit-details-marker{display:none}.iyl{display:flex;flex-direction:column;min-width:0}.iyl b{font-size:1rem}.iyl span{font-size:.75rem;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.iyv{display:flex;align-items:center;gap:8px;font-size:1rem;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.iyv::after{content:"";font-size:.75rem;color:var(--mu);font-weight:400}.iyx{font-size:.875rem;color:var(--mu);margin:-2px 0 6px}
 .iy h3{font-size:1.125rem;margin:0 0 10px}
 /* 내 돈이 번 돈: 이자소득 탭 맨 위 요약. 좁은 화면에선 두 숫자를 위아래로 */
-.earn{background:var(--nw);border-radius:14px;padding:14px 14px 12px;margin:0 0 16px;container-type:inline-size}.earn .eh{font-weight:700;margin-bottom:10px}.eg b.ez{font-size:1rem;font-weight:600;color:var(--mu)}
-.eg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.eg span{display:block;font-size:.8125rem;color:var(--mu)}.eg b{display:block;font-size:1.375rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:2px 0}.eg small{display:block;font-size:.75rem;color:var(--mu)}.eg.eg1{grid-template-columns:1fr}.eg1 b{font-size:1.75rem}
-.earn p{margin:10px 0 0;font-size:.8125rem;color:var(--mu)}@container (max-width:15em){.eg{grid-template-columns:1fr}}
-.isum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-.isum span{display:block;font-size:.75rem;color:var(--mu)}.isum b{font-size:1rem}.isum .iac{color:var(--tx);font-weight:800}
+.earn{margin:0 0 14px;container-type:inline-size}.eg b.ez{font-size:1rem;font-weight:600;color:var(--mu)}
+.eg{display:grid;grid-template-columns:1fr 1fr;gap:12px}.eg span{display:block;font-size:.875rem;color:var(--mu)}.eg b{display:block;font-size:1.25rem;letter-spacing:-.02em;margin:2px 0}.eg small{display:block;font-size:.75rem;color:var(--mu)}.eg.eg1{grid-template-columns:1fr}.eg1 b{font-size:1.25rem}
+.earn p{margin:6px 0 0;font-size:.875rem;color:var(--mu)}@container (max-width:15em){.eg{grid-template-columns:1fr}}
 .icap{font-size:.75rem;color:var(--mu);margin:2px 0 6px}
 .irow{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px dashed var(--bd)}
 .irn,.irv{display:flex;flex-direction:column;gap:2px;min-width:0}.irv{text-align:right;flex:none}
 .irn b,.irv b{font-size:.875rem}.irn span,.irv span{font-size:.75rem;color:var(--mu)}
 /* 7) 손가락으로 누르기: 체크박스는 좁은 화면에서도 찌그러지지 않게, 버튼은 높이 44px 이상 */
 input[type=checkbox]{flex:none;width:20px;min-width:20px;height:20px;margin:0}
-.c .seg button,.c .yb button,.c .tcat button{min-height:44px}
+.c .yb button,.c .tcat button{min-height:44px}
 #gdt{min-height:44px}
 .bkr .btn,.bkr button{min-height:44px}
 .eye{min-height:44px}
@@ -260,38 +251,44 @@ input[type=checkbox]{flex:none;width:20px;min-width:20px;height:20px;margin:0}
 .priv{display:flex;align-items:center;gap:6px;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--bd);font-size:.75rem;color:var(--mu);word-break:keep-all}
 .priv svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* 10) 백업 알림은 목표보다 약하게: 채운 버튼 대신 옅은 버튼 */
-#bkr .bkrb .btn.s{background:var(--nw);color:var(--act);font-weight:700}#bkr .bkrb .btn.s:hover{background:var(--nw);color:var(--act);box-shadow:inset 0 0 0 1px var(--act)}
+#bkr .bkrb .btn.s{background:var(--nw);color:var(--act);font-weight:600}#bkr .bkrb .btn.s:hover{background:var(--nw);color:var(--act);box-shadow:inset 0 0 0 1px var(--act)}
 /* 11) 그래프 하나로: 연도 버튼이 막대 바로 아래 같은 칸에 붙어 있어요 */
 /* 막대를 누르면 아래 구성 제목이 잠깐 옅게 반짝여서, 어디가 바뀌었는지 알려 줘요 */
 @keyframes cfl{from{background:var(--nw)}to{background:transparent}}.cmph.cfx{animation:cfl 1.2s ease-out;border-radius:8px}@media (prefers-reduced-motion:reduce){.cmph.cfx{animation:none}}
-.cwrap{max-width:520px;margin:0 auto}.chh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.chsw{flex:none;background:none;border:0;padding:10px 0 10px 12px;margin:-10px 0;color:var(--ac);font:inherit;font-size:.875rem;font-weight:600;cursor:pointer;white-space:nowrap}.cyr button span.dt{color:var(--mu);font-weight:500;letter-spacing:0}
+.cwrap{max-width:520px;margin:0 auto}.chh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}.chsw{flex:none;background:none;border:0;padding:10px 0 10px 12px;margin:-10px 0;color:var(--ac);font:inherit;font-size:.875rem;font-weight:600;cursor:pointer;white-space:nowrap}.cyr button span.dt{color:var(--mu);font-weight:400;letter-spacing:0}
 .cyr{display:grid;grid-template-columns:repeat(5,1fr);padding:0 1.667%}
 .cyr button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;margin:0 .8333%;padding:4px 0 6px;background:none;border:0;border-radius:0 0 10px 10px;color:var(--mu);cursor:pointer;font:inherit}
-.cyr button b{font-size:.875rem;font-weight:600}.cyr button span{font-size:.75rem;color:var(--mu);font-weight:500;white-space:nowrap;letter-spacing:-.03em}
-.cwrap{container-type:inline-size}@container (max-width:300px){.cyr button span{font-size:.6875rem;letter-spacing:-.04em}}
-.cyr button.on{background:var(--nw);color:var(--tx)}.cyr button.on b{font-weight:700}
+.cyr button b{font-size:.875rem;font-weight:600}.cyr button span{font-size:.75rem;color:var(--mu);font-weight:400;white-space:nowrap;letter-spacing:-.03em}
+.cwrap{container-type:inline-size}@container (max-width:300px){.cyr button span{font-size:.75rem;letter-spacing:-.04em}}
+.cyr button.on{background:var(--nw);color:var(--tx)}.cyr button.on b{font-weight:600}
 .cyr button:hover{color:var(--tx)}
 /* 12) 한국어 줄바꿈: 단어 중간(예: '2,027/만원', '업데/이트')에서 끊지 않고 띄어쓰기에서만 줄을 바꿔요. 아주 긴 단어만 예외로 끊어요 */
-body{word-break:keep-all;overflow-wrap:break-word;line-break:strict}
+body{line-break:strict}
 /* 4) 카드 안 상자 줄이기: 안쪽 묶음은 배경 상자 대신 간격·구분선으로. 강조할 "만기 시 예상" 상자만 남겨요 */
 .c .momc{background:none;border-radius:0;padding:0;margin-top:8px}
 .c .gnw{background:none;border-radius:0;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:12px 4px;margin-top:8px}
 .c .taxs{background:none;border-radius:0;padding:0 0 12px;border-bottom:1px solid var(--bd);margin:0 0 14px}
 #now,#gbox .big,.sv .big{font-variant-numeric:tabular-nums lining-nums}
 /* 금액 가리기 중엔 입력칸의 금액도 가려요. 눌러서 고칠 때만 보여요 */
-input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(var(--bd),var(--bd)) no-repeat 12px 50%/3.4em .8em}
+input.hidv{color:transparent;caret-color:var(--tx);background:var(--nw) linear-gradient(var(--bd),var(--bd)) no-repeat 12px 50%/3.4em .8em}
 .geta{text-align:center;font-size:.875rem;margin:10px 0 2px}.geta b{color:var(--tx)}
+.glate{display:block;margin-top:2px}
 /* 위험한 버튼(전체 지우기): 진한 글씨·테두리로 구분해요. 빨강은 늘어난 금액에만 써요 */
-.btn.dz{background:none;border:1.5px solid var(--dg);color:var(--dg)}.btn.dz:hover{background:var(--dg2)}.dzz{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px;padding-top:6px;border-top:1px solid var(--bd)}.dzl{background:none;border:0;padding:0 4px;min-height:44px;color:var(--mu);font:inherit;font-size:.875rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.dzl:hover{color:var(--dg)}.clrb{text-align:left}.clrb>b{display:block;font-size:1.0625rem;margin-bottom:6px}.clrb p{margin:0 0 14px;line-height:1.55;word-break:keep-all}
+.btn.dz{background:none;border:1.5px solid var(--dg);color:var(--dg)}.btn.dz:hover{background:var(--dg2)}.dzz{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:20px 0 -8px;padding-top:8px;border-top:1px solid var(--bd)}.dzl{background:none;border:0;padding:0;min-height:44px;color:var(--mu);font:inherit;font-size:.875rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.dzl:hover{color:var(--dg)}.clrb{text-align:left}.clrb>b{display:block;font-size:1.125rem;margin-bottom:6px}.clrb p{margin:0 0 14px;line-height:1.55;word-break:keep-all}
 .adv{border:1px solid var(--bd);border-radius:12px;padding:0 12px;margin:4px 0 12px}.adv summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;font-weight:600;font-size:.875rem;list-style:none}.adv summary::-webkit-details-marker{display:none}
-.adv summary::after{content:"▼";margin-left:auto;font-size:.75rem;color:var(--mu)}.adv[open] summary::after{content:"▲"}.adv[open]{padding-bottom:12px}.adv summary .mu{font-weight:500;font-size:.75rem}
-.taxs{background:var(--nw);border-radius:12px;padding:10px 12px;margin:0 0 14px}.taxs label{display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:600;min-height:32px}.taxs input{width:auto}.taxs .mu{font-size:.75rem;margin-top:2px}
+.adv summary::after{content:"";margin-left:auto;font-size:.75rem;color:var(--mu)}.adv[open]{padding-bottom:12px}.adv summary .mu{font-weight:400;font-size:.75rem}
+.taxs{background:var(--nw);border-radius:12px;padding:10px 12px;margin:0 0 14px}.taxs label{display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:600;min-height:44px}
+.taxr{display:flex;align-items:center}
+label:has(>#low){min-height:44px}
+/* 작은 글자 버튼: 모양은 그대로 두고 누르는 영역만 44px로 */
+.ib,.taxnow .lk{position:relative}
+.ib::before,.taxnow .lk::before{content:"";position:absolute;inset:50% auto auto 50%;width:max(100%,44px);height:44px;transform:translate(-50%,-50%)}.taxs input{width:auto}.taxs .mu{font-size:.75rem;margin-top:2px}
 .eye[aria-pressed="true"]{background:var(--ac2);color:var(--ac)}
 .momc{margin-top:10px;background:var(--nw);border-radius:12px;padding:10px 12px;font-size:.875rem;line-height:1.5}
 .momc b{display:block;font-size:1rem}.momc.up b{color:var(--up)}.momc.dn b{color:var(--mu)}
 /* 백업 알림 */
 /* 홈 알림(백업·잔액 업데이트): 총자산 카드 아래에 한 번에 하나만, 작은 한 줄 띠로 */
-.bkr{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 10px 10px 14px;margin:-4px 0 14px;font-size:.875rem}
+.bkr{display:flex;align-items:center;gap:10px 8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 10px 10px 18px;margin:0 0 12px;font-size:.875rem}
 .bkr>div:first-child{flex:1 1 150px;min-width:0;line-height:1.4}.bkr>div:first-child .mu{font-size:.75rem}
 .bkr .bkrb{flex:none;gap:4px;margin-left:auto}.bkr .bkrb .btn{flex:none;min-height:44px;padding:0 12px;font-size:.875rem;border-radius:10px}
 .bkr .bkrb .btn:not(.p){background:none;color:var(--mu)}.bkr .bkrb .btn:not(.p):hover{color:var(--tx)}
@@ -302,11 +299,11 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
 .iab .bkrb .btn:not(.p){background:var(--nw)}
 .iab .bkrb .btn{white-space:nowrap;padding:0 8px;flex:1 1 auto}.iab .bkrb .btn.p{flex:2 1 auto}.bkr.offtab{display:none!important}
 /* 종합과세 기준 막대: 성취가 아니라 "넘지 않도록 보는 선"이라 평소엔 중립색, 80%부터 주황, 넘으면 빨강 */
-.bar.lim i{background:var(--mu);opacity:.5}.bar.lim.lw i{background:#d68a1f;opacity:1}.bar.lim.lx i{background:var(--tx);opacity:1}
-/* 그래프 가정 안내, 적금 카드 "매달 ○○씩" */
-.chn{font-size:.75rem;margin:8px 0 0;line-height:1.5}
+.bar.lim i{background:var(--mu);opacity:.75}/* 주의가 필요한 색은 앱 전체에서 --err 하나예요: 입력 오류, 확인 안내, 종합과세 기준의 80%부터 */
+.bar.lim.lw i,.bar.lim.lx i{background:var(--err);opacity:1}
+span.bad{color:var(--err)}/* 그래프 가정 안내, 적금 카드 "매달 ○○씩" */
 /* ⓘ 버튼: 누르면 바로 옆(또는 아래) 설명이 펼쳐져요 */
-.ib{display:inline-flex;align-items:center;justify-content:center;min-width:24px;min-height:24px;padding:0 4px;margin:-4px 0 -4px 2px;background:none;border:0;border-radius:8px;color:var(--mu);font:inherit;font-size:.875rem;font-weight:500;line-height:1;cursor:pointer;vertical-align:middle}
+.ib{display:inline-flex;align-items:center;justify-content:center;min-width:24px;min-height:24px;padding:0 4px;margin:-4px 0 -4px 2px;background:none;border:0;border-radius:8px;color:var(--mu);font:inherit;font-size:.875rem;font-weight:400;line-height:1;cursor:pointer;vertical-align:middle}
 .ib[aria-expanded="true"]{color:var(--ac)}.ib.ibt{font-size:.75rem;margin:8px 0 0;padding:4px 0;min-height:32px}
 .ibx{font-size:.75rem;line-height:1.5;margin-top:4px}.ibx[hidden]{display:none!important}
 .sv .big small{font-size:.5em;font-weight:600;margin:0 2px}
@@ -314,9 +311,7 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
 .as.flash{animation:asfl 1.8s ease-out}
 @keyframes asfl{0%,30%{background:var(--ac2)}100%{background:transparent}}
 /* 종류를 바꿔 금액 뜻이 달라졌을 때 안내 */
-.fwarn{color:#9a5b12;font-size:.875rem;font-weight:600;margin-top:6px}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .fwarn{color:#f0b46a}}
-:root[data-theme="dark"] .fwarn{color:#f0b46a}
+.fwarn{color:var(--err);font-size:.875rem;font-weight:600;margin:-4px 0 14px;word-break:keep-all}
 /* 수정·삭제: 손가락으로 누르기 쉬운 크기(44px)와 간격 */
 .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
 .acts .sm{min-height:44px;min-width:52px;padding:0 10px;border-radius:10px;font-size:.875rem}
@@ -327,25 +322,29 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
 /* 되돌리기 알림: 아래 탭 바로 위에 잠깐 떠요 */
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:70;width:calc(100% - 32px);max-width:480px;display:flex;align-items:center;gap:12px;background:var(--tx);color:var(--bg);border-radius:14px;padding:10px 10px 10px 16px;font-size:.875rem;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 /* 덜 중요한(되돌릴 수 있는) 동작은 상자 없는 글자 버튼으로 작게 */
-#gbtn .btn.lnk{flex:0 0 auto;margin-left:auto;background:none;border:0;color:var(--mu);font-weight:500;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 6px}#gbtn .btn.lnk:hover{color:var(--dg)}
+#gbtn .btn.lnk{flex:0 0 auto;margin-left:auto;background:none;border:0;color:var(--mu);font-weight:400;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 6px}#gbtn .btn.lnk:hover{color:var(--dg)}
 @media (max-width:360px){#chkbtn .hi{display:none}}
-.toast[hidden]{display:none}body.tst .w{padding-bottom:180px}.tlk{display:inline-flex;align-items:center;gap:6px;width:auto;min-height:44px;margin:8px 0 0;padding:8px 14px 8px 12px;border:0;border-radius:999px;background:var(--ac2);color:var(--tx);font:inherit;font-size:.875rem;font-weight:600;text-align:left;cursor:pointer}.tlk::after{content:"›";font-size:1.125rem;line-height:1;color:var(--act);margin-left:2px}.tlk .hi{stroke:var(--act);margin:0}.tlk:hover{background:var(--nwp)}.hdr{display:flex;align-items:center;gap:6px;margin-bottom:12px}.gear{flex:none;width:44px;height:44px;margin-right:-8px;display:grid;place-items:center;border:0;border-radius:12px;background:none;color:var(--mu);cursor:pointer}.gear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.gear:hover,.gear.on{color:var(--tx);background:var(--nw)}.taxnow{margin:0 0 2px}.taxnow .lk{border:0;background:none;padding:0;font:inherit;color:var(--act);font-weight:600;text-decoration:underline;text-underline-offset:2px;cursor:pointer}:root{--err:#b54708;--err2:#fdf0e6}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--err:#ffa066;--err2:#33241a}}:root[data-theme="dark"]{--err:#ffa066;--err2:#33241a}.opt{font-weight:400;color:var(--mu);font-size:.8125rem}.pdis{display:flex;gap:7px;align-items:flex-start;margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--nw);font-size:.8125rem;line-height:1.5;color:var(--mu);word-break:keep-all}.pdis b{color:var(--tx);font-weight:600}.pdis svg{flex:none;width:14px;height:14px;margin-top:3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.tipl{display:grid}.tipr{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 2px;border:0;border-top:1px solid var(--bd);background:none;color:var(--tx);font:inherit;font-size:.9375rem;text-align:left;cursor:pointer}.tipr:first-child{border-top:0}.tipr span:nth-child(2){flex:1}.tipr .tg{flex:none;font-size:.75rem;padding:2px 8px;border-radius:999px}.tipr i{font-style:normal;color:var(--mu);font-size:1.125rem}.tipr:hover span:nth-child(2){text-decoration:underline;text-underline-offset:3px}.appinfo{font-size:.8125rem;line-height:1.7;word-break:keep-all}.aiv{display:block;color:var(--tx);font-size:.9375rem}.aiv span{font-weight:500;color:var(--mu);font-size:.8125rem}#setdisp .taxs{border:0;padding:0;margin:0}#setdisp .taxs .mu{font-size:.8125rem}.bkr .lk{display:inline-block;margin-top:4px;border:0;background:none;padding:0;font:inherit;font-size:.8125rem;font-weight:600;color:var(--act);cursor:pointer}.pday{display:flex;align-items:center;gap:8px;margin:10px 0 0}.pday select{width:auto;min-width:88px}.pday span{color:var(--mu);font-size:.875rem}#pushbox .row{margin-top:10px}#pushbox .pon{margin:0;font-size:.9375rem}#pushbox .pon b{color:var(--act)}.cpy{margin:20px 0 8px;text-align:center;font-size:.75rem;line-height:1.6;color:var(--mu)}.cpyc{background:none!important;border:0!important;box-shadow:none!important;padding:0 8px!important}.cpyc .cpy{margin:8px 0 4px}
+.toast[hidden]{display:none}body.tst .w{padding-bottom:180px}.tlk{display:inline-flex;align-items:center;gap:6px;width:auto;min-height:44px;margin:8px 0 0;padding:8px 14px 8px 12px;border:0;border-radius:999px;background:var(--ac2);color:var(--tx);font:inherit;font-size:.875rem;font-weight:600;text-align:left;cursor:pointer}.tlk::after{content:"›";font-size:1.125rem;line-height:1;color:var(--act);margin-left:2px}.tlk .hi{stroke:var(--act);margin:0}.tlk:hover{background:var(--nwp)}.hdr{display:flex;align-items:center;gap:6px;margin-bottom:12px}.taxnow{margin:0 0 8px}
+#earn+.taxs{padding-bottom:20px;margin-bottom:22px}
+/* 마지막 줄 아래 여백이 카드 여백과 겹쳐 비어 보이지 않게 */
+#list,#dbox{margin-bottom:-8px}
+#pushbox>:last-child{margin-bottom:0}.taxnow .lk{border:0;background:none;padding:0;font:inherit;color:var(--act);font-weight:600;text-decoration:underline;text-underline-offset:2px;cursor:pointer}:root{--err:#b54708;--err2:#fdf0e6}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--err:#ffa066;--err2:#33241a}}:root[data-theme="dark"]{--err:#ffa066;--err2:#33241a}.opt{font-weight:400;color:var(--mu);font-size:.875rem}.pdis{display:flex;gap:7px;align-items:flex-start;margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--nw);font-size:.875rem;line-height:1.5;color:var(--mu);word-break:keep-all}.pdis b{color:var(--tx);font-weight:600}.pdis svg{flex:none;width:14px;height:14px;margin-top:3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#setdisp .taxs{border:0;padding:0;margin:0}#setdisp .taxs .mu{font-size:.875rem}.bkr .lk{display:inline-block;margin-top:4px;border:0;background:none;padding:0;font:inherit;font-size:.875rem;font-weight:600;color:var(--act);cursor:pointer}.pday{display:flex;align-items:center;gap:8px;margin:10px 0 0}.pday select{width:auto;min-width:88px}.pday span{color:var(--mu);font-size:.875rem}#pushbox .row{margin-top:10px}#pushbox .pon{margin:0;font-size:1rem}#pushbox .pon b{color:var(--act)}.cpy{margin:20px 0 8px;text-align:center;font-size:.75rem;line-height:1.6;color:var(--mu)}.cpyc{background:none!important;border:0!important;box-shadow:none!important;padding:0 8px!important}.cpyc .cpy{margin:8px 0 4px}
 .toast span{flex:1;min-width:0;overflow-wrap:anywhere}
-.toast button{flex:none;min-height:40px;padding:0 14px;border:0;border-radius:10px;background:transparent;color:var(--bg);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.toast button{flex:none;min-height:40px;padding:0 14px;border:0;border-radius:10px;background:transparent;color:var(--bg);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .msk{display:inline-block;width:3.4em;height:.8em;border-radius:999px;background:currentColor;opacity:.14;vertical-align:-.05em}
 /* 월 1회 잔액 체크 창 */
 .chkp{position:fixed;inset:0;z-index:60;background:rgba(8,16,12,.5);display:flex;align-items:flex-end;justify-content:center}
 .chkp[hidden]{display:none}
 .chks{background:var(--card);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:20px 16px calc(16px + env(safe-area-inset-bottom,0px))}
 .chki{padding:12px 0;border-top:1px solid var(--bd)}.chki:first-child{border-top:0}
-.chki .cn{display:flex;align-items:center;gap:8px;font-weight:700;font-size:1rem;margin-bottom:6px}.chki .cn small{font-weight:500;color:var(--mu);font-size:.75rem;margin-left:auto}
+.chki .cn{display:flex;align-items:center;gap:8px;font-weight:600;font-size:1rem;margin-bottom:6px}.chki .cn small{font-weight:400;color:var(--mu);font-size:.75rem;margin-left:auto}
 .chki .cd{width:10px;height:10px;border-radius:50%;flex:none}
 .chki .cv{font-size:.75rem;color:var(--mu);margin-top:4px}.chki .cv b{color:var(--ac)}
 /* 내 자산 목록: 이름 아래 줄의 은행·이율 정보 */
 .tag2{font-size:.875rem;color:var(--mu);margin:2px 0 4px}
 /* 만기 예상은 "앞으로 받을 돈"이라 지금 금액보다 눈에 덜 띄게: 색 배경 대신 얇은 테두리 */
 .matx{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;background:none;border:1px solid var(--bd);border-radius:10px;padding:6px 10px;margin:6px 0 2px;color:var(--tx)}.cur2{font-size:.75rem;white-space:nowrap}
-.matx span{font-size:.75rem;color:var(--mu);width:100%}.c .matx b{font-size:.9375rem;color:var(--tx);letter-spacing:-.01em}.matx em{font-style:normal;font-size:.75rem;color:var(--mu)}
+.matx span{font-size:.75rem;color:var(--mu);width:100%}.c .matx b{font-size:1rem;color:var(--tx);letter-spacing:-.01em}.matx em{font-style:normal;font-size:.75rem;color:var(--mu)}
 .csub>div{padding:1px 0}.cmd{display:inline-block;font-size:.75rem;font-weight:600;color:var(--ac);background:var(--ac2);border-radius:4px;padding:0 5px;margin-left:2px}
 .gdt{display:block;width:100%;background:none;border:0;color:var(--mu);font-size:.875rem;font-weight:600;padding:10px 0 2px;cursor:pointer}
 #gbox .emp+.btn{margin-top:4px}
@@ -355,19 +354,99 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
 .gnw>i{width:1px;align-self:stretch;background:var(--bd);margin:2px 0}
 /* 팝업: Dialog */
 .cb{border-radius:20px;padding:26px 22px 20px}
+/* 차분하게: 굵은 글씨·회색 상자·겹치는 점을 줄여서 금액이 먼저 보이게 */
+b,strong{font-weight:600}
+.eye:not([aria-pressed="true"]){background:none;padding:0 6px;margin-right:-6px}.eye:not([aria-pressed="true"]):hover{color:var(--tx)}
+/* 자산 목록: 종류마다 회색 상자 대신 얇은 선. 색 점은 종류 줄에만 두고, 상품은 그 아래로 들여 써요 */
+.gh{background:none;border-top:1px solid var(--bd);border-radius:0;padding:16px 0;margin:0}#list>.gh:first-child{border-top:0}.gh:hover .ghn{text-decoration:underline;text-underline-offset:3px}
+.as[data-id]>.dot{display:none}#list .as{padding:12px 0 12px 20px;border-top:0}.as[data-id] .ax b{font-weight:500}
+/* 총자산은 옆 사람 눈에 띄지 않게 작게. 강조는 금액이 드러나지 않는 달성률에만 */
+#now{font-size:1.25rem;font-weight:600}
+#gbox .big{font-size:1.5rem;color:var(--ac)}
+/* 글자 기준: 12 보조 · 14 본문 · 16 항목과 금액 · 18 카드 제목 · 20 주요 금액 · 24 화면 제목. 가장 굵은 700은 화면 제목과 달성률에만 */
+h1,#gbox .big{font-weight:700}
+#nowb{font-size:.75rem}
+/* 줄바꿈: 단어 중간에서 끊지 않고, 마지막 줄에 한 단어만 남지 않게 */
+body{word-break:keep-all;overflow-wrap:break-word}.cyr button b{white-space:nowrap}
+h1,h2,h3,.geta,.emp,.tsum{text-wrap:balance}
+p,.mu,.chcap,.priv{text-wrap:pretty}
+.geta{text-wrap:balance}
+/* 혼자 있는 금액은 숫자 간격을 자연스럽게(1이 벌어져 보이지 않게), 세로로 줄 맞추는 목록만 같은 폭 */
+#now,#gbox .big,.eg b{font-variant-numeric:proportional-nums}
+/* 꿀팁 글: 굵은 말은 두 줄로 쪼개지 않고, 끝에 한 단어만 남지 않게. 맨 끝 안내는 작은 글씨로 모아요 */
+.tb b{white-space:nowrap}.trows dd,.tpair span{text-wrap:pretty}
+.trows dt,.trows dd{line-height:1.6}.tb p+.tbars,.tb h3+.tbars{margin-top:12px}
+.tb .tnote{margin:0 0 2px}#tips+p.mu{font-size:.75rem;line-height:1.6;margin-top:14px}
+/* 이자 화면 첫 줄: 제목처럼 크지 않게, 금액 위에 가볍게 건네는 한마디 */
+h2.earnh{font-size:.875rem;font-weight:400;letter-spacing:0;color:var(--mu);margin-bottom:4px}
+/* 자산 줄: 이름과 금액은 첫 줄에 나란히, 펼친 내용은 그 아래 전체 폭으로 */
+.w .as[data-id]{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:start}
+.w .as[data-id]>.m{display:contents}
+.w .as[data-id] .ax{grid-column:1;grid-row:1}
+.w .as[data-id]>div.asv{grid-column:2;grid-row:1}
+.w .as[data-id] .adt{grid-column:1/-1;grid-row:2;min-width:0}
+.smt{white-space:nowrap}
+/* 화면·글자 크기에 맞추기 */
+/* 가로로 돌렸을 때 카메라 구멍을 피해요 */
+.w{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* 태블릿·컴퓨터에서 그래프와 그 안의 글자가 너무 커지지 않게 */
+#chart div:has(>.cyr){max-width:520px;margin-left:auto;margin-right:auto}
+/* 그래프 아래 글자는 다섯 칸 안에서 커질 수 있는 만큼만 커져요 */
+.cyr{grid-template-columns:repeat(5,minmax(0,1fr))}
+.cyr button b{font-size:min(.875rem,5.2cqi)}
+.cyr button span{font-size:min(.75rem,4.2cqi)}
+.gh>i{width:auto;min-width:14px}
+/* 글자를 크게 쓰는 경우(폭에 글자가 16자쯤만 들어갈 때): 나란히 두던 것을 위아래로 쌓아요 */
+@container (max-width:16em){
+ .gh{flex-wrap:wrap}
+ .gh>i{order:1}
+ .gh .ghx,.gh .g1{order:2;flex:1 1 100%;padding-left:20px}
+ .gh[aria-expanded="true"] .g1{display:none}
+ .crow{flex-wrap:wrap;row-gap:0}
+ .crow .cn{flex:1 1 0;min-width:4em}
+ .crow .mu{order:1;flex:1 1 100%;padding-left:18px}
+ .row:has(>#addbtn)>button{flex:1 1 100%!important}
+ .w .as[data-id]>.m>.ax{grid-column:1/-1}
+ .w .as[data-id]>div.asv{grid-column:1/-1;grid-row:2;justify-self:start}
+ .w .as[data-id] .adt{grid-row:3}
+ .smr{flex-wrap:wrap;row-gap:0}
+ .smr .smt{white-space:normal;min-width:0;flex:1 1 0}
+ .smr .smv{order:1;flex:1 1 100%;padding-left:34px;white-space:normal}
+ .tpair{grid-template-columns:minmax(0,1fr)}
+}
+/* 아주 긴 이름·큰 금액: 묶음째 다음 줄로 내리고, 그래도 넘치면 안에서 줄을 바꿔요 */
+.nw{display:inline-block;white-space:normal;max-width:100%}
+.w,.cb,.chks{overflow-wrap:anywhere}
+#ttl:focus{outline:none}
+/* 펼침 표시: 앱 전체에서 같은 화살표 */
+.tip summary::after,.iyv::after,.adv summary::after,.gh>i,.gdt>i,.gxa{box-sizing:border-box;display:inline-block;flex:none;width:8px;height:8px;min-width:0;border:solid var(--mu);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.gh>i{width:8px;min-width:8px;align-self:center;justify-self:center}
+.gdt>i{margin-left:8px}
+.tip[open] summary::after,.iy details[open] .iyv::after,.adv[open] summary::after,.gh[aria-expanded="true"]>i,.gdt[aria-expanded="true"]>i,.gxa.up{transform:translateY(2px) rotate(-135deg)}
+/* 그래프 숫자: 휴대폰 글자 크기를 따르고, 좁은 화면에서도 작아지지 않아요 */
+.cvl{position:relative}
+.cvl span{position:absolute;transform:translate(-50%,-100%);font-size:min(.9375rem,5.2cqi);font-weight:700;letter-spacing:-.03em;line-height:1.15;color:var(--tx);white-space:nowrap;pointer-events:none}
+.cvl .cvn{font-size:min(.75rem,4.4cqi);font-weight:400;color:var(--mu)}
+.iyd{padding:12px 0 4px}.iyd span{font-size:.875rem;color:var(--mu)}
+.hidv::selection{color:transparent;background:transparent}
+/* 제목은 화면 맨 위에 나와요 */
+#ft{display:none}
 </style>
 </head>
 <body>
 <!-- 시작 화면: 앱을 켜면 로고가 잠깐 보였다가 사라져요(누르면 바로 넘어가요) -->
 <div id="splash" aria-hidden="true"><img src="icon-192.png" alt="" width="96" height="96"><b>시드로그</b><span>차곡차곡, 나만 보는 자산 관리</span></div>
-<div class="w">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h1 class="ttlw"><button type="button" class="ttlbk" id="ttlbk" aria-label="뒤로" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="ttl">시드로그</span><svg id="logo" viewBox="58 13 29 34" width="17" height="20" aria-hidden="true" focusable="false"><path class="lgt" d="M72.5 45V27"/><path class="lgs" d="M72.5 32C66 32 61.5 28 60.5 22C67 22 71.5 26 72.5 32ZM72.5 28C73 21 78 16 85 16C85 23 80 28 72.5 28Z"/></svg></h1><div class="hdr"><button class="btn" id="inst" style="display:none"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg>앱으로 설치</button></div></div>
+<!-- 앱 잠금: 비밀번호를 켠 사람에게만 보여요. 자산이 잠깐이라도 비치지 않게 화면을 그리기 전에 먼저 가려요 -->
+<div id="lock" role="dialog" aria-modal="true" aria-labelledby="lkt"><div class="lkb" id="lkb"></div></div>
+<script>try{if(localStorage.getItem('assets-v1-lock'))document.documentElement.classList.add('locked')}catch(e){}</script>
+<div class="w" role="main">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h1 class="ttlw"><button type="button" class="ttlbk" id="ttlbk" aria-label="뒤로" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="ttl" tabindex="-1">시드로그</span><svg id="logo" viewBox="58 13 29 34" width="17" height="20" aria-hidden="true" focusable="false"><path class="lgt" d="M72.5 45V27"/><path class="lgs" d="M72.5 32C66 32 61.5 28 60.5 22C67 22 71.5 26 72.5 32ZM72.5 28C73 21 78 16 85 16C85 23 80 28 72.5 28Z"/></svg></h1><div class="hdr"><button class="btn" id="inst" style="display:none"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg>앱으로 설치</button></div></div>
 <div id="iab" class="iab" role="alert" style="display:none"></div>
 <div id="bkr" class="bkr" role="status" style="display:none"></div>
 <div id="chkr" class="bkr" role="status" style="display:none"></div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <div id="chkp" class="chkp" role="dialog" aria-modal="true" aria-labelledby="chkt" hidden><div class="chks">
-  <h2 id="chkt"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>이번 달 잔액 업데이트</h2>
+  <h2 id="chkt" tabindex="-1" style="outline:0"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>이번 달 잔액 업데이트</h2>
   <p class="mu" id="chkh" style="margin:0 0 12px">바뀐 금액만 고쳐 주세요. 그대로면 손대지 않아도 돼요.<br>예·적금은 앱이 날짜에 맞춰 자동으로 계산해요.</p>
   <div id="chkl"></div>
   <div class="row" style="margin-top:14px"><button type="button" class="btn p" id="chkok">저장</button><button type="button" class="btn" id="chkno">닫기</button></div>
@@ -395,11 +474,11 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
   <div class="cmp" id="cmp"></div>
 </div>
 <div class="c">
-  <h2><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 13.5C7.5 13.5 5 11 5 7c4.5 0 7 2.5 7 6.5z"/><path d="M12 11c0-4 2.5-6.5 7-6.5 0 4-2.5 6.5-7 6.5z"/></svg>이자로 번 돈</h2>
+  <h2 class="earnh"><span id="earnt">지금까지 번 돈</span></h2>
   <!-- 세금 설정: 앱 전체 금액에 영향을 주는 설정이라 이자·세금을 다루는 이 탭에 둬요 -->
   <div id="earn"></div>
-  <div class="taxs"><div class="mu taxnow" id="taxnow"></div><button type="button" class="tlk" data-tip="이자소득, 왜"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>이자소득, 왜 꼭 확인해야 할까?</button></div>
-  <h3 class="ifh">앞으로 받을 이자 <span>만기되는 해 기준</span></h3><div id="ibox"></div>
+  <div class="taxs"><button type="button" class="tlk" data-tip="이자소득, 왜"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>이자소득, 왜 꼭 확인해야 할까?</button></div>
+  <h3 class="ifh">앞으로 받을 이자</h3><div class="mu taxnow" id="taxnow"></div><div id="ibox"></div>
   <p class="mu" style="margin-bottom:0">예·적금 이자를 만기된 해의 소득으로 단순 계산한 참고용이에요(주식 배당 제외). 정확한 세금은 국세청이나 세무 전문가에게 확인하세요.</p>
 </div>
 <div class="c sbc">
@@ -426,11 +505,11 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
     <div class="f"><label for="pre" id="lpre">상품 (선택)</label><select id="pre"></select><div class="mu" id="preh" style="margin-top:4px;display:none">조건을 미리 채웠어요 (참고용, 다르면 고쳐 주세요)</div></div>
   </div>
   <div class="row">
-    <div class="f"><label for="name">이름 <span class="opt">(선택)</span></label><input id="name" placeholder="예: 정기예금, 비상금 적금"></div>
+    <div class="f"><label for="name">이름 <span class="opt">(선택)</span></label><input id="name" maxlength="40" placeholder="예: 정기예금, 비상금 적금"></div>
   </div>
   <div class="row">
     <div class="f"><label for="bank">은행·증권사 <span class="opt">(선택)</span></label><select id="bank"><option value="">선택 안 함</option><optgroup label="은행"><option>KB국민은행</option><option>신한은행</option><option>우리은행</option><option>하나은행</option><option>NH농협은행</option><option>IBK기업은행</option><option>SC제일은행</option><option>카카오뱅크</option><option>토스뱅크</option><option>케이뱅크</option><option>우체국</option><option>새마을금고</option><option>수협은행</option><option>iM뱅크(대구)</option><option>부산은행</option><option>광주은행</option><option>전북은행</option><option>제주은행</option></optgroup><optgroup label="증권사"><option>키움증권</option><option>미래에셋증권</option><option>삼성증권</option><option>NH투자증권</option><option>KB증권</option><option>한국투자증권</option><option>신한투자증권</option><option>토스증권</option><option>카카오페이증권</option></optgroup><option value="__o">직접 입력</option></select></div>
-    <div class="f" id="gbo" style="display:none"><label for="bank2">금융사 이름</label><input id="bank2" placeholder="직접 입력"></div>
+    <div class="f" id="gbo" style="display:none"><label for="bank2">금융사 이름</label><input id="bank2" maxlength="20" placeholder="직접 입력"></div>
   </div>
   <div class="row">
     <div class="f"><label for="amt" id="la">금액(원)</label><input id="amt" class="mon" inputmode="numeric" autocomplete="off" placeholder="예: 500만, 1억"><div class="mu" id="hcap" style="margin-top:4px;display:none"></div></div>
@@ -455,23 +534,22 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
   <div class="row" id="gpen"><div class="f"><label for="pkind">계좌 종류</label><select id="pkind"><option value="isa">ISA</option><option value="pension">연금저축</option><option value="irp">IRP</option></select></div>
     <div class="f"><label for="pstart">가입일</label><input id="pstart" type="date" min="2000-01-01" max="2100-12-31"><div class="mu" style="margin-top:4px">모르면 비워두세요</div></div></div>
   <div class="row" id="gpent"><button type="button" class="tlk" data-tip="ISA·연금저축"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>ISA·연금저축, 왜 다들 하라는 걸까?</button></div>
-  <div class="row" id="gprod"><div class="f"><label for="prod">투자 상품 (종목·펀드명, 쉼표로 여러 개)</label><input id="prod" list="prodl" autocomplete="off" placeholder="예: 삼성전자, S&amp;P500 ETF"><datalist id="prodl"><option value="국내 주식"><option value="해외 주식"><option value="S&amp;P500 ETF"><option value="나스닥100 ETF"><option value="국내 ETF"><option value="채권형 펀드"><option value="TDF 펀드"><option value="연금저축펀드"><option value="IRP"><option value="금(ETF)"></datalist></div></div>
+  <div class="row" id="gprod"><div class="f"><label for="prod">투자 상품 (종목·펀드명, 쉼표로 여러 개)</label><input id="prod" maxlength="40" list="prodl" autocomplete="off" placeholder="예: 삼성전자, S&amp;P500 ETF"><datalist id="prodl"><option value="국내 주식"><option value="해외 주식"><option value="S&amp;P500 ETF"><option value="나스닥100 ETF"><option value="국내 ETF"><option value="채권형 펀드"><option value="TDF 펀드"><option value="연금저축펀드"><option value="IRP"><option value="금(ETF)"></datalist></div></div>
   <div class="row" id="ga"><div class="f"><label for="freqi">추가 투자 주기</label><select id="freqi"><option value="d">매일</option><option value="w">매주</option><option value="m" selected>매월</option><option value="y">매년</option></select></div><div class="f"><label for="add">매월 추가 투자금(원, 없으면 비워두세요)</label><input id="add" class="mon" inputmode="numeric" autocomplete="off" placeholder="예: 30만"></div></div>
   <div class="row"><button class="btn p" id="save">추가하기</button><button class="btn" id="cancel">취소</button></div>
-  <p class="mu" style="margin-bottom:0">입력한 내용은 이 기기의 이 브라우저에만 저장돼요. 예상 금액은 단순 계산이라 실제와 다를 수 있어요.</p>
+  <p class="mu" style="margin-bottom:0">예상 금액은 단순 계산이라 실제와 다를 수 있어요.</p>
 </div>
 <div class="c">
-  <h2><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>알아두면 좋은 재테크 꿀팁</h2>
   <div class="tcat" id="tcat"></div>
   <div id="tips"></div>
-  <p class="mu" style="margin-bottom:0">일반적인 정보를 쉽게 정리한 글이에요. 금리·세금·정책은 바뀔 수 있으니 가입 전에 금융기관이나 정부 누리집에서 꼭 확인하세요.</p>
+  <p class="mu" style="margin-bottom:0">일반적인 정보를 쉽게 정리한 글이에요.</p>
 </div>
 <!-- ===== 설정 화면(오른쪽 위 톱니바퀴): 자주 쓰지 않는 설정을 한곳에 모아요 ===== -->
 <!-- 설정 첫 화면: 항목 목록만 보여 주고, 누르면 그 항목 화면으로 들어가요 -->
-<div class="c sm0" id="setmenu"><button type="button" class="smr" data-s="s-disp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h4"/><path d="M12 17h8"/><circle cx="10" cy="17" r="2"/></svg><span class="smt">표시 설정</span><span class="smv" id="smv-disp"></span><i aria-hidden="true">›</i></button><button type="button" class="smr" data-s="s-push"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span class="smt">매달 알림</span><span class="smv" id="smv-push"></span><i aria-hidden="true">›</i></button><button type="button" class="smr" data-s="s-bk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg><span class="smt">백업·복원</span><span class="smv" id="smv-bk"></span><i aria-hidden="true">›</i></button></div>
+<div class="c sm0" id="setmenu"><button type="button" class="smr" data-s="s-disp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h4"/><path d="M12 17h8"/><circle cx="10" cy="17" r="2"/></svg><span class="smt">표시 설정</span><span class="smv" id="smv-disp"></span><i aria-hidden="true">›</i></button><button type="button" class="smr" data-s="s-push"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><span class="smt">매달 알림</span><span class="smv" id="smv-push"></span><i aria-hidden="true">›</i></button><button type="button" class="smr" data-s="s-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2"/></svg><span class="smt">앱 잠금</span><span class="smv" id="smv-lock"></span><i aria-hidden="true">›</i></button><button type="button" class="smr" data-s="s-bk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg><span class="smt">백업·복원</span><span class="smv" id="smv-bk"></span><i aria-hidden="true">›</i></button></div>
 <div class="c" id="setdisp">
   <h2><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h4"/><path d="M12 17h8"/><circle cx="10" cy="17" r="2"/></svg>표시 설정</h2>
-  <div class="taxs"><label><input type="checkbox" id="tax"> 이자에 세금(15.4%) 빼고 보기<button type="button" class="ib" aria-expanded="false" aria-controls="taxx" aria-label="설명 보기">ⓘ</button></label><div class="mu ibx" id="taxx" hidden>켜면 홈 총자산·만기 예상 금액도 세금을 뺀 금액(세후)으로 보여요</div></div>
+  <div class="taxs"><div class="taxr"><label><input type="checkbox" id="tax"> 이자에 세금(15.4%) 빼고 보기</label><button type="button" class="ib" aria-expanded="false" aria-controls="taxx" aria-label="설명 보기">ⓘ</button></div><div class="mu ibx" id="taxx" hidden>켜면 홈 총자산·만기 예상 금액도 세금을 뺀 금액(세후)으로 보여요</div></div>
 </div>
 <!-- 매달 알림: 앱이 꺼져 있어도 고른 날 아침 9시에 잔액 업데이트 알림을 보내요. 서버에는 알림 주소와 날짜만 저장돼요 -->
 <div class="c">
@@ -479,21 +557,20 @@ input.hidv:not(:focus){color:transparent;background:var(--nw) linear-gradient(va
   <div id="pushbox"><div class="mu">알림 설정을 확인하는 중이에요…</div></div>
   <div class="mu" id="pushmsg" role="status" style="margin-top:8px"></div>
 </div><div class="c">
+  <h2>앱 잠금</h2>
+  <div id="lockbox"></div>
+</div><div class="c">
   <h2><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 19h14"/></svg>백업·복원</h2>
   <div class="mu" id="bkinfo"></div>
   <div class="row" style="margin-top:10px"><button class="btn p" id="bkout">백업 파일 저장</button><button class="btn" id="bkin">백업 파일 불러오기</button></div>
+  <p class="mu" style="margin:10px 0 0">금융 정보가 담긴 파일이니 다른 사람과 공유하지 마세요.</p>
   <input type="file" id="bkfile" accept=".json,application/json" style="display:none">
   <div class="mu" id="bkmsg" role="status" style="margin-top:8px"></div>
   <button class="btn" id="bkundo" style="display:none;width:100%;margin-top:8px">불러오기 전 상태로 되돌리기</button>
   <!-- 모든 자산 삭제는 되돌리기 어려운 일이라 백업 바로 옆, 맨 아래에 위험 버튼 모양으로 둬요 -->
   <div class="dzz"><button type="button" class="dzl" id="clr">자산 전체 지우기</button><button class="btn" id="undo" style="display:none">방금 지운 자산 되돌리기</button></div>
-  <p class="mu" style="margin-bottom:0">금융 정보가 담긴 파일이니 다른 사람과 공유하지 마세요.</p>
 </div>
-<div class="c">
-  <h2><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>재테크 꿀팁</h2>
-  <p class="mu" style="margin:-4px 0 10px">처음이라면 알아 두면 좋은 이야기를 쉽게 정리했어요.</p>
-  <div class="tipl" id="tiplist"></div>
-</div><!-- 앱 정보: 설정 목록 맨 아래에 작은 글씨로 -->
+<!-- 앱 정보: 설정 목록 맨 아래에 작은 글씨로 -->
 <div class="c cpyc">
   <p class="cpy">시드로그 <span id="appv"></span> · 차곡차곡, 나만 보는 자산 관리<br>© 2026 시드로그 · 무단 복제·배포는 삼가 주세요<br>글꼴 Pretendard (SIL OFL 1.1)</p>
 </div></div>
@@ -505,12 +582,17 @@ var CL=Object.assign({mat:['만기 받은 돈','var(--c-mat)']},TY);
 // ISA·연금 계좌 종류: 이름, 연 세액공제 대상 납입 한도(원, 0이면 세액공제 없음)
 var PK={isa:['ISA',0],pension:['연금저축',6e6],irp:['IRP',9e6]};
 var S={assets:[],tax:true,yrs:10,goal:null},edit=null;
-try{var x=localStorage.getItem('assets-v1');if(x)S=Object.assign(S,JSON.parse(x))}catch(e){}
+// 기록을 읽지 못하면 빈 화면으로 덮어쓰기 전에 원본을 따로 보관해요
+var LOADBAD=false,x=null;
+try{x=localStorage.getItem('assets-v1');if(x){var x1=JSON.parse(x);if(!x1||!Array.isArray(x1.assets))throw 0;S=Object.assign(S,x1)}}catch(e){if(x){LOADBAD=true;try{localStorage.setItem('assets-v1-broken',x)}catch(e2){}}}
 // 자산 목록은 앱을 열 때마다 모두 접힌 상태로 시작해요(펼친 상태는 쓰는 동안만 기억해요)
 S.gopen={};
 function migrate(){S.assets.forEach(function(a){if(a.type==='sub'){a.type='sav';a.start=new Date().toISOString().slice(0,10);a.term=0;a.amt=a.add||a.amt;a.add=0}})}
 migrate();
-function save(){try{localStorage.setItem('assets-v1',JSON.stringify(S))}catch(e){}}
+var SVBAD=0;
+function save(){try{localStorage.setItem('assets-v1',JSON.stringify(S));SVBAD=0;return true}catch(e){
+ // 저장 공간이 꽉 찼거나 막혀 있으면 조용히 넘어가지 않고 알려 줘요(1분에 한 번)
+ if(Date.now()-SVBAD>6e4){SVBAD=Date.now();setTimeout(function(){toast('이 기기에 저장하지 못했어요. 저장 공간을 확인하고, 설정에서 백업 파일을 저장해 두세요')},60)}return false}}
 // 처음 몇 번만 보이는 안내: 앱을 연 횟수(안내마다 한 번씩 셈)가 3번 이하일 때만 보여요
 var SEEN={};function seen(k){S.seen=S.seen||{};if(!SEEN[k]){SEEN[k]=1;S.seen[k]=(S.seen[k]||0)+1;save()}return S.seen[k]<=3}
 // ⓘ 버튼: 연결된 설명(aria-controls)을 펼치고 접어요
@@ -519,8 +601,10 @@ function $(i){return document.getElementById(i)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function cm(n){return Math.round(n).toLocaleString('ko-KR')}
 // 금액 가리기: 점 대신 글자 크기에 맞춘 둥근 막대로 깔끔하게 가려요
-function krw(n){if(S.hide)return'<i class="msk" role="img" aria-label="금액 숨김"></i>';n=Math.round(n);var a=Math.abs(n),s=n<0?'-':'';if(a>=1e8){var m=Math.round(a%1e8/1e4);return s+Math.floor(a/1e8)+'억'+(m?' '+cm(m)+'만':'')+'원'}
- if(a>=1e4)return s+cm(a/1e4)+'만원';return s+cm(a)+'원'}
+function krw(n){if(S.hide)return'<i class="msk" role="img" aria-label="금액 숨김"></i>';n=Math.round(n);var a=Math.abs(n),s=n<0?'-':'';
+ // 만원 단위로 먼저 반올림한 뒤 억·만으로 나눠요('1억 10,000만원'처럼 되지 않게)
+ if(a>=1e4){var w=Math.round(a/1e4),e=Math.floor(w/1e4),m=w%1e4;return s+(e?cm(e)+'억'+(m?' '+cm(m)+'만':''):cm(w)+'만')+'원'}
+ return s+cm(a)+'원'}
 function shortK(n){if(S.hide)return'';return n>=1e8?(n/1e8).toFixed(1).replace('.0','')+'억':Math.round(n/1e4)+'만'}
 function mb(a,b){return(b.getFullYear()-a.getFullYear())*12+(b.getMonth()-a.getMonth())+(b.getDate()-a.getDate())/30}
 function addM(d,n){var x=new Date(d);x.setMonth(x.getMonth()+n);return x}
@@ -541,7 +625,7 @@ function typeAt(a,d){var m=matD(a);return(m&&m<=d)?'mat':a.type}
 function total(d,type){return S.assets.reduce(function(s,a){return s+((!a.done&&(!type||typeAt(a,d)===type))?val(a,d):0)},0)}
 // ISA·연금 자산의 설명 줄: ISA는 의무 가입 3년 날짜, 연금저축·IRP는 연말정산 세액공제 예상(참고용)
 function penInfo(a,T){var k=PK[a.pk]?a.pk:'isa',s=(a.prod?'투자 상품 · <b>'+esc(a.prod)+'</b><br>':'')+'연 '+(+a.rate||0)+'% 가정'+(a.add?' · '+fqTxt(a,a.add,a.addPer)+' 납입':'')+'<br>'+S.yrs+'년 뒤 예상 <b>'+krw(val(a,addM(T,S.yrs*12)))+'</b>';
- if(k==='isa'&&a.ps){var e=addM(new Date(a.ps),36),dd=Math.ceil((e-T)/864e5);s+='<br>의무 가입 3년 · '+fmtD(e)+(dd>0?'까지 <span class="nw">('+dd.toLocaleString('ko-KR')+'일 남음)</span>':' 지남 (해지·연금 전환 가능)')}
+ if(k==='isa'&&a.ps){var e=addM(new Date(a.ps),36),dd=Math.ceil((e-T)/864e5);s+='<br>의무 가입 3년 · '+fmtY(e)+(dd>0?'까지 <span class="nw">('+dd.toLocaleString('ko-KR')+'일 남음)</span>':' 지남 (해지·연금 전환 가능)')}
  if(PK[k][1]&&a.add>0){var y=Math.min(a.add*12,PK[k][1]);s+='<br>연 납입 약 '+krw(a.add*12)+' → 세액공제 약 <b>'+krw(y*0.132)+'~'+krw(y*0.165)+'</b> (소득에 따라 달라요, 참고용)'}
  return s}
 // ── 지난달보다 얼마 늘었나: 달마다 총자산을 이 기기에 기록해 두고(S.hist), 지난 기록과 비교해요
@@ -578,28 +662,34 @@ function checkMs(){if(!S.ms){msMark();return}if($('mspop')||$('mpop')||$('pmodal
  o.innerHTML=confetti()+'<div class="cb" style="width:100%;max-width:340px"><div class="ce">'+x.e+'</div><b style="font-size:1.125rem">'+x.t+'</b><div class="mu" style="margin-top:8px">'+P.e+' '+x.m+'</div><button type="button" class="btn p" style="margin-top:16px;width:100%">고마워요</button></div>';
  o.onclick=function(e){if(e.target===o||e.target.tagName==='BUTTON'){o.remove();setTimeout(checkMs,300)}};document.body.appendChild(o);o.querySelector('button').focus()}
 function krwRaw(n){var h=S.hide;S.hide=false;var r=krw(n);S.hide=h;return r}
-function fmtD(d){return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')}
+// 화면에 보이는 날짜는 모두 '2040년 2월 29일'. fmtS는 백업 날짜를 저장할 때만 쓰는 예전 형식(이미 저장된 값과 맞추려고 남겨요)
+function fmtD(d){return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일'}
+// 내 자산 화면용 짧은 날짜: '25년 6월 10일'
+function fmtY(d){return fmtD(d).slice(2)}
+function fmtS(d){return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')}
+function dotK(s){var m=/^(\d{4})\.(\d{1,2})\.(\d{1,2})$/.exec(s||'');return m?m[1]+'년 '+(+m[2])+'월 '+(+m[3])+'일':s}
 var AX={};
 function render(){calcE();
  var T=new Date(),n0=total(T);
  $('now').innerHTML=krw(n0);renderMom(n0);eyeBtn();
- $('tax').checked=!!S.tax;$('taxnow').innerHTML='금액은 <b>'+(S.tax?'세금 뗀 금액(세후)':'세금 떼기 전 금액(세전)')+'</b> 기준이에요 · <button type="button" class="lk" data-go="setdisp">설정에서 바꾸기</button>';$('gamt').classList.toggle('hidv',!!S.hide);$('nowb').textContent=S.assets.some(function(a){return a.type==='dep'||a.type==='sav'})?'· 이자 '+txL():'';renderPets();renderGoal();gview();renderChart();renderYears();renderSave();renderInt();renderDone();bkInfo();renderComp(true);
+ $('tax').checked=!!S.tax;$('taxnow').innerHTML='<b>'+(S.tax?'세금 뗀 금액(세후)':'세금 떼기 전 금액(세전)')+'</b>이에요 · <button type="button" class="lk" data-go="setdisp">설정에서 바꾸기</button>';hidM();$('nowb').textContent=S.assets.some(function(a){return a.type==='dep'||a.type==='sav'})?'· 이자 '+txL():'';renderPets();renderGoal();gview();renderChart();renderYears();renderSave();renderInt();renderDone();bkInfo();renderComp(true);
  setTimeout(checkMs,0);
  // list
  // 내 자산 목록: 종류별로 접고 펼칠 수 있어요. 기본은 모두 접혀 있고, 이번에 펼친 종류만 펼쳐 둬요
  var lastT='';S.gopen=S.gopen||{};var dOpen=false;$('list').innerHTML=act().length?act().map(function(a){var op=S.gopen[a.type]===undefined?dOpen:!!S.gopen[a.type],gh='';
   if(a.type!==lastT){var L=act().filter(function(x){return x.type===a.type}),sm=L.reduce(function(s,x){return s+val(x,T)},0);
    // 그룹 합계와 각 줄 금액은 모두 홈 총자산과 같은 기준(오늘까지 붙은 이자 포함)이에요. 예금은 원금을 아래에 작게 보여 줘요
-   gh='<button type="button" class="gh" data-gt="'+a.type+'" aria-expanded="'+op+'"><span class="cdot" style="background:'+TY[a.type][1]+'"></span><span class="ghn">'+TY[a.type][0]+' <small>'+L.length+'건</small></span>'+(a.type==='dep'?'<small class="ghx'+(L.length<2?' g1':'')+'">이자 포함</small>':'')+'<b'+(L.length<2?' class="g1"':'')+'>'+krw(sm)+'</b><i>'+(op?'▲':'▼')+'</i></button>'}
+   gh='<button type="button" class="gh" data-gt="'+a.type+'" aria-expanded="'+op+'"><span class="cdot" style="background:'+TY[a.type][1]+'"></span><span class="ghn">'+TY[a.type][0]+' <small>'+L.length+'건</small></span>'+(a.type==='dep'?'<small class="ghx'+(L.length<2?' g1':'')+'">이자 포함</small>':'')+'<b'+(L.length<2?' class="g1"':'')+'>'+krw(sm)+'</b><i></i></button>'}
   lastT=a.type;return gh+(function(){
   var info='';
-  if(a.type==='dep'||a.type==='sav'){var e=addM(new Date(a.start),a.term||0),dd=Math.ceil((e-T)/864e5);if(a.type==='sav'&&!a.term){var el=mb(new Date(a.start),T),pd=el<0?0:Math.floor(el)+1;info=fmtD(new Date(a.start))+' 시작 · 기간 없음(계속 납입)<br>지금까지 납입 '+krw(a.amt*pd)+' · '+S.yrs+'년 뒤 예상 <b>'+krw(val(a,addM(T,S.yrs*12)))+'</b>'}else
-   info='<span class="nw">'+fmtD(new Date(a.start))+' → '+fmtD(e)+'</span><div class="matx"><span>만기 시 예상</span><b>'+krw(val(a,e))+'</b><em>'+txL()+' 이자 +'+krw(val(a,e)-(a.type==='sav'?a.amt*a.term+(a.amt*a.term*(a.gp||0)/100+(a.gf||0)*a.term):a.amt))+'</em></div>'+(a.type==='sav'?'<div class="mu">납입 원금 '+krw(a.amt*a.term)+(a.gp||a.gf?' + 정부 지원 '+krw(a.amt*a.term*(a.gp||0)/100+(a.gf||0)*a.term):'')+'</div>':'')}
+  if(a.type==='dep'||a.type==='sav'){var e=addM(new Date(a.start),a.term||0),dd=Math.ceil((e-T)/864e5);if(a.type==='sav'&&!a.term){var el=mb(new Date(a.start),T),pd=el<0?0:Math.floor(el)+1;info=fmtY(new Date(a.start))+' 시작 · 기간 없음(계속 납입)<br>지금까지 납입 '+krw(a.amt*pd)+' · '+S.yrs+'년 뒤 예상 <b>'+krw(val(a,addM(T,S.yrs*12)))+'</b>'}else
+   info='<span class="nw">'+fmtY(new Date(a.start))+' →</span> <span class="nw">'+fmtY(e)+'</span><div class="matx"><span>만기 시 예상</span><b>'+krw(val(a,e))+'</b><em>'+txL()+' 이자 +'+krw(val(a,e)-(a.type==='sav'?a.amt*a.term+(a.amt*a.term*(a.gp||0)/100+(a.gf||0)*a.term):a.amt))+'</em></div>'+(a.type==='sav'?'<div class="mu">납입 원금 '+krw(a.amt*a.term)+(a.gp||a.gf?' + 정부 지원 '+krw(a.amt*a.term*(a.gp||0)/100+(a.gf||0)*a.term):'')+'</div>':'')}
   else if(a.type==='inv'||a.type==='sub')info=(a.prod?'투자 상품 · <b>'+esc(a.prod)+'</b><br>':'')+'연 '+(+a.rate||0)+'% 가정'+(a.add?' · '+fqTxt(a,a.add,a.addPer)+' 추가':'')+'<br>'+S.yrs+'년 뒤 예상 <b>'+krw(val(a,addM(T,S.yrs*12)))+'</b>';
   else if(a.type==='pen')info=penInfo(a,T);
   else if(a.type==='cash'&&a.add)info=fqTxt(a,a.add,a.addPer)+'씩 모으는 중<br>'+S.yrs+'년 뒤 예상 <b>'+krw(val(a,addM(T,S.yrs*12)))+'</b>';
+  if(a.type==='inv'||a.type==='pen'||a.type==='cash')info+=(info?'<br>':'')+(a.upd?'<span class="nw">마지막 업데이트 '+fmtY(new Date(a.upd))+'</span>':'아직 잔액을 업데이트한 적이 없어요');
   var cur=krw(val(a,T)),cur2=a.type==='dep'?'<div class="mu cur2">원금 '+krw(a.amt)+' · 오늘까지 이자 포함</div>':'';
-  var xo=!!AX[a.id],nm=esc(a.name||TY[a.type][0]);return'<div class="as'+(xo?' xo':'')+'" data-g="'+a.type+'" data-id="'+a.id+'"'+(op?'':' hidden')+'><span class="dot" style="background:'+TY[a.type][1]+'"></span><div class="m"><button type="button" class="ax" aria-expanded="'+xo+'"><b>'+nm+'</b>'+(function(){var p=[];if(a.bank)p.push(esc(a.bank));if(a.type==='pen'&&PK[a.pk]&&PK[a.pk][0]!==a.name)p.push(PK[a.pk][0]);if(a.type==='dep')p.push('연 '+a.rate+'%');if(a.type==='sav')p.push('연 '+a.rate+'%',fqTxt(a,a.amt,a.per));if((a.type==='dep'||a.type==='sav')&&a.term){var dd2=Math.ceil((addM(new Date(a.start),a.term)-T)/864e5);p.push(dd2>0?'만기 D-'+dd2.toLocaleString('ko-KR'):'만기됨')}return p.length?'<span class="tag2">'+p.map(function(x){return'<span class="nw">'+x+'</span>'}).join(' · ')+'</span>':''})()+'</button><div class="adt"'+(xo?'':' hidden')+'><div class="mu">'+info+'</div>'+cur2+'<div class="acts"><button class="sm" data-e="'+a.id+'" aria-label="'+esc(a.name||TY[a.type][0])+' 수정">수정</button><button class="sm" data-d="'+a.id+'" aria-label="'+esc(a.name||TY[a.type][0])+' 삭제">삭제</button></div></div></div><div class="asv"><b>'+cur+'</b><span class="axc" aria-hidden="true"></span></div></div>'})()}).join(''):'<div class="emp">아직 등록된 자산이 없어요. 아래에서 추가해 보세요.</div>';
+  var xo=!!AX[a.id],nm=esc(a.name||TY[a.type][0]);return'<div class="as'+(xo?' xo':'')+'" data-g="'+a.type+'" data-id="'+a.id+'"'+(op?'':' hidden')+'><span class="dot" style="background:'+TY[a.type][1]+'"></span><div class="m"><button type="button" class="ax" aria-expanded="'+xo+'"><b>'+nm+'</b>'+(function(){var p=[];if(a.bank)p.push(esc(a.bank));if(a.type==='pen'&&PK[a.pk]&&PK[a.pk][0]!==a.name)p.push(PK[a.pk][0]);if(a.type==='dep')p.push('연 '+a.rate+'%');if(a.type==='sav')p.push('연 '+a.rate+'%',fqTxt(a,a.amt,a.per));if((a.type==='dep'||a.type==='sav')&&a.term){var dd2=Math.ceil((addM(new Date(a.start),a.term)-T)/864e5);p.push(dd2>0?'만기 D-'+dd2.toLocaleString('ko-KR'):'만기됨')}return p.length?'<span class="tag2">'+p.map(function(x){return'<span class="nw">'+x+'</span>'}).join(' · ')+'</span>':''})()+'</button><div class="adt"'+(xo?'':' hidden')+'><div class="mu">'+info+'</div>'+cur2+'<div class="acts"><button class="sm" data-e="'+a.id+'" aria-label="'+esc(a.name||TY[a.type][0])+' 수정">수정</button><button class="sm" data-d="'+a.id+'" aria-label="'+esc(a.name||TY[a.type][0])+' 삭제">삭제</button></div></div></div><div class="asv"><b>'+cur+'</b><span class="axc" aria-hidden="true"></span></div></div>'})()}).join(''):'<div class="emp">아직 등록된 자산이 없어요. 위의 "자산 추가"를 눌러 시작해 보세요.</div>';
 }
 function intr(a){var r=(a.rate||0)/100;return a.type==='dep'?a.amt*r*a.term/12:a.amt*r/12*a.term*(a.term+1)/2}
 function renderIntOld(){
@@ -622,31 +712,36 @@ function earnSum(){var h=S.tax;S.tax=true;var o={got:0,n:0,yr:0,yn:0,nx:null,any
   if(y===y0){o.yr+=v;o.yn++}else if(y>y0){if(!o.nx||y<o.nx.y)o.nx={y:y,i:v};else if(y===o.nx.y)o.nx.i+=v}});
  S.tax=h;return o}
 function renderEarn(){var el=$('earn'),o=earnSum();
- el.innerHTML='<div class="earn"><div class="eg eg1"><div><span>지금까지 받은 이자</span>'+(o.got>0?'<b class="gain">'+(S.hide?'':'+')+krw(o.got)+'</b>':'<b class="ez">아직 없어요</b>')+(o.n?'<small>만기 끝난 예·적금 '+o.n+'건 · 세후</small>':'')+'</div></div>'+(o.got>0?'<p>내 돈이 열심히 일해서 벌어 왔어요 🌱</p>':'')+'</div>'}
+ // 받은 이자가 있으면 제목이 곧 칭찬 문구, 아직 없으면 담백한 제목
+ $('earnt').textContent=o.got>0?'내 돈이 열심히 일해서 벌어왔어요 🌱':'지금까지 번 돈';
+ el.innerHTML='<div class="earn"><div class="eg eg1"><div>'+(o.got>0?'<b class="gain">'+krw(o.got)+'</b>':'<b class="ez">아직 없어요</b>')+(o.n?'<small>만기된 예·적금 '+o.n+'건에서 받은 이자'+(S.tax?'':' · 세후')+'</small>':'')+'</div></div>'+'</div>'}
 function renderInt(){renderEarn();
  var T=new Date(),y0=T.getFullYear(),by={};
- S.assets.forEach(function(a){if(a.type!=='dep'&&a.type!=='sav')return;var e=addM(new Date(a.start),a.term);if(e.getFullYear()<y0)return;if(a.type==='sav'&&!a.term)return;var y=e.getFullYear(),i=intr(a),sh=a.notax?1:a.low?(ES[a.id]||0):0,o=by[y]=by[y]||{i:0,t:0,g:0,l:[]};o.i+=i;o.t+=i*taxR(a);o.g+=i*(1-sh);o.l.push({n:a.name||TY[a.type][0],b:a.bank,i:i,e:e,tr:Math.round(taxR(a)*1000)/10,low:a.low})});
- var ys=Object.keys(by).sort();
+ S.assets.forEach(function(a){if(a.type!=='dep'&&a.type!=='sav')return;var e=addM(new Date(a.start),a.term);if(e.getFullYear()<y0)return;if(a.type==='sav'&&!a.term)return;var y=e.getFullYear(),i=intr(a),sh=a.notax?1:a.low?(ES[a.id]||0):0,o=by[y]=by[y]||{i:0,t:0,g:0,r:0,l:[]};o.g+=i*(1-sh);
+  // 이미 받은 이자는 위 카드에 있으니 여기서는 빼요. 종합과세 기준은 그해 이자를 모두 합쳐야 해서 o.g에는 넣어요
+  if(a.done){o.r++;return}o.i+=i;o.t+=i*taxR(a);o.l.push({n:a.name||TY[a.type][0],b:a.bank,i:i,e:e,tr:Math.round(taxR(a)*1000)/10,low:a.low})});
+ var ys=Object.keys(by).filter(function(y){return by[y].l.length||by[y].g>=1e7}).sort(),rc=S.assets.some(function(a){return a.done});
  $('ibox').innerHTML=ys.length?ys.map(function(y){var o=by[y],i=o.i;
-  var v=S.tax?i-o.t:i,nm=o.l.length>1?o.l.length+'건':esc(o.l[0].n);
-  return'<div class="iy"><details><summary><span class="iyl"><b>'+y+'년</b><span>'+nm+'</span></span><span class="iyv">'+krw(v)+'</span></summary>'+
+  var v=S.tax?i-o.t:i,nm=o.l.length>1?o.l.length+'건':o.l.length?esc(o.l[0].n):'';
+  return'<div class="iy">'+(!o.l.length?'<div class="iyd"><b>'+y+'년</b> <span>모두 받았어요</span></div>':'<details><summary><span class="iyl"><b>'+y+'년</b><span>'+nm+'</span></span><span class="iyv">'+krw(v)+'</span></summary>'+
   '<div class="iyx">'+(!S.tax?'세금을 떼기 전 금액이에요':o.t<1?'비과세라 세금 없이 그대로 들어와요':'세금 '+krw(o.t)+'을 떼고 들어와요 · 세전 '+krw(i))+'</div>'+
-  o.l.map(function(x){return'<div class="irow"><div class="irn"><b>'+esc(x.n)+'</b><span>'+(x.b?esc(x.b)+' · ':'')+'<span class="nw">'+fmtD(x.e)+' 만기</span></span></div><div class="irv"><b>'+krw(x.tr?x.i*(1-x.tr/100):x.i)+'</b><span>'+(!S.tax?'세전':x.tr?'세율 '+x.tr+'%'+(x.low?'(조합)':''):'비과세')+'</span></div></div>'}).join('')+'</details>'+
+  o.l.map(function(x){return'<div class="irow"><div class="irn"><b>'+esc(x.n)+'</b><span>'+(x.b?esc(x.b)+' · ':'')+'<span class="nw">'+fmtD(x.e)+' 만기</span></span></div><div class="irv"><b>'+krw(x.tr?x.i*(1-x.tr/100):x.i)+'</b><span>'+(!S.tax?'세전':x.tr?'세율 '+x.tr+'%'+(x.low?'(조합)':''):'비과세')+'</span></div></div>'}).join('')+'</details>')+
   // 종합과세 막대는 기준(연 2천만원)의 50%를 넘을 때만, 접어도 보이게 줄 아래에 둬요
-  (o.g>=1e7?'<div class="bar lim'+(o.g>=2e7?' lx':o.g>=1.6e7?' lw':'')+'" title="종합과세 기준(2천만원)까지"><i style="width:'+Math.min(100,o.g/2e5)+'%"></i></div><div class="icap">종합과세 기준(연 2천만원)에 들어가는 이자 '+krw(o.g)+' · 기준의 '+pctTxt(o.g,2e7)+(o.g>2e7?' <span class="bad">· 기준 초과</span>':'')+'</div>':'')+
-  '</div>'}).join(''):'<div class="emp">만기가 있는 예·적금을 추가하면 언제 얼마의 이자를 받는지 여기에 나와요.</div>'}
+  (o.g>=1e7?'<div class="bar lim'+(o.g>=2e7?' lx':o.g>=1.6e7?' lw':'')+'" title="종합과세 기준(2천만원)까지"><i style="width:'+Math.min(100,o.g/2e5)+'%"></i></div><div class="icap">종합과세 기준(연 2천만원)에 들어가는 이자 '+krw(o.g)+(o.r?'(이미 받은 이자 포함)':'')+' · <span style="white-space:nowrap">기준의 '+pctTxt(o.g,2e7)+'</span>'+(o.g>2e7?' <span class="bad">· 기준 초과</span>':'')+'</div>':'')+
+  '</div>'}).join(''):'<div class="emp">'+(rc?'지금은 앞으로 받을 이자가 없어요. 만기가 있는 예·적금을 추가하면 여기에 나와요.':'만기가 있는 예·적금을 추가하면 언제 얼마의 이자를 받는지 여기에 나와요.')+'</div>'}
 function act(){var od={dep:0,sav:1,inv:2,pen:3,cash:4};function en(a){return((a.type==='dep'||a.type==='sav')&&a.term>0)?addM(new Date(a.start),a.term).getTime():Infinity}
  return S.assets.filter(function(a){return !a.done}).sort(function(a,b){var x=en(a),y=en(b);return (od[a.type]-od[b.type])||(x===y?a.id-b.id:x<y?-1:1)})}
 function fin(a){var s=new Date(a.start),dn=new Date(a.doneAt||new Date()),m=a.term?addM(s,a.term):dn,end=m<dn?m:dn,got=val(a,end),el=mb(s,end),pr=a.type==='dep'?a.amt:a.amt*(a.term&&el>=a.term-0.01?a.term:(el<0?0:Math.floor(el)+1));var gv=(a.type==='sav'&&a.term&&el>=a.term-0.01)?pr*(a.gp||0)/100+(a.gf||0)*(pr/a.amt):0;return{end:end,got:got,i:got-pr-gv,g:gv}}
 function renderDone(){
  var L=S.assets.filter(function(a){return a.done});
  if(!L.length){$('dbox').innerHTML='<div class="emp">만기가 되면 자산이 자동으로 여기에 모여요. 첫 만기를 기다리고 있어요 🌱</div>';return}
- var tot=0,ti=0,h=L.map(function(a){var f=fin(a);tot+=f.got;ti+=f.i;
-  return'<div class="as"><span class="dot" style="background:'+CL.mat[1]+'"></span><div class="m"><b>'+esc(a.name||TY[a.type][0])+'</b><span class="tag">'+(a.bank?esc(a.bank)+' · ':'')+(a.type==='pen'&&PK[a.pk]?PK[a.pk][0]:TY[a.type][0])+'</span><div class="mu">'+fmtD(new Date(a.start))+' → '+fmtD(f.end)+(fmtD(new Date(a.doneAt))===fmtD(f.end)?'':' · '+fmtD(new Date(a.doneAt))+' 완료')+'</div></div><div style="text-align:right"><b>'+krw(f.got)+'</b><div class="mu">'+txL()+' 이자 <span class="gain">+'+krw(f.i)+'</span></div>'+(f.g?'<div class="mu">정부 지원금 <span class="gain">+'+krw(f.g)+'</span></div>':'')+'<div>'+(a.auto?'':'<button class="sm" data-u="'+a.id+'">되돌리기</button>')+'<button class="sm" data-x="'+a.id+'">삭제</button></div></div></div>'}).join('');
- $('dbox').innerHTML=(L.length>1?'<div class="mu">지금까지 완료 '+L.length+'건 · 받은 금액 <b>'+krw(tot)+'</b> · '+txL()+' 이자 <span class="gain">+'+krw(ti)+'</span></div>':'')+h}
-var MSG=['만기 축하해요! 꾸준히 모은 당신, 정말 고생했어요','고양이도 박수 짝짝! 끝까지 버틴낸 당신이 최고예요','해냈다! 부자 레벨이 한 칸 올랐어요','작은 씨앗이 열매가 됐어요. 고생 많았어요, 축하해요!','통장아 수고했어! 이제 다음 목표로 가볼까요?'],EM=['🎉','🐱','💰','🌱','🥳'],CF=['🎉','✨','🪙','🎊','💖'];
+ // 끝난 자산이라 이름·끝난 날·받은 금액만 보여 주고, 나머지는 눌렀을 때만 펼쳐요(자산 목록과 같은 방식)
+ var tot=0,h=L.map(function(a){var f=fin(a),xo=!!AX[a.id],nm=esc(a.name||TY[a.type][0]),de=fmtY(new Date(a.doneAt));tot+=f.got;
+  return'<div class="as'+(xo?' xo':'')+'" data-id="'+a.id+'"><span class="dot" style="background:'+CL.mat[1]+'"></span><div class="m"><button type="button" class="ax" aria-expanded="'+xo+'"><b>'+nm+'</b><span class="tag2">'+de+' 완료</span></button><div class="adt"'+(xo?'':' hidden')+'><div class="mu">'+(a.bank?esc(a.bank)+' · ':'')+(a.type==='pen'&&PK[a.pk]?PK[a.pk][0]:TY[a.type][0])+'<br><span class="nw">'+fmtY(new Date(a.start))+' →</span> <span class="nw">'+fmtY(f.end)+'</span><br>'+txL()+' 이자 <b>'+krw(f.i)+'</b>'+(f.g?'<br>정부 지원금 <b>'+krw(f.g)+'</b>':'')+'</div><div class="acts">'+(a.auto?'':'<button class="sm" data-u="'+a.id+'" aria-label="'+nm+' 되돌리기">되돌리기</button>')+'<button class="sm" data-x="'+a.id+'" aria-label="'+nm+' 삭제">삭제</button></div></div></div><div class="asv"><b>'+krw(f.got)+'</b><span class="axc" aria-hidden="true"></span></div></div>'}).join('');
+ $('dbox').innerHTML=(L.length>1?'<div class="mu" style="margin-bottom:8px">'+L.length+'건 · 모두 <b>'+krw(tot)+'</b> 받았어요</div>':'')+h}
+var MSG=['만기 축하해요! 꾸준히 모은 당신, 정말 고생했어요','고양이도 박수 짝짝! 끝까지 버텨낸 당신이 최고예요','해냈다! 부자 레벨이 한 칸 올랐어요','작은 씨앗이 열매가 됐어요. 고생 많았어요, 축하해요!','통장아 수고했어! 이제 다음 목표로 가볼까요?'],EM=['🎉','🐱','💰','🌱','🥳'],CF=['🎉','✨','🪙','🎊','💖'];
 function cele(a){var k=Math.floor(Math.random()*MSG.length),f=fin(a),o=document.createElement('div');o.className='cel';o.setAttribute('role','status');
- var cf='';for(var i=0;i<16;i++)cf+='<span class="fl" style="left:'+Math.round(Math.random()*95)+'%;animation-delay:'+(Math.random()*1.2).toFixed(2)+'s">'+CF[i%CF.length]+'</span>';
+ var cf='';for(var i=0;i<8;i++)cf+='<span class="fl" style="left:'+Math.round(Math.random()*95)+'%;animation-delay:'+(Math.random()*1.2).toFixed(2)+'s">'+CF[i%CF.length]+'</span>';
  o.innerHTML=cf+'<div class="cb"><div class="ce">'+EM[k]+'</div><b>'+MSG[k]+'</b><div class="mu" style="margin-top:8px">'+esc(a.name||TY[a.type][0])+' · 받은 금액 '+krw(f.got)+'</div><button class="btn p" style="margin-top:14px">고마워요</button></div>';
  o.onclick=function(){o.remove()};document.body.appendChild(o);setTimeout(function(){o.remove()},9000)}
 // 목표 카드: 평소엔 퍼센트·막대·현재|목표만 보이고, "자세히 보기"를 누르면 목표일·예상 자산·버튼이 펼쳐져요
@@ -657,15 +752,16 @@ function renderGoal(){
  var now=total(T),gd=new Date(g.date),pf=total(gd),pn=Math.min(1,now/g.amt),pp=Math.min(1,pf/g.amt),dd=Math.ceil((gd-T)/864e5),pc=Math.floor(now/g.amt*100),hit=null;
  for(var m=0;m<=600;m++){if(total(addM(T,m))>=g.amt){hit=m;break}}
  var msg=pc>=100?'🎉 목표 달성! 정말 대단해요':pc>=75?'🔥 거의 다 왔어요, 조금만 더!':pc>=50?'💪 절반을 넘었어요!':pc>=25?'🌱 차근차근 잘 가고 있어요':'🐣 좋은 시작이에요, 시작이 반!';
- var tk=[0,25,50,75,100].map(function(v){return'<span style="left:'+v+'%">'+v+'%</span>'}).join(''),mk=[25,50,75].map(function(v){return'<em style="left:'+v+'%"></em>'}).join('');
+ var mk=[25,50,75].map(function(v){return'<em style="left:'+v+'%"></em>'}).join('');
  var h='<div style="text-align:center"><div class="big">'+pc+'%</div><div class="mu">'+msg+'</div></div>'+
-  '<div class="gt" role="img" aria-label="목표 달성률 '+pc+'%"><span class="gp" style="left:'+(pn*100)+'%">'+P.e+'</span><span class="gfl">'+P.g+'</span><div class="gb"><i style="width:'+(pn*100)+'%"></i>'+(pp>pn?'<u style="left:'+(pn*100)+'%;width:'+((pp-pn)*100)+'%"></u>':'')+mk+'</div><div class="gk">'+tk+'</div></div>';
+  '<div class="gt" role="img" aria-label="목표 달성률 '+pc+'%"><span class="gp" style="left:'+(pn*100)+'%">'+P.e+'</span><span class="gfl">'+P.g+'</span><div class="gb"><i style="width:'+(pn*100)+'%"></i>'+(pp>pn?'<u style="left:'+(pn*100)+'%;width:'+((pp-pn)*100)+'%"></u>':'')+mk+'</div></div>';
  var ok=pf>=g.amt,short=g.amt-pf,mo=Math.max(1,dd/30.4);
  // 달성 예상은 가장 궁금한 정보라 접지 않고 막대 아래 한 줄로 보여 줘요. "0.7년" 대신 "약 8개월 뒤"처럼
  function dur(m){var y=Math.floor(m/12),r=m%12;return y?(r?y+'년 '+r+'개월':y+'년'):r+'개월'}
- var eta=hit===0?'🎉 이미 목표 금액을 넘었어요':hit!==null?'지금 속도면 <b>'+fmtD(addM(T,hit))+'</b> 달성 예상 (약 '+dur(hit)+' 뒤)':'지금 속도로는 50년 안에 닿기 어려워요';
+ var eta=hit===0?'🎉 이미 목표 금액을 넘었어요':hit!==null?'약 <b>'+dur(hit)+' 뒤</b> 달성 예상':'지금 속도로는 50년 안에 닿기 어려워요';
+ var late=hit>0&&dd>0?Math.round((addM(T,hit)-gd)/864e5/30.4):0;if(late>0)eta+='<span class="glate">목표일보다 약 '+(late>=12?Math.round(late/12)+'년':late+'개월')+' 늦어요</span>';
  h+='<div class="gnw"><div><span>'+(now>g.amt?'목표보다 더':'남은 금액')+'</span><b>'+krw(Math.abs(g.amt-now))+'</b></div><i></i><div><span>목표</span><b>'+krw(g.amt)+'</b></div></div><div class="mu geta">'+eta+'</div>'+
-  '<button type="button" class="gdt" id="gdt" aria-expanded="'+GDET+'" aria-controls="gdetail">'+(GDET?'접기 ▲':'자세히 보기 ▼')+'</button>'+
+  '<button type="button" class="gdt" id="gdt" aria-expanded="'+GDET+'" aria-controls="gdetail">'+(GDET?'접기<i></i>':'자세히 보기<i></i>')+'</button>'+
   '<div class="gl" id="gdetail"'+(GDET?'':' hidden')+'>'+
   '<div><span>목표일</span> <b>'+fmtD(gd)+'</b> '+(dd>0?'<span class="nw">('+dd.toLocaleString('ko-KR')+'일 남음)</span>':'(지났어요)')+'</div>'+
   '<div><span>목표일 예상 자산</span> <b>'+krw(pf)+'</b> '+(ok?'<span class="okg">목표 달성 가능</span>':'<span class="bad">'+krw(short)+' 부족</span>')+'</div>'+
@@ -673,7 +769,11 @@ function renderGoal(){
  el.innerHTML=h}
 function parseM(s){s=String(s||'').replace(/[,\s원]/g,'');var t=0,U={'억':1e8,'천만':1e7,'백만':1e6,'만':1e4,'천':1e3,'백':100};s.replace(/(\d+(?:\.\d+)?)(억|천만|백만|만|천|백)?/g,function(m,n,u){t+=parseFloat(n)*(u?U[u]:1)*((u==='천'||u==='백')&&t>=1e8&&t%1e8===0?1e4:1)});return Math.round(t)}
 function fmtM(n){n=Math.round(n);if(!(n>0))return'';var e=Math.floor(n/1e8),m=Math.floor(n%1e8/1e4),w=n%1e4,p=[];if(e)p.push(e+'억');if(m)p.push(cm(m)+'만');if(w)p.push(cm(w));return p.join(' ')+'원'}
-function mv(id){return parseM($(id).value)}
+// 단위 없이 숫자만 적으면 '만원'으로 읽어요(650 → 650만원). 1만 이상이거나 '원'을 붙이면(650원) 적은 그대로예요.
+// 한 번에 넣는 돈(적금 납입액·추가 납입·정부 지원)은 5,000원처럼 작을 수 있어서 1,000부터는 원으로 읽어요
+function elM(el){var v=el.value.replace(/[,\s]/g,''),n=parseM(v);if(!/^\d+(\.\d+)?$/.test(v))return n;
+ var per=el.id==='add'||el.id==='gf'||(el.id==='amt'&&tval()==='sav');return +v>0&&+v<(per?1e3:1e4)?Math.round(+v*1e4):n}
+function mv(id){return elM($(id))}
 function setM(id,n){$(id).value=n>0?fmtM(n):''}
 function renderSave(){var T=new Date(),L=S.assets.filter(function(a){return !a.done&&a.type==='sav'&&a.amt>0&&new Date(a.start)<=T&&(!(a.term>0)||addM(new Date(a.start),a.term)>T)}),m=L.reduce(function(s,a){return s+a.amt},0),P=PETS[S.pet]||PETS.cat,el=$('sbox');
  // 적금이 없으면 카드를 숨겨요(내 자산 탭을 가볍게)
@@ -683,7 +783,7 @@ function renderSave(){var T=new Date(),L=S.assets.filter(function(a){return !a.d
  el.innerHTML='<div class="sv1"><span class="sv1e" aria-hidden="true">💵</span><div><div>적금으로 <b>매달 '+krw(m)+'씩</b> 모으고 있어요'+(L.some(function(a){return a.freq&&a.freq!=='m'})?' <small class="mu">(월 평균)</small>':'')+'</div><div class="mu">1년이면 '+krw(m*12)+' · '+msg+' 👏</div></div></div>'}
 // (예전 1·3·5·10년 후 카드는 사용자 요청으로 없앴어요. 기간 선택은 맨 위 카드의 1년·3년… 버튼으로 해요)
 function renderYears(){}
-function sk(n){if(S.hide)return'';return n>=1e8?(n/1e8).toFixed(1).replace('.0','')+'억':Math.round(n/1e4).toLocaleString('ko-KR')+'만'}
+function sk(n){if(S.hide)return'';if(n>=1e12)return(n/1e12).toFixed(1).replace('.0','')+'조';if(n>=1e11)return Math.round(n/1e8).toLocaleString('ko-KR')+'억';return n>=99995000?(n/1e8).toFixed(1).replace('.0','')+'억':Math.round(n/1e4).toLocaleString('ko-KR')+'만'}
 // 자산 구성 비율: 종류별(예·적금·주식·현금)로 전체 자산의 몇 %인지, 그 안의 자산별 비율까지
 // 그래프 보기: CHM='f'(미래 예상) 또는 'p'(지난 기록). CMP_M은 고른 칸(지금부터 몇 달 뒤, 과거는 음수)
 var CHM='f',CMP_M=0,CH_F=[0,12,36,60,120];
@@ -697,7 +797,7 @@ function chP(){var A=chAge();
 function pctTxt(v,t){var p=v/t*100;return(p>0&&p<1?'1% 미만':Math.round(p)+'%')}
 // 지난 기록 찾기: 그 달 기록이 없으면 가까운 달 기록을 써요(몇 달 단위 칸은 바로 전 달까지, 몇 년 단위 칸은 앞뒤 3달까지). 막대 아래에 실제 기록한 달이 나와요. 그래도 없으면 '기록 없음'
 function pastRec(m){var T=new Date(),b=new Date(T.getFullYear(),T.getMonth(),1);S.hist=S.hist||{};S.histD=S.histD||{};
- var tr=m<=-12?[0,-1,1,-2,2,-3,3]:[0,-1];for(var j=0;j<tr.length;j++){if(m+tr[j]>=0)continue;var k=mkey(addM(b,m+tr[j]));if(S.hist[k]!==undefined)return{k:k,t:S.hist[k],d:S.histD[k]||null}}
+ var tr=m===-12?[0,-1,1]:m<-12?[0,-1,1,-2,2,-3,3]:[0,-1];for(var j=0;j<tr.length;j++){if(m+tr[j]>=0)continue;var k=mkey(addM(b,m+tr[j]));if(S.hist[k]!==undefined)return{k:k,t:S.hist[k],d:S.histD[k]||null}}
  // 가장 오래된 칸: 그보다 더 오래된 기록이 있으면 그중 가장 가까운 달을 써요(예: 10년 4개월 전 기록 → '10년 전' 칸)
  if(m===chP()[0]){var tk=mkey(addM(b,m)),old=Object.keys(S.hist).filter(function(x){return x<=tk}).sort().pop();if(old)return{k:old,t:S.hist[old],d:S.histD[old]||null}}
  return null}
@@ -705,13 +805,13 @@ function ymTxt(k){return k.slice(0,4)+'년 '+(+k.slice(5))+'월'}
 // 이번 달 종류별·상품별 금액(지난 기록용으로 저장해요)
 function snapNow(T){var o={t:{},l:[]};S.assets.forEach(function(a){if(a.done)return;var v=Math.round(val(a,T));if(!(v>0))return;var ty=typeAt(a,T);o.t[ty]=(o.t[ty]||0)+v;o.l.push([ty,(a.name||TY[a.type][0])+(ty!==a.type?' 만기금':''),v])});return o}
 function compRows(by,t){var ks=Object.keys(CL).filter(function(k){return by[k]}).sort(function(a,b){return by[b].v-by[a].v});
- // 세부내역: 상품이 2개 이상이면 상품별 %를, 1개뿐이면 위 줄과 같은 %는 빼고 이름·만기만 보여 줘요('만기 받은 돈'은 어느 상품에서 왔는지 %까지)
+ // 세부내역: 상품이 2개 이상일 때만 상품별 %를 보여 줘요. 1개뿐이면 이름·만기는 내 자산에 있어서 빼요('만기 받은 돈'은 어느 상품에서 왔는지 %까지)
  return ks.map(function(k){var o=by[k];o.l.sort(function(a,b){return b.v-a.v});
   return'<div class="crow"><span class="cdot" style="background:'+CL[k][1]+'"></span><span class="cn">'+CL[k][0]+'</span><span class="mu">'+krw(o.v)+'</span><b>'+pctTxt(o.v,t)+'</b></div>'+
-   ((o.l.length>1||o.l.some(function(x){return x.n.indexOf('만기')>=0}))?'<div class="csub mu">'+o.l.map(function(x){return'<div>'+x.n+(o.l.length>1||k==='mat'?' · '+pctTxt(x.v,t):'')+'</div>'}).join('')+'</div>':'')}).join('')}
+   ((o.l.length>1||k==='mat')?'<div class="csub mu">'+o.l.map(function(x){return'<div>'+x.n+(o.l.length>1||k==='mat'?' · '+pctTxt(x.v,t):'')+'</div>'}).join('')+'</div>':'')}).join('')}
 function chLab(m){return m===0?'현재':m>0?(m/12)+'년 뒤':m===-1?'지난달':m%12===0?(-m/12)+'년 전':(-m)+'달 전'}
 function renderComp(full){var el=$('cmp');if(full)el.style.minHeight='';if(!S.assets.some(function(a){return !a.done})){el.innerHTML='';return}
- var hint=seen('cmp')?'<span class="mu">위에서 막대를 누르면 그때의 구성을 볼 수 있어요</span>':'',by={},t=0;
+ var hint=!CMP_M?'<span class="mu">막대를 누르면 그때의 구성을 볼 수 있어요</span>':'',by={},t=0;
  if(CMP_M<0){var r=pastRec(CMP_M),h='<div class="cmph"><b>'+chLab(CMP_M)+' 자산 구성'+(r?' <small class="mu" style="font-weight:400">('+ymTxt(r.k)+' 기록)</small>':'')+'</b>'+hint+'</div>';
   if(!r){el.innerHTML=h+'<div class="mu" style="padding:8px 0">이때는 기록이 없어요.</div>';return}
   if(!r.d){el.innerHTML=h+'<div class="crow"><span class="cdot" style="background:var(--bd)"></span><span class="cn">총자산</span><b>'+krw(r.t)+'</b></div><div class="mu" style="margin-top:6px">이때는 총액만 기록돼 있어요. 종류별 구성은 종류별 기록을 시작한 달부터 볼 수 있어요.</div>';return}
@@ -719,16 +819,16 @@ function renderComp(full){var el=$('cmp');if(full)el.style.minHeight='';if(!S.as
   el.innerHTML=h+(t>0?compRows(by,t):'<div class="mu" style="padding:8px 0">이때 남아 있던 자산이 없어요.</div>');return}
  var d=addM(new Date(),CMP_M);
  S.assets.forEach(function(a){if(a.done)return;var v=val(a,d);if(!(v>0))return;var ty=typeAt(a,d),m=matD(a),nm=esc(a.name||TY[a.type][0]);
-  nm=ty!==a.type?nm+' 만기금':m?nm+' <span class="cmd">'+(m.getFullYear()+'.'+String(m.getMonth()+1).padStart(2,'0'))+' 만기</span>':nm;
+  nm=ty!==a.type?nm+' 만기금':m?nm+' <span class="cmd">'+(m.getFullYear()+'년 '+(m.getMonth()+1)+'월')+' 만기</span>':nm;
   (by[ty]=by[ty]||{v:0,l:[]}).v+=v;by[ty].l.push({n:nm,v:v});t+=v});
- var h='<div class="cmph"><b>'+(CMP_M?(CMP_M/12)+'년 뒤 예상 구성':'지금 자산 구성')+'</b>'+hint+'</div>';
+ var h='<div class="cmph"><b>'+(CMP_M?d.getFullYear()+'년('+(CMP_M/12)+'년 뒤)':'지금 자산 구성')+'</b>'+hint+'</div>';
  if(!(t>0)){el.innerHTML=h+'<div class="mu" style="padding:8px 0">이 시점에 남아 있는 자산이 없어요.</div>';return}
  el.innerHTML=h+compRows(by,t)}
 // 자산 변화 그래프: [지난 기록 | 앞으로]를 바꿔 가며 막대 5개로 보여 주고, 막대를 누르면 아래에 그때의 구성 비율이 나와요
 function renderChart(){
  if(!S.assets.length){$('chart').innerHTML='<h2 class="chh"><span>자산 변화</span></h2><div class="emp">자산을 추가하면 그래프가 나타나요.</div>';$('leg').innerHTML='';return}
  if(!chOK())CHM='f';
- var T=new Date(),P=CHM==='p'?chP():CH_F,W=360,H=200,pt=26,pb=1,pl=6,sl=(W-2*pl)/5,bw=44,g='',used={},si=P.indexOf(CMP_M),NOC='var(--c-none)',noType=false;
+ var T=new Date(),P=CHM==='p'?chP():CH_F,W=360,H=200,pt=26,pb=1,pl=6,sl=(W-2*pl)/5,bw=44,g='',lb='',used={},si=P.indexOf(CMP_M),NOC='var(--c-none)',noType=false;
  if(si<0){CMP_M=0;si=P.indexOf(0)}
  var cols=P.map(function(m){var c={};if(m>=0){var d=addM(T,m);c.t=total(d);for(var k in CL){c[k]=total(d,k);if(c[k]>0)used[k]=1}return c}
   var r=pastRec(m);if(!r){c.none=1;c.t=0;return c}c.t=r.t;c.k=r.k;if(r.d){for(var k2 in r.d.t){if(CL[k2]){c[k2]=r.d.t[k2];used[k2]=1}}}else{c.only=r.t;noType=true}return c}),
@@ -736,20 +836,20 @@ function renderChart(){
  // 고른 칸은 옅은 바탕으로 표시해요(아래 버튼과 이어져 보여요)
  g+='<rect id="chl" data-sl="'+sl+'" data-pl="'+pl+'" x="'+(pl+si*sl+3)+'" y="2" width="'+(sl-6)+'" height="'+(H+20)+'" rx="10" fill="var(--nw)"/>';
  cols.forEach(function(c,i){var x=pl+i*sl+(sl-bw)/2,y0=H-pb,cx=x+bw/2;
-  if(c.none){g+='<text x="'+cx+'" y="'+(H-10)+'" text-anchor="middle" font-size="11" fill="var(--mu)">기록 없음</text>'}
+  if(c.none){lb+='<span class="cvn" style="left:'+cx/W*100+'%;top:'+(H-6)/H*100+'%">기록 없음</span>'}
   else if(c.only){var h0=(H-pt-pb)*c.only/mx;y0-=h0;g+='<rect x="'+x+'" y="'+y0+'" width="'+bw+'" height="'+h0+'" style="fill:'+NOC+'" rx="3"/>'}
   else for(var k in CL){var h=(H-pt-pb)*(c[k]||0)/mx;if(h>0){y0-=h;g+='<rect x="'+x+'" y="'+y0+'" width="'+bw+'" height="'+Math.max(1,h-1.5)+'" style="fill:'+CL[k][1]+'" rx="3"/>'}}
-  if(!c.none)g+='<text x="'+cx+'" y="'+(y0-7)+'" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="-.4" fill="var(--tx)">'+sk(c.t)+'</text>';
+  if(!c.none)lb+='<span style="left:'+cx/W*100+'%;top:'+(y0-3)/H*100+'%">'+sk(c.t)+'</span>';
   g+='<rect data-m="'+P[i]+'" x="'+(pl+i*sl)+'" y="0" width="'+sl+'" height="'+H+'" fill="transparent" style="cursor:pointer"/>'});
  var mat=CHM==='f'&&S.assets.some(function(a){return !a.done&&(a.type==='dep'||a.type==='sav')&&a.term>0&&a.start&&addM(new Date(a.start),a.term)<=addM(T,120)});
  var sub=function(c,i){var m=P[i];// 지난 기록 칸 아래 날짜: 몇 년 단위 칸은 '2021년', 몇 달 단위 칸은 '9월'
   if(m<0)return c.k?(m<=-12?c.k.slice(0,4)+'년':(+c.k.slice(5))+'월'):'';if(!m||!(n0>0)||S.hide)return'&nbsp;';var dv=c.t-n0;return Math.abs(dv)<1?'&nbsp;':sk(Math.abs(dv))+(dv>0?'↑':'↓')};
  // 제목 옆 작은 링크로 '미래 예상'과 '지난 기록'을 오가요(지난 기록은 3달 치 기록이 쌓인 뒤부터)
  $('chart').innerHTML='<h2 class="chh"><span>'+(CHM==='p'?'지난 기록':'자산 변화')+'</span>'+(chOK()?'<button type="button" class="chsw" data-cm="'+(CHM==='p'?'f':'p')+'">'+(CHM==='p'?'‹ 미래 예상':'지난 기록 ›')+'</button>':'')+'</h2>'+
-  '<div class="cwrap"><svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block" role="img" aria-label="자산 변화: '+P.map(function(m,i){return chLab(m)+' '+(cols[i].none?'기록 없음':S.hide?'금액 숨김':krwRaw(cols[i].t))}).join(', ')+'"><line x1="0" x2="'+W+'" y1="'+(H-pb)+'" y2="'+(H-pb)+'" stroke="var(--bd)"/>'+g+'</svg>'+
+  '<div class="cwrap"><div class="cvl"><svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block" role="img" aria-label="자산 변화: '+P.map(function(m,i){return chLab(m)+' '+(cols[i].none?'기록 없음':S.hide?'금액 숨김':krwRaw(cols[i].t))}).join(', ')+'"><line x1="0" x2="'+W+'" y1="'+(H-pb)+'" y2="'+(H-pb)+'" stroke="var(--bd)"/>'+g+'</svg><div aria-hidden="true">'+lb+'</div></div>'+
   '<div class="cyr" role="group" aria-label="구성을 볼 시점">'+P.map(function(m,i){var on=m===CMP_M;return'<button type="button" data-m="'+m+'" aria-pressed="'+on+'" class="'+(on?'on':'')+'"><b>'+chLab(m)+'</b><span'+(m<0?' class="dt"':'')+'>'+(sub(cols[i],i)||'&nbsp;')+'</span></button>'}).join('')+'</div></div>'+
   (function(){var n=CHM==='p'?(P[1]===-9?'':'막대는 같은 간격으로 놓았지만 실제 시간 간격은 달라요(아래 날짜 참고). ')+'기록은 이 기기에서 앱을 연 달에만 남아요.'+(noType?' 회색 막대는 종류별 기록을 시작하기 전이라 총액만 있어요.':''):mat?'만기가 된 예·적금은 받은 돈을 <b>만기 받은 돈</b>으로 따로 칠했어요. 다시 예금하지 않는다고 보고 만기 뒤 이자는 넣지 않았어요.':'';
-    if(CHM==='f'){var put=S.assets.some(function(a){return !a.done&&(a.type==='sav'||(+a.add>0))}),cap=[];if(put&&n0>0&&!S.hide)cap.push('<b>↑</b>는 지금보다 늘어난 돈이에요. 앞으로 넣을 적금·투자금도 포함돼요.');if(mat)cap.push('<i class="capd" style="background:var(--c-mat)"></i><b>만기 받은 돈</b>: 만기된 예·적금을 다시 넣지 않았다고 보고 계산했어요.');return cap.length?'<div class="chcap">'+cap.map(function(x){return'<p>'+x+'</p>'}).join('')+'</div>':''}
+    if(CHM==='f'){var put=S.assets.some(function(a){return !a.done&&(a.type==='sav'||(+a.add>0))}),cap=[];if(put&&n0>0&&!S.hide)cap.push('<b>↑</b>는 지금보다 늘어난 돈이에요(앞으로 넣을 돈 포함).');if(mat)cap.push('<i class="capd" style="background:var(--c-mat)"></i><b>만기 받은 돈</b>은 다시 넣지 않았다고 보고 계산했어요.');return cap.length?'<div class="chcap">'+cap.map(function(x){return'<p>'+x+'</p>'}).join('')+'</div>':''}
     return n?'<button type="button" class="ib ibt" aria-expanded="false" aria-controls="chnx">ⓘ 그래프 보는 법</button><div class="mu ibx" id="chnx" hidden>'+n+'</div>':''})();
  $('leg').innerHTML=''}
 // 막대·버튼을 눌렀을 때: 같은 보기 안에서는 그래프를 다시 그리지 않고 표시만 옮겨요. 아래 구성 목록이 짧아져도 화면이 위로 튀지 않게, 목록 칸 높이는 줄이지 않아요
@@ -772,7 +872,7 @@ function fqTxt(a,eff,per){return(!a.freq||a.freq==='m')?'월 '+krw(eff):FL[a.fre
 var roll=null;
 function paidN(x,d){var e=mb(new Date(x.start),d);if(e<0)return 0;var n=x.term>0?x.term:Infinity;return e>=n?n:Math.floor(e)+1}
 function todayKey(){return new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10)}
-function confetti(){var c='';for(var i=0;i<16;i++)c+='<span class="fl" style="left:'+Math.round(Math.random()*95)+'%;animation-delay:'+(Math.random()*1.2).toFixed(2)+'s">'+CF[i%CF.length]+'</span>';return c}
+function confetti(){var c='';for(var i=0;i<8;i++)c+='<span class="fl" style="left:'+Math.round(Math.random()*95)+'%;animation-delay:'+(Math.random()*1.2).toFixed(2)+'s">'+CF[i%CF.length]+'</span>';return c}
 function checkMat(){var tk=todayKey(),ch=false;
  S.assets.slice().forEach(function(a){if(a.done||(a.type!=='dep'&&a.type!=='sav')||!(a.term>0)||!a.start)return;
   var ek=addM(new Date(a.start),a.term).toISOString().slice(0,10);if(ek>tk)return;
@@ -780,12 +880,11 @@ function checkMat(){var tk=todayKey(),ch=false;
   S.assets.push({id:cid,type:'cash',name:(a.name||TY[a.type][0])+' 만기금',bank:a.bank||'',amt:Math.round(f.got),rate:0,start:'',term:0,add:0,src:a.id});a.cashId=cid;ch=true});
  if(ch){save();render()}
  showNext()}
-var MLATER={};
-function showNext(){if($('mpop')||$('pmodal'))return;var a=S.assets.filter(function(x){return x.done&&x.auto&&!x.ack&&!MLATER[x.id]})[0];if(a)matPop(a)}
-function matPop(a){var f=fin(a),k=Math.floor(Math.random()*MSG.length),o=document.createElement('div');o.className='cel';o.id='mpop';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
- o.innerHTML=confetti()+'<div class="cb" style="width:100%;max-width:380px"><div class="ce">'+EM[k]+'</div><b>'+esc(a.name||TY[a.type][0])+' 만기됐어요!</b><div class="mu" style="margin-top:6px">'+MSG[k]+'</div><div style="margin:12px 0;font-size:1rem">받은 금액 <b>'+krw(f.got)+'</b><div class="mu">이자 +'+krw(f.i)+(f.g?' · 정부 지원금 +'+krw(f.g):'')+'</div></div><div class="mu" style="margin-bottom:10px">이 돈을 다시 예·적금에 넣을까요?<br>지금은 <b>현금 자산</b>으로 보관돼 있어요.</div><div style="display:grid;gap:8px"><button class="btn p" data-r="dep">예금으로 다시 넣기</button><button class="btn" data-r="sav">적금으로 다시 넣기</button><button class="btn" data-r="cash">현금으로 둘게요</button><button class="btn lnk" data-r="later" style="margin:0 auto">나중에 정할게요</button></div></div>';
- // 바깥을 누르거나 '나중에'를 고르면 정하지 않고 닫아요. 다음에 앱을 열 때 다시 물어봐요(그동안은 현금으로 보관)
- o.onclick=function(e){var b=e.target.closest('[data-r]');if(!b&&e.target!==o)return;var r=b?b.dataset.r:'later';if(r==='later'){MLATER[a.id]=1;o.remove();showNext();return}a.ack=true;save();o.remove();if(r==='dep'||r==='sav')startRoll(a,r,f);showNext()};
+function showNext(){if($('mpop')||$('pmodal'))return;var a=S.assets.filter(function(x){return x.done&&x.auto&&!x.ack&&!(x.later>todayKey())})[0];if(a)matPop(a)}
+function matPop(a){var f=fin(a),k=Math.floor(Math.random()*MSG.length),o=document.createElement('div');o.className='cel';o.id='mpop';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','mpt');
+ o.innerHTML=confetti()+'<div class="cb" style="width:100%;max-width:380px"><div class="ce">'+EM[k]+'</div><b id="mpt">'+esc(a.name||TY[a.type][0])+' 만기됐어요!</b><div class="mu" style="margin-top:6px">'+MSG[k]+'</div><div style="margin:12px 0;font-size:1rem">받은 금액 <b>'+krw(f.got)+'</b><div class="mu">이자 +'+krw(f.i)+(f.g?' · 정부 지원금 +'+krw(f.g):'')+'</div></div><div class="mu" style="margin-bottom:10px">이 돈을 다시 예·적금에 넣을까요?<br>지금은 <b>현금 자산</b>으로 보관돼 있어요.</div><div style="display:grid;gap:8px"><button class="btn p" data-r="dep">예금으로 다시 넣기</button><button class="btn" data-r="sav">적금으로 다시 넣기</button><button class="btn" data-r="cash">현금으로 둘게요</button><button class="btn lnk" data-r="later" style="margin:0 auto">나중에 정할게요</button></div></div>';
+ // 바깥을 누르거나 '나중에'를 고르면 정하지 않고 닫아요. 3일 뒤에 다시 물어봐요(그동안은 현금으로 보관)
+ o.onclick=function(e){var b=e.target.closest('[data-r]');if(!b&&e.target!==o)return;var r=b?b.dataset.r:'later';if(r==='later'){var L=new Date();L.setDate(L.getDate()+3);a.later=dkey(L);save();o.remove();toast('3일 뒤에 다시 물어볼게요. 그동안 현금으로 보관해요');showNext();return}a.ack=true;delete a.later;save();o.remove();if(r==='dep'||r==='sav')startRoll(a,r,f);showNext()};
  document.body.appendChild(o)}
 function startRoll(a,kind,f){reset();roll={cid:a.cashId,kind:kind};$('type').value=kind;fields();$('name').value=a.name||'';setBank(a.bank||'');if(kind==='dep')setM('amt',Math.floor(f.got));$('start').value=todayKey();
  $('rollnote').textContent=kind==='dep'?'만기금 '+krwRaw(f.got)+'을(를) 예금으로 옮기는 중이에요. 저장하면 그만큼 현금에서 빠지고, 취소하면 현금으로 남아요.':'만기금 '+krwRaw(f.got)+'으로 적금을 시작해 보세요. 저장하면 매월 납입액만큼씩 현금에서 차감돼요. 취소하면 현금으로 남아요.';
@@ -799,7 +898,7 @@ var GEX_M=500000,GEX_R=3,GEX_OPEN=false;
 function dkey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function gexCalc(m,y){var T=new Date(),n=y*12,r=GEX_R/100/12,fv=m*(Math.pow(1+r,n)-1)/r,p=m*n,it=(fv-p)*(S.tax?1-0.154:1),d=addM(T,n),base=total(d);return{d:d,p:p,it:it,base:base,sum:base+p+it}}
 function renderGex(){var T=new Date(),now=total(T);
- var head='<button type="button" class="gxh" data-gt="1" aria-expanded="'+GEX_OPEN+'"><span><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>목표 정하기 어렵다면?</span><span class="gxa">'+(GEX_OPEN?'▲':'▼')+'</span></button>';
+ var head='<button type="button" class="gxh" data-gt="1" aria-expanded="'+GEX_OPEN+'"><span><svg class="hi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>목표 정하기 어렵다면?</span><span class="gxa'+(GEX_OPEN?' up':'')+'"></span></button>';
  if(!GEX_OPEN){$('gex').innerHTML=head;return}
  var h=head+'<div class="mu" style="margin-top:6px">매달 얼마씩 더 모을 수 있나요?</div>'+
   '<div class="yb">'+[300000,500000,1000000,2000000].map(function(v){return'<button type="button" data-gm="'+v+'" class="'+(v===GEX_M?'on':'')+'">월 '+krwRaw(v).replace('원','')+'</button>'}).join('')+'</div>';
@@ -815,6 +914,8 @@ $('gex').onclick=function(e){var b=e.target.closest('button');if(!b)return;
  if(b.dataset.ga){setM('gamt',+b.dataset.ga);$('gdate').value=b.dataset.gd;$('gdate').style.borderColor='';$('grow').scrollIntoView({behavior:'smooth',block:'center'});
   ['gamt','gdate'].forEach(function(i){$(i).style.borderColor='var(--ac)'});setTimeout(function(){['gamt','gdate'].forEach(function(i){$(i).style.borderColor=''})},2500)}};
 function gview(){var h=!!(S.goal&&S.goal.amt>0),ed=gedit;
+ // 고치는 동안에는 지금 결과를 숨겨서 입력칸과 저장 버튼이 한 화면에 보이게 해요
+ $('gbox').hidden=ed;$('gcard').querySelector('h2').textContent=!ed?'나의 최종 목표':h?'목표 수정':'목표 정하기';
  $('grow').style.display=ed?'':'none';$('gpr').style.display=ed?'':'none';$('gex').style.display=ed?'':'none';if(ed)renderGex();$('gsave').style.display=ed?'':'none';$('gcan').style.display=ed?'':'none';
  var sb=h&&!ed&&GDET;$('gedit').style.display=sb?'':'none';$('gclr').style.display=sb?'':'none';$('gbtn').style.display=(ed||sb)?'':'none';
  // 자리: 목표가 있으면 총자산 바로 아래, 아직 없으면 홈 맨 아래(그래프 아래)
@@ -835,7 +936,7 @@ var PRES={x1:{t:'sav',l:'청년미래적금 (일반형)',n:'청년미래적금',
  // 금(금 통장·실물): 오래 모아 두는 안전자산이라 '현금·기타'로 저장해요. 금 ETF는 주식처럼 사고팔아서 '주식·펀드'에 둬요. ah: 금액 칸 아래 안내
  x10:{t:'inv',l:'채권·채권형 펀드',n:'채권',prod:'채권형 펀드',rh:'채권은 금리에 따라 수익률이 달라져요. 모르면 0으로 두세요'},x11:{t:'cash',l:'금 (금 통장·실물)',n:'금',ah:'지금까지 모은 금액을 넣어요. 매달 사 모으면 아래에 매달 모으는 돈도 넣어 주세요'}};
 function fqh(){var v=$('freq').value;$('fqh').style.display=v==='d'||v==='w'?'':'none'}
-function capHint(){fqh();var h=$('hcap'),pr=PRES[pkey()],n=parseM($('amt').value),f=$('freq').value,m=f==='d'?30.4:f==='w'?4.3:f==='y'?1/12:1;
+function capHint(){fqh();var h=$('hcap'),pr=PRES[pkey()],n=mv('amt'),f=$('freq').value,m=f==='d'?30.4:f==='w'?4.3:f==='y'?1/12:1;
  if(!h)return;if(pr&&pr.cap&&n*m>pr.cap){h.textContent='참고: '+pr.n+'은 보통 한 달에 '+krwRaw(pr.cap)+'까지 넣을 수 있어요. 실제 조건이 다르면 그대로 두셔도 돼요.';h.style.display=''}else if(pr&&pr.ah){h.textContent=pr.ah;h.style.display=''}else h.style.display='none'}
 ['amt','freq','type','pre'].forEach(function(id){$(id).addEventListener(id==='amt'?'input':'change',capHint)});
 function tval(){var v=$('type').value;return PRES[v]?PRES[v].t:v}
@@ -854,17 +955,17 @@ function fields(){
  $('gr').style.display=t==='cash'?'none':'';
  $('la').textContent={dep:'넣은 원금(원)',sav:'납입액(원, 1회당)',inv:'현재 평가금액(원)',pen:'현재 계좌 잔액(원)',sub:'현재 납입 잔액(원)',cash:'금액(원)'}[t];
  // 라벨은 짧게 두고, 설명은 입력 칸 아래에 보여 줘요(같은 줄 칸끼리 높이가 어긋나지 않게)
- $('lr').textContent=(t==='inv'||t==='pen')?'연 예상 수익률(%)':'연 이율(%)';var prh=(PRES[pkey()]||{}).rh;$('hr').textContent=prh||(t==='sav'?'변동금리면 현재 금리, 모르면 비워두세요':'');$('hr').style.display=(prh||t==='sav')?'':'none';
+ $('lr').textContent=(t==='inv'||t==='pen')?'연 예상 수익률(%)':'연 이율(%)';var prh=(PRES[pkey()]||{}).rh;$('hr').textContent=prh||(t==='sav'?'변동금리면 현재 금리, 모르면 비워두세요':t==='dep'?'모르면 비워두세요. 이자 없이 계산해요':'');$('hr').style.display=$('hr').textContent?'':'none';
  document.querySelector('label[for=add]').textContent=t==='sub'?'매월 납입액(원)':t==='pen'?'추가 납입금(원, 1회당)':t==='cash'?'더 모으는 돈(원, 1회당)':'추가 투자금(원, 1회당)';
  document.querySelector('label[for=freqi]').textContent=t==='pen'?'추가 납입 주기':t==='cash'?'모으는 주기':'추가 투자 주기';
  $('ht').textContent=t==='sav'?'계속 넣는 적금(주택청약 등)은 비워두세요':'';$('ht').style.display=t==='sav'?'':'none';
 }
-function reset(){edit=null;if(window.amtWarn)amtWarn(false);$('adv').open=false;['name','amt','rate','term','add','bank','bank2'].forEach(function(i){$(i).value=''});bk();$('low').checked=false;$('lrate').value='1.4';$('lowo').style.display='none';$('gov').checked=false;$('gp').value='';$('gf').value='';$('notax').checked=false;$('govo').style.display='none';$('start').value=new Date().toISOString().slice(0,10);$('ft').textContent='자산 추가';$('save').textContent='추가하기';$('prod').value='';$('pkind').value='isa';$('pstart').value='';$('freq').value='m';$('freqi').value='m';fqh();roll=null;$('rollnote').style.display='none';$('cancel').style.display='';// 상품을 골랐던 경우 다음 입력은 그 상품의 기본 종류로 돌려요. ISA·연금처럼 기본 종류 항목이 없으면 그 상품을 다시 미리 채워요
- $('type').dataset.pk='';if($('type').value!=='pen')$('pre').value='';fields();if(pkey())onKind()}
+function reset(){edit=null;if(window.amtWarn)amtWarn(false);$('adv').open=false;['name','amt','rate','term','add','bank','bank2'].forEach(function(i){$(i).value=''});bk();$('low').checked=false;$('lrate').value='1.4';$('lowo').style.display='none';$('gov').checked=false;$('gp').value='';$('gf').value='';$('notax').checked=false;$('govo').style.display='none';$('start').value=todayKey();hidM();$('ft').textContent='자산 추가';$('save').textContent='추가하기';$('prod').value='';$('pkind').value='isa';$('pstart').value='';$('freq').value='m';$('freqi').value='m';fqh();roll=null;$('rollnote').style.display='none';$('cancel').style.display='';// 상품을 골랐던 경우 다음 입력은 그 상품의 기본 종류로 돌려요. ISA·연금처럼 기본 종류 항목이 없으면 그 상품을 다시 미리 채워요
+ $('type').dataset.pk='';if($('type').value!=='pen')$('pre').value='';fields();if(pkey())onKind();if(typeof NAV==='object'&&NAV)NAV.form=formSnap()}
 // 상품을 고르면 이름·기간·정부 지원 등 복잡한 칸을 미리 채워요(금리·금액은 그대로 둬요)
 // 적금 ↔ 다른 종류로 바꾸면 금액 칸의 뜻(매번 넣는 돈 ↔ 전체 금액)이 달라져요. 입력해 둔 금액이 있으면 확인하라고 알려 줘요
 function amtWarn(on){var w=$('amtw');if(!on){if(w)w.remove();return}
- if(!w){w=document.createElement('div');w.id='amtw';w.className='fwarn';w.setAttribute('role','status');$('amt').insertAdjacentElement('afterend',w)}
+ if(!w){w=document.createElement('div');w.id='amtw';w.className='fwarn';w.setAttribute('role','status');$('amt').closest('.row').insertAdjacentElement('afterend',w)}
  w.textContent='종류를 바꿔서 금액 칸의 뜻이 달라졌어요. 지금은 "'+$('la').textContent.replace(/\(원\)|원,\s*/g,'').trim()+'"이에요. 금액이 맞는지 확인해 주세요'}
 $('amt').addEventListener('input',function(){amtWarn(false)});
 function onKind(){var ty=$('type'),nm=$('name').value,pt=ty.dataset.pt||'';fields();var p=PRES[pkey()],nt=tval();ty.dataset.pt=nt;
@@ -879,8 +980,8 @@ function onKind(){var ty=$('type'),nm=$('name').value,pt=ty.dataset.pt||'';field
 function fErr(id,msg){var el=$(id),f=el.closest('.f')||el.parentNode,m=$('err-'+id);if(!m){m=document.createElement('div');m.className='ferr';m.id='err-'+id;el.insertAdjacentElement('afterend',m)}
  m.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5h.01"/></svg>';m.appendChild(document.createTextNode(msg));el.setAttribute('aria-invalid','true');el.setAttribute('aria-describedby','err-'+id);f.classList.add('bad')}
 function fOk(id){var el=$(id),m=$('err-'+id);if(m)m.remove();el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby');var f=el.closest('.f');if(f)f.classList.remove('bad')}
-function fClear(){['amt','start','term'].forEach(fOk)}
-['amt','start','term'].forEach(function(id){$(id).addEventListener('input',function(){fOk(id)});$(id).addEventListener('change',function(){fOk(id)})});
+function fClear(){['amt','start','term','rate'].forEach(fOk)}
+['amt','start','term','rate'].forEach(function(id){$(id).addEventListener('input',function(){fOk(id)});$(id).addEventListener('change',function(){fOk(id)})});
 $('gov').onchange=function(){$('govo').style.display=this.checked?'':'none'};
 $('tax').onchange=function(){S.tax=this.checked;save();render()};
 $('eye').onclick=function(){S.hide=!S.hide;save();render()};
@@ -893,7 +994,8 @@ $('save').onclick=function(){
  if(!(a.amt>0))bad.push(['amt',$('amt').value.trim()?'금액을 숫자로 적어 주세요 (예: 500만, 1,000,000)':(t==='sav'?'한 번에 넣는 금액을 적어 주세요 (예: 50만)':'금액을 적어 주세요 (예: 500만)')]);
  if(t==='dep'||t==='sav'){
   if(!a.start)bad.push(['start','시작일을 골라 주세요']);else if(yy<2000||yy>2100)bad.push(['start','연도가 이상해요 (예: 2024). 다시 골라 주세요']);
-  if(t==='dep'&&!(a.term>0))bad.push(['term','기간을 개월 수로 적어 주세요 (예: 12)'])}
+  if((t==='dep'&&!(a.term>0))||a.term<0||a.term>600)bad.push(['term','기간을 개월 수로 적어 주세요 (예: 12)'])}
+ var rmx=t==='dep'||t==='sav'?30:100;if(t!=='cash'&&(a.rate>rmx||a.rate<(rmx===30?0:-100)))bad.push(['rate',rmx===30?'이율을 다시 확인해 주세요 (예: 4.5)':'수익률을 다시 확인해 주세요 (예: 5)']);
  if(bad.length){bad.forEach(function(b){fErr(b[0],b[1])});$(bad[0][0]).focus();return}
  if(edit){var old=S.assets.filter(function(o){return o.id===edit})[0];if(old&&old.reg){a.reg=old.reg;a.regv=old.regv}S.assets=S.assets.map(function(o){return o.id===edit?a:o})}
  else{var fromCash=!!roll;S.assets.push(a);applyRoll(a);if(!fromCash){a.reg=todayKey().slice(0,7);a.regv=Math.round(val(a,new Date()))}}
@@ -901,10 +1003,11 @@ $('save').onclick=function(){
  var wasEdit=!!edit;S.gopen=S.gopen||{};S.gopen[t]=true;save();reset();render();showTab('assets');
  var row=$('list').querySelector('[data-e="'+a.id+'"]');row=row&&row.closest('.as');
  if(row){row.scrollIntoView({block:'center'});row.classList.add('flash');setTimeout(function(){row.classList.remove('flash')},1800)}
- toast('"'+(a.name||TY[t][0])+'" '+(wasEdit?'수정했어요':'추가했어요'))};
+ toast('"'+(a.name||TY[t][0])+'" '+(wasEdit?'수정했어요':'추가했어요'));checkMat()};
 $('cancel').onclick=function(){reset();showTab('assets')};
-$('addbtn').onclick=function(){reset();showTab('add')};
-$('dbox').onclick=function(e){var d=e.target.dataset;
+// 새 자산을 쓰다가 다른 탭에 다녀왔으면, 쓰던 내용을 그대로 보여 줘요
+$('addbtn').onclick=function(){if(!edit&&!roll&&['name','amt','rate','term','add'].some(function(i){return $(i).value.trim()})&&formSnap()!==NAV.form){NAV.keep=1;showTab('add');toast('쓰던 내용을 그대로 뒀어요. 지우려면 취소를 누르세요');return}reset();showTab('add')};
+$('dbox').onclick=function(e){if(axTog(e))return;var d=e.target.dataset;
  if(d.u){S.assets.forEach(function(a){if(a.id==d.u){a.done=false;delete a.doneAt}});save();render()}
  if(d.x)delAsset(d.x)};
 // 자산 삭제: 바로 지우되, 5초 동안 "되돌리기"로 원래 자리에 되살릴 수 있어요
@@ -916,14 +1019,16 @@ var TOFF=0;document.addEventListener('focusin',function(e){var i=e.target;if(i.c
 function toastHide(){var el=$('toast');if(el.hidden)return;el.hidden=true;TOFF=Date.now();document.body.classList.remove('tst')}
 function toastArm(){var el=$('toast');clearTimeout(TT);TT=setTimeout(function(){if(el.matches(':hover')||el.contains(document.activeElement))return toastArm();toastHide()},el.dataset.u?8000:5000)}
 function toast(msg,undo){var el=$('toast');clearTimeout(TT);el.innerHTML='<span></span>'+(undo?'<button type="button">되돌리기</button>':'');el.firstChild.textContent=msg;el.hidden=false;document.body.classList.add('tst');
- if(undo){el.dataset.u=1;el.querySelector('button').onclick=function(){undo();clearTimeout(TT);toastHide()}}else delete el.dataset.u;toastArm()}
+ if(undo){el.dataset.u=1;el.querySelector('button').onclick=function(){toastHide();clearTimeout(TT);undo()}}else delete el.dataset.u;toastArm()}
 function delAsset(id){var i=-1;S.assets.forEach(function(a,k){if(a.id==id)i=k});if(i<0)return;var a=S.assets[i];S.assets.splice(i,1);save();render();
  toast('"'+(a.name||TY[a.type][0])+'" 삭제했어요',function(){S.assets.splice(Math.min(i,S.assets.length),0,a);save();render()})}
-$('list').onclick=function(e){var rw=e.target.closest('.as[data-id]');if(rw&&!e.target.closest('.adt')){var xid=rw.dataset.id,xo=!AX[xid];AX[xid]=xo;rw.classList.toggle('xo',xo);rw.querySelector('.adt').hidden=!xo;rw.querySelector('.ax').setAttribute('aria-expanded',xo);return}var gb=e.target.closest('.gh');if(gb){var t=gb.dataset.gt,op=gb.getAttribute('aria-expanded')!=='true';S.gopen[t]=op;save();gb.setAttribute('aria-expanded',op);gb.querySelector('i').textContent=op?'▲':'▼';[].forEach.call($('list').querySelectorAll('.as[data-g="'+t+'"]'),function(r){r.hidden=!op});return}
+// 자산 한 줄을 누르면 자세한 내용을 펼치고 접어요(자산 목록·만기 완료 목록 공용)
+function axTog(e){var rw=e.target.closest('.as[data-id]');if(!rw||e.target.closest('.adt'))return false;var xid=rw.dataset.id,xo=!AX[xid];AX[xid]=xo;rw.classList.toggle('xo',xo);rw.querySelector('.adt').hidden=!xo;rw.querySelector('.ax').setAttribute('aria-expanded',xo);return true}
+$('list').onclick=function(e){if(axTog(e))return;var gb=e.target.closest('.gh');if(gb){var t=gb.dataset.gt,op=gb.getAttribute('aria-expanded')!=='true';S.gopen[t]=op;save();gb.setAttribute('aria-expanded',op);[].forEach.call($('list').querySelectorAll('.as[data-g="'+t+'"]'),function(r){r.hidden=!op});return}
  var d=e.target.dataset;
- if(d.k){var a0=S.assets.filter(function(o){return o.id==d.k})[0];if(a0){a0.done=true;a0.doneAt=new Date().toISOString().slice(0,10);save();render();cele(a0)}return}
+ if(d.k){var a0=S.assets.filter(function(o){return o.id==d.k})[0];if(a0){a0.done=true;a0.doneAt=todayKey();save();render();cele(a0)}return}
  if(d.d){delAsset(d.d);return}
- if(d.e){var a=S.assets.filter(function(o){return o.id==d.e})[0];if(!a)return;edit=a.id;$('type').value=a.type;$('type').dataset.pk='';$('pre').value='';fields();if(a.type==='pen'){$('pre').value={isa:'x4',pension:'x5',irp:'x6'}[a.pk]||'x4';fields()}$('name').value=a.name;setM('amt',a.per||a.amt);$('prod').value=a.prod||'';$('pkind').value=a.pk||'isa';$('pstart').value=a.ps||'';$('freq').value=a.freq||'m';fqh();$('freqi').value=a.freq||'m';$('rate').value=a.rate;$('start').value=a.start||'';$('term').value=a.term||'';setM('add',a.addPer||a.add);setBank(a.bank||'');$('low').checked=!!a.low;$('lrate').value=a.lrate||1.4;$('lowo').style.display=a.low?'':'none';$('gov').checked=!!(a.gp||a.gf||a.notax);$('gp').value=a.gp||'';setM('gf',a.gf);$('notax').checked=!!a.notax;$('govo').style.display=$('gov').checked?'':'none';$('adv').open=!!(a.low||$('gov').checked);$('ft').textContent='자산 수정';$('save').textContent='수정 저장';$('cancel').style.display='';showTab('add');$('ft').scrollIntoView({behavior:'smooth'})}};
+ if(d.e){var a=S.assets.filter(function(o){return o.id==d.e})[0];if(!a)return;edit=a.id;$('type').value=a.type;$('type').dataset.pk='';$('pre').value='';fields();if(a.type==='pen'){$('pre').value={isa:'x4',pension:'x5',irp:'x6'}[a.pk]||'x4';fields()}$('name').value=a.name;setM('amt',a.per||a.amt);$('prod').value=a.prod||'';$('pkind').value=a.pk||'isa';$('pstart').value=a.ps||'';$('freq').value=a.freq||'m';fqh();$('freqi').value=a.freq||'m';$('rate').value=a.rate;$('start').value=a.start||'';$('term').value=a.term||'';setM('add',a.addPer||a.add);setBank(a.bank||'');$('low').checked=!!a.low;$('lrate').value=a.lrate||1.4;$('lowo').style.display=a.low?'':'none';$('gov').checked=!!(a.gp||a.gf||a.notax);$('gp').value=a.gp||'';setM('gf',a.gf);$('notax').checked=!!a.notax;$('govo').style.display=$('gov').checked?'':'none';$('adv').open=!!(a.low||$('gov').checked);hidM();$('ft').textContent='자산 수정';$('save').textContent='수정 저장';$('cancel').style.display='';showTab('add');window.scrollTo(0,0)}};
 $('clr').onclick=function(){if(Date.now()-TOFF<1000)return;var n=S.assets.length;if(!n){toast('지울 자산이 없어요');return}
  var o=document.createElement('div');o.className='cel';o.id='clrpop';o.setAttribute('role','alertdialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','clrt');
  o.innerHTML='<div class="cb clrb"><b id="clrt">자산 '+n+'개를 모두 지울까요?</b><p class="mu">지운 뒤에는 이 기기에 남지 않아요. 먼저 <b>백업 파일</b>을 저장해 두면 언제든 다시 불러올 수 있어요.</p><div style="display:grid;gap:8px"><button class="btn p" data-c="bk">먼저 백업하기</button><button class="btn dz" data-c="go">백업 없이 모두 지우기</button><button class="btn" data-c="no">취소</button></div></div>';
@@ -933,17 +1038,19 @@ $('clr').onclick=function(){if(Date.now()-TOFF<1000)return;var n=S.assets.length
   BAK=JSON.stringify(S.assets);try{localStorage.setItem('assets-v1-bak',BAK)}catch(e){}S.assets=[];save();render();$('undo').style.display='';
   toast('자산 '+n+'개를 모두 지웠어요',function(){$('undo').click()})};
  document.body.appendChild(o);o.querySelector('[data-c="bk"]').focus()};
-$('gsave').onclick=function(){var a=mv('gamt'),d=$('gdate').value;if(!(a>0)){$('gamt').focus();return}if(!d){$('gdate').focus();return}var yy=+d.split('-')[0];if(yy<2000||yy>2100){$('gdate').style.borderColor='var(--err)';$('gdate').focus();return}$('gdate').style.borderColor='';S.goal={amt:a,date:d};msMark();gedit=false;save();renderGoal();gview();$('gcard').scrollIntoView({behavior:'smooth',block:'start'})};
-// 목표 지우기: 되돌리기 없이 지웠다는 확인 알림만 보여요
+$('gsave').onclick=function(){var a=mv('gamt'),d=$('gdate').value;fOk('gamt');fOk('gdate');var bad=[];if(!(a>0))bad.push(['gamt','목표 금액을 적어 주세요 (예: 1억)']);
+ if(!d)bad.push(['gdate','언제까지 모을지 골라 주세요']);else if(d<=todayKey()||+d.split('-')[0]>2100)bad.push(['gdate','오늘보다 뒤의 날짜로 골라 주세요']);
+ if(bad.length){bad.forEach(function(b){fErr(b[0],b[1])});$(bad[0][0]).focus();return}S.goal={amt:a,date:d};msMark();gedit=false;save();renderGoal();gview();$('gcard').scrollIntoView({behavior:'smooth',block:'start'})};
 $('gclr').onclick=function(){var g=S.goal;S.goal=null;$('gamt').value='';$('gdate').value='';gedit=false;save();renderGoal();gview();
- if(g)toast('목표를 지웠어요')};
+ if(g)toast('목표를 지웠어요',function(){S.goal=g;setM('gamt',g.amt);$('gdate').value=g.date;save();renderGoal();gview()})};
 if(S.goal){setM('gamt',S.goal.amt);$('gdate').value=S.goal.date}
 $('gedit').onclick=function(){gedit=true;setM('gamt',S.goal.amt);$('gdate').value=S.goal.date;gview();$('gamt').focus()};
-$('gcan').onclick=function(){gedit=false;renderGoal();gview()};
+['gamt','gdate'].forEach(function(id){$(id).addEventListener('input',function(){fOk(id)})});
+$('gcan').onclick=function(){fOk('gamt');fOk('gdate');gedit=false;renderGoal();gview()};
 $('gpick').onclick=openPets;
 $('undo').onclick=function(){if(BAK){S.assets=JSON.parse(BAK);BAK=null;save();render();this.style.display='none'}};
 // 금액 칸에서 나가면 1,000,000 → 100만원처럼 한글 단위로 바꿔 보여 줘요(나중에 생기는 칸도 포함)
-document.addEventListener('focusout',function(e){var el=e.target;if(!el.classList||!el.classList.contains('mon')||!el.value.trim())return;var n=parseM(el.value);if(n>0){var f=fmtM(n);if(f!==el.value){el.value=f;el.dispatchEvent(new Event('input',{bubbles:true}))}}});
+document.addEventListener('focusout',function(e){var el=e.target;if(!el.classList||!el.classList.contains('mon')||!el.value.trim())return;var n=elM(el);if(n>0){var f=fmtM(n);if(f!==el.value){el.value=f;el.dispatchEvent(new Event('input',{bubbles:true}))}}});
 // 금액 칸: 숫자만 입력하면 쓰는 동안 바로 10,000,000처럼 쉼표를 찍어요("500만"처럼 한글 단위를 쓰면 그대로 둬요)
 document.addEventListener('input',function(e){var el=e.target;if(!el.classList||!el.classList.contains('mon'))return;var v=el.value;if(!/^[\d,]+$/.test(v))return;
  var pos=el.selectionStart==null?v.length:el.selectionStart,dg=v.slice(0,pos).replace(/,/g,'').length,raw=v.replace(/,/g,'').replace(/^0+(?=\d)/,''),f=raw.replace(/\B(?=(\d{3})+(?!\d))/g,',');
@@ -952,10 +1059,12 @@ document.addEventListener('input',function(e){var el=e.target;if(!el.classList||
 // 백업·복원 (파일은 이 기기 안에서만 만들고 읽어요. 서버 전송 없음)
 var LBK='assets-v1-lastbackup',PRE='assets-v1-before-restore';
 function bkInfo(){var t=null;try{t=localStorage.getItem(LBK)}catch(e){}
- $('bkinfo').innerHTML=t?'마지막 백업: <b>'+esc(t)+'</b>':'아직 백업한 적이 없어요. 휴대폰을 바꾸거나 브라우저 기록을 지우면 데이터가 사라질 수 있으니 가끔 백업해 두세요.';bkRemind(t);chkRemind()}
+ $('bkinfo').innerHTML=t?'마지막 백업: <b>'+esc(dotK(t))+'</b>':'아직 백업한 적이 없어요. 휴대폰을 바꾸거나 브라우저 기록을 지우면 데이터가 사라질 수 있으니 가끔 백업해 두세요.';bkRemind(t);chkRemind()}
 // 월 1회 잔액 체크: 값이 계속 바뀌는 자산(주식·펀드, ISA·연금, 현금·기타)만 한 화면에서 고쳐요.
 // 이번 달에 아직 안 했으면 홈 맨 위에 알려 줘요. "나중에"는 3일 동안 숨겨요
 function chkList(){return S.assets.filter(function(a){return !a.done&&(a.type==='inv'||a.type==='pen'||a.type==='cash')})}
+// 적은 금액: 숫자가 없으면 null(안 고친 것), 0은 '0원'으로 저장해요
+function chkVal(i){return/\d/.test(i.value)?elM(i):null}
 function chkCur(a){return Math.round(val(a,new Date()))}
 function chkRemind(){var el=$('chkr'),now=Date.now(),L=chkList(),mk=todayKey().slice(0,7);$('chkbtn').style.display=L.length?'':'none';
  // 알림은 한 번에 하나만: 백업 알림이 떠 있으면(데이터 보호가 먼저) 잔액 알림은 기다려요
@@ -964,23 +1073,27 @@ function chkRemind(){var el=$('chkr'),now=Date.now(),L=chkList(),mk=todayKey().s
  el.style.display='';$('chkgo').onclick=openChk;$('chkla').onclick=function(){S.chkSnooze=now+3*864e5;save();el.style.display='none'}}
 function openChk(){setTimeout(navSync,0);var L=chkList();$('chkh').hidden=!seen('chk');
  $('chkl').innerHTML=L.length?L.map(function(a){return'<div class="chki"><div class="cn"><span class="cd" style="background:'+TY[a.type][1]+'"></span>'+esc(a.name||TY[a.type][0])+'<small>'+(a.upd?'지난번 업데이트 '+fmtD(new Date(a.upd)):'아직 업데이트 안 함')+'</small></div>'+
-  '<input class="mon chkin'+(S.hide?' hidv':'')+'"data-id="'+a.id+'" inputmode="numeric" autocomplete="off" aria-label="'+esc(a.name||TY[a.type][0])+' 현재 금액" value="'+fmtM(chkCur(a))+'"><div class="cv" id="cv'+a.id+'"></div></div>'}).join(''):'<div class="emp">금액이 바뀌는 자산(주식·펀드, ISA·연금, 현금·기타)이 아직 없어요.</div>';
+  '<input class="mon chkin'+(S.hide?' hidv':'')+'"data-id="'+a.id+'" inputmode="numeric" autocomplete="off" aria-label="'+esc(a.name||TY[a.type][0])+' 현재 금액" value="'+(fmtM(chkCur(a))||'0원')+'"><div class="cv" id="cv'+a.id+'"></div></div>'}).join(''):'<div class="emp">금액이 바뀌는 자산(주식·펀드, ISA·연금, 현금·기타)이 아직 없어요.</div>';
  $('chkok').style.display=L.length?'':'none';
  [].forEach.call($('chkl').querySelectorAll('.chkin'),function(i){
   i.addEventListener('input',function(){chkDiff(i)});i.addEventListener('focus',function(){var s=i;setTimeout(function(){s.select()},0)});
-  i.addEventListener('blur',function(){if(!/^[\d,]*$/.test(i.value)){var n=parseM(i.value);i.value=n>0?fmtM(n):''}chkDiff(i)})});
- $('chkp').hidden=false;document.body.style.overflow='hidden';$('chkno').focus()}
-function chkDiff(i){var a=S.assets.filter(function(o){return o.id==i.dataset.id})[0],n=parseM(i.value),o=chkCur(a),d=n-o;
- $('cv'+a.id).innerHTML=n>0&&d?'이전 '+krwRaw(o)+' → <b>'+(d>0?'+':'−')+krwRaw(Math.abs(d))+'</b>':''}
+  i.addEventListener('blur',function(){var n=chkVal(i);if(n===null)n=chkCur(S.assets.filter(function(o){return o.id==i.dataset.id})[0]);i.value=n>0?fmtM(n):'0원';chkDiff(i)})});
+ $('chkp').hidden=false;document.body.style.overflow='hidden';$('chkt').focus({preventScroll:true});$('chkp').scrollTop=0;$('chkp').firstElementChild.scrollTop=0}
+function chkDiff(i){var a=S.assets.filter(function(o){return o.id==i.dataset.id})[0],n=chkVal(i),o=chkCur(a),d=n-o;
+ $('cv'+a.id).innerHTML=n===null||!d?'':S.hide?'금액이 바뀌었어요':krwRaw(o)+' → <b>'+krwRaw(n)+'</b> ('+(d>0?'+':'−')+krwRaw(Math.abs(d))+')'}
+// 금액 가리기 중에는 목표·자산 수정 칸의 원래 금액도 가려요. 새로 적는 동안만 보여요
+function hidM(){$('gamt').classList.toggle('hidv',!!S.hide);['amt','add','gf'].forEach(function(id){$(id).classList.toggle('hidv',!!(S.hide&&edit))})}
+document.addEventListener('input',function(e){var c=e.target.classList;if(c&&c.contains('hidv')){c.remove('hidv');e.target.dataset.h=1}});
+document.addEventListener('focusout',function(e){var i=e.target;if(i.dataset&&i.dataset.h){delete i.dataset.h;if(S.hide)i.classList.add('hidv')}});
 function closeChk(){setTimeout(navSync,0);$('chkp').hidden=true;document.body.style.overflow='';$('chkno').textContent='닫기';delete $('chkno').dataset.c;var w=$('chkw');if(w)w.remove()}
 // 바꾼 금액이 있는데 닫으려 하면 바로 닫지 않고 한 번 더 물어봐요(실수로 닫아 입력이 사라지지 않게)
-function chkDirty(){return[].some.call($('chkl').querySelectorAll('.chkin'),function(i){var a=S.assets.filter(function(o){return o.id==i.dataset.id})[0],n=parseM(i.value);return a&&n>0&&n!==chkCur(a)})}
+function chkDirty(){return[].some.call($('chkl').querySelectorAll('.chkin'),function(i){var a=S.assets.filter(function(o){return o.id==i.dataset.id})[0],n=chkVal(i);return a&&n!==null&&n!==chkCur(a)})}
 function tryCloseChk(){var b=$('chkno');if(chkDirty()&&!b.dataset.c){b.dataset.c=1;b.textContent='저장 안 하고 닫기';var w=document.createElement('p');w.id='chkw';w.className='mu';w.setAttribute('role','status');w.style.margin='10px 0 0';w.textContent='바꾼 금액이 아직 저장되지 않았어요. 저장하려면 [저장]을 눌러 주세요.';b.parentNode.after(w);return}closeChk()}
 $('chkno').onclick=tryCloseChk;$('chkbtn').onclick=openChk;
 $('chkp').addEventListener('click',function(e){if(e.target===this)tryCloseChk()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('chkp').hidden)tryCloseChk()});
-$('chkok').onclick=function(){var T=new Date(),tk=todayKey(),b0=total(T),nch=0;
- [].forEach.call($('chkl').querySelectorAll('.chkin'),function(i){var a=S.assets.filter(function(o){return o.id==i.dataset.id})[0],n=parseM(i.value);if(!a||!(n>0))return;
+$('chkok').onclick=function(){var T=new Date(),tk=todayKey(),b0=total(T),nch=0,bf=[],bc=S.chk,bs=S.chkSnooze;
+ [].forEach.call($('chkl').querySelectorAll('.chkin'),function(i){var a=S.assets.filter(function(o){return o.id==i.dataset.id})[0],n=chkVal(i);if(!a||n===null)return;bf.push([a,a.amt,a.upd]);
   if(n!==chkCur(a)){
    // 현금에 적금 납입이 연결돼 있으면, 지금까지 빠져나간 금액을 더해 기준 금액을 맞춰요
    var sv=a.type==='cash'&&a.drain&&S.assets.filter(function(x){return x.id===a.drain})[0];a.amt=sv?n+sv.amt*paidN(sv,T):n;nch++}
@@ -988,7 +1101,7 @@ $('chkok').onclick=function(){var T=new Date(),tk=todayKey(),b0=total(T),nch=0;
  S.chk=tk.slice(0,7);delete S.chkSnooze;save();closeChk();render();
  // 끝났다는 확인: 바뀐 자산 수와 총자산 변화를 짧게 알려 줘요
  var dt=Math.round(total(T)-b0);
- toast('✅ '+(+tk.slice(5,7))+'월 잔액 업데이트 완료'+(nch?' · '+nch+'개 변경'+(S.hide||!dt?'':', 총자산 '+(dt>0?'+':'−')+krwRaw(Math.abs(dt))):' · 바뀐 금액 없음'))};
+ toast('✅ '+(+tk.slice(5,7))+'월 잔액 업데이트 완료'+(nch?' · '+nch+'개 변경'+(S.hide||!dt?'':', 총자산 '+(dt>0?'+':'−')+krwRaw(Math.abs(dt))):' · 바뀐 금액 없음'),nch?function(){bf.forEach(function(x){x[0].amt=x[1];x[0].upd=x[2]});S.chk=bc;S.chkSnooze=bs;save();render();toast('업데이트하기 전 금액으로 되돌렸어요')}:null)};
 // 백업 알림: 백업을 안 했거나 30일이 지나면 목표 카드 아래에 알려 줘요. 처음 쓰는 사람을 겁주지 않게, 자산을 처음 넣고 3일이 지났거나 자산이 3개 이상일 때부터 보여요. "나중에"는 7일 동안 숨겨요
 function bkRemind(t){var el=$('bkr'),now=Date.now();
  if(!S.assets.length||(S.bkSnooze&&S.bkSnooze>now)){el.style.display='none';return}
@@ -1001,6 +1114,80 @@ function bkRemind(t){var el=$('bkr'),now=Date.now();
 // 잔액 업데이트 알림은 총자산 카드 바로 아래, 백업 알림은 목표 카드 아래로 옮겨요(총자산과 목표가 먼저 보이게)
 (function(){var hc=document.querySelector('.w>.c');if(hc)hc.after($('chkr'));$('gcard').after($('bkr'))})();
 function isApp(){return(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true}
+// ===== 앱 잠금(숫자 4자리) =====
+// 비밀번호 자체는 저장하지 않고, 되돌릴 수 없게 바꾼 값만 이 기기에 저장해요. 백업 파일(S)에는 들어가지 않아요.
+// 잠깐 폰을 빌려줬을 때 화면을 가리는 용도예요. 자산 기록 자체를 암호로 바꾸지는 않아요
+var LKK='assets-v1-lock',LK={mode:'',step:'',pin:'',first:'',busy:false,at:0,tm:0};
+function lkGet(){try{var o=JSON.parse(localStorage.getItem(LKK));return o&&o.h&&o.s?o:null}catch(e){return null}}
+function lkPut(o){try{localStorage.setItem(LKK,JSON.stringify(o));return true}catch(e){return false}}
+function lkOK(){return!!(window.crypto&&crypto.subtle&&window.TextEncoder)}
+function lkHex(b){return[].map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
+function lkHash(pin,salt){var E=new TextEncoder();return crypto.subtle.importKey('raw',E.encode(pin),'PBKDF2',false,['deriveBits']).then(function(k){return crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:E.encode(salt),iterations:150000},k,256)}).then(lkHex)}
+var LKT={cur:['비밀번호를 눌러 주세요',''],new:['새 비밀번호 4자리를 눌러 주세요','생일처럼 남이 알기 쉬운 숫자는 피하는 게 좋아요'],again:['한 번 더 눌러 주세요','같은 숫자 4자리를 다시 눌러 주세요']};
+// mode: open(앱 열기) · new(켜기) · change(바꾸기) · off(끄기)
+function lkOpen(mode){LK.mode=mode;LK.first='';document.documentElement.classList.add('locked');document.documentElement.classList.remove('cover');lkStep(mode==='new'?'new':'cur');
+ if(mode==='open'&&lkBioOn())setTimeout(function(){if(LK.mode==='open'&&LK.step==='cur'&&!LK.pin&&!document.hidden)lkBio(true)},$('splash')?1500:350)}
+function lkClose(){clearInterval(LK.tm);if(LK.ab){try{LK.ab.abort()}catch(e){}LK.ab=null}LK.mode='';LK.pin='';LK.first='';document.documentElement.classList.remove('locked','cover');$('lkb').innerHTML='';if(NAV.cur==='s-lock')renderLock()}
+function lkStep(st,msg){LK.step=st;LK.pin='';var c=LKT[st],k=[1,2,3,4,5,6,7,8,9].map(function(n){return'<button type="button" data-n="'+n+'">'+n+'</button>'}).join('');
+ $('lkb').innerHTML='<svg class="lki" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2"/></svg><h2 id="lkt" tabindex="-1">'+(LK.mode!=='open'&&st==='cur'?'지금 '+c[0]:c[0])+'</h2><div class="lkm" id="lkm" role="status"></div><div class="lkd" id="lkd" role="img"><i></i><i></i><i></i><i></i></div>'+
+  '<div class="lkp">'+k+(LK.mode==='open'?(lkBioOn()?'<button type="button" class="t" data-n="bio" aria-label="얼굴이나 지문으로 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9.5v1"/><path d="M15 9.5v1"/><path d="M9 15a4.2 4.2 0 0 0 6 0"/></svg></button>':'<span></span>'):'<button type="button" class="t" data-n="x">취소</button>')+'<button type="button" data-n="0">0</button><button type="button" class="t" data-n="b" aria-label="한 글자 지우기">지우기</button></div>'+
+  (st==='cur'?'<button type="button" class="lkf" data-n="f">비밀번호를 잊었어요</button>':'');
+ lkSay(msg||c[1],!!msg);lkDots();$('lkt').focus({preventScroll:true});if(st==='cur')lkWait()}
+function lkSay(x,er){var m=$('lkm');if(m){m.textContent=x;m.classList.toggle('er',!!er)}}
+function lkDots(){var d=$('lkd');if(!d)return;[].forEach.call(d.children,function(i,n){i.className=n<LK.pin.length?'on':''});d.setAttribute('aria-label','4자리 중 '+LK.pin.length+'자리 입력')}
+function lkShake(){var d=$('lkd');d.classList.remove('no');void d.offsetWidth;d.classList.add('no')}
+// 5번 틀릴 때마다 30초 쉬어요. 앱을 껐다 켜도 남은 시간은 그대로예요
+function lkWait(){clearInterval(LK.tm);function f(){var o=lkGet(),l=o&&o.u?Math.ceil((o.u-Date.now())/1000):0;if(l>30)l=30;[].forEach.call($('lkb').querySelectorAll('.lkp [data-n]'),function(b){b.disabled=l>0&&b.dataset.n!=='x'&&b.dataset.n!=='bio'});
+  if(l>0){lkSay('5번 틀렸어요. '+l+'초 뒤에 다시 눌러 주세요',true);return true}if(LK.held){LK.held=false;lkSay('이제 다시 눌러 주세요')}clearInterval(LK.tm);return false}
+ if(f()){LK.held=true;LK.tm=setInterval(f,500)}}
+function lkHeld(){var o=lkGet();return LK.step==='cur'&&o&&o.u>Date.now()}
+function lkKey(n){if(!LK.mode||LK.busy)return;
+ if(n==='x'){lkClose();return}if(n==='bio'){lkBio(false);return}if(n==='f'){lkForgot();return}
+ if(n==='back'){lkStep('cur');return}if(n==='wipe'){lkWipe();return}
+ if(!$('lkd')||lkHeld())return;
+ if(n==='b'){LK.pin=LK.pin.slice(0,-1);lkDots();return}
+ if(LK.pin.length>=4)return;LK.pin+=n;lkDots();if(LK.pin.length===4){LK.busy=true;setTimeout(lkDone,120)}}
+function lkDone(){var pin=LK.pin;function end(){LK.busy=false}
+ if(LK.step==='new'){LK.first=pin;end();lkStep('again');return}
+ if(LK.step==='again'){if(pin!==LK.first){end();lkStep('new','두 번 누른 숫자가 달라요. 처음부터 다시 눌러 주세요');lkShake();return}
+  var s=lkHex(crypto.getRandomValues(new Uint8Array(16))),was=LK.mode;lkHash(pin,s).then(function(h){end();if(!lkPut({v:1,s:s,h:h,f:0,u:0,b:was==='change'&&(lkGet()||{}).b||''})){lkStep('new','저장하지 못했어요. 다시 시도해 주세요');return}lkClose();toast(was==='change'?'비밀번호를 바꿨어요':'앱 잠금을 켰어요')}).catch(function(){end();lkStep('new','저장하지 못했어요. 다시 시도해 주세요')});return}
+ var o=lkGet();if(!o){end();lkClose();return}
+ lkHash(pin,o.s).then(function(h){end();if(h===o.h){o.f=0;o.u=0;lkPut(o);var m=LK.mode;if(m==='change'){lkStep('new');return}if(m==='off'){try{localStorage.removeItem(LKK)}catch(e){}}lkClose();if(m==='off')toast('앱 잠금을 껐어요');return}
+  o.f=(o.f||0)+1;var x=o.f%5;if(!x)o.u=Date.now()+3e4;lkPut(o);LK.pin='';lkDots();lkShake();if(x)lkSay('비밀번호가 달라요 (5번 중 '+x+'번 틀림)',true);else lkWait()}).catch(function(){end();LK.pin='';lkDots();lkSay('확인하지 못했어요. 다시 눌러 주세요',true)})}
+// ── 얼굴·지문으로 열기: 휴대폰의 얼굴·지문 확인 창을 빌려 써요. 얼굴·지문 정보는 앱이 받지 않고, 확인됐다는 결과만 받아요
+var BIO=false;function lkBioOn(){var o=lkGet();return!!(o&&o.b&&window.PublicKeyCredential&&navigator.credentials)}
+try{if(window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable)PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(function(v){BIO=!!v;if(NAV.cur==='s-lock'&&!LK.mode)renderLock()}).catch(function(){})}catch(e){}
+function lkRnd(n){return crypto.getRandomValues(new Uint8Array(n))}
+function lkB64(b){return btoa(String.fromCharCode.apply(null,new Uint8Array(b)))}
+function lkUn(x){return Uint8Array.from(atob(x),function(c){return c.charCodeAt(0)})}
+function lkBioSet(btn){if(btn.disabled)return;btn.disabled=true;
+ var pr;try{pr=navigator.credentials.create({publicKey:{challenge:lkRnd(32),rp:{name:'시드로그'},user:{id:lkRnd(16),name:'시드로그 앱 잠금',displayName:'시드로그 앱 잠금'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},attestation:'none',timeout:60000}})}catch(e){pr=Promise.reject(e)}
+ pr.then(function(c){var o=lkGet();if(!c||!o)throw 0;o.b=lkB64(c.rawId);if(!lkPut(o))throw 0;renderLock();toast('이제 얼굴이나 지문으로 열 수 있어요')}).catch(function(){renderLock();toast('등록하지 못했어요. 휴대폰에 얼굴이나 지문이 등록돼 있는지 확인해 주세요')})}
+// auto: 앱을 열자마자 저절로 띄운 경우. 취소하거나 휴대폰이 막으면 조용히 비밀번호를 기다려요
+function lkBio(auto){var o=lkGet();if(!o||!o.b||LK.mode!=='open')return;if(LK.ab){try{LK.ab.abort()}catch(e){}}
+ var ab=LK.ab=window.AbortController?new AbortController():{signal:undefined,abort:function(){}},ch=lkRnd(32),pr;
+ try{pr=navigator.credentials.get({signal:ab.signal,publicKey:{challenge:ch,allowCredentials:[{type:'public-key',id:lkUn(o.b),transports:['internal']}],userVerification:'required',timeout:60000}})}catch(e){pr=Promise.reject(e)}
+ pr.then(function(c){if(LK.ab!==ab||LK.mode!=='open')return;LK.ab=null;var r=c&&c.response,d=r&&new Uint8Array(r.authenticatorData),j=r&&JSON.parse(new TextDecoder().decode(r.clientDataJSON));
+  // 이번에 보낸 확인 요청에 대한 답인지, 얼굴·지문(또는 화면 잠금) 확인을 실제로 거쳤는지 살펴요
+  if(!d||!(d[32]&4)||lkB64(c.rawId)!==o.b||j.challenge.replace(/-/g,'+').replace(/_/g,'/')!==lkB64(ch).replace(/=+$/,''))throw 0;
+  o=lkGet();if(o){o.f=0;o.u=0;lkPut(o)}lkClose()}).catch(function(){if(LK.ab!==ab&&LK.ab)return;LK.ab=null;if(!auto&&LK.mode==='open'&&LK.step==='cur'&&!lkHeld())lkSay('확인하지 못했어요. 비밀번호를 눌러 주세요',true)})}
+// 잊었을 때: 서버가 없어서 찾아 줄 수 없어요. 두 번 확인한 뒤 앱을 비우고 백업 파일로 되살리게 해요
+function lkForgot(){clearInterval(LK.tm);$('lkb').innerHTML='<h2 id="lkt" tabindex="-1">비밀번호는 찾을 수 없어요</h2><p class="lkm" style="text-align:left">비밀번호는 이 기기에만 저장돼 있어서 알려 드릴 방법이 없어요.<br><br>앱을 초기화하면 다시 쓸 수 있지만, <b>자산 기록과 목표가 모두 지워져요.</b> 백업 파일이 있으면 초기화한 뒤 설정 → 백업·복원에서 되살릴 수 있어요.</p><div class="lkx"><button type="button" class="btn p" data-n="back">돌아가기</button><button type="button" class="btn" data-n="wipe">앱 초기화</button></div>';LK.sure=false;$('lkt').focus({preventScroll:true})}
+function lkWipe(){var b=$('lkb').querySelector('[data-n="wipe"]');if(!LK.sure){LK.sure=true;b.textContent='정말 모두 지우고 초기화할게요';b.style.color='var(--err)';b.style.borderColor='var(--err)';return}
+ // 매달 알림은 서버에 등록돼 있으니, 나중에 끌 수 있게 그 정보만 남겨요
+ S=Object.assign({assets:[],tax:true,yrs:10,goal:null},S.push?{push:S.push}:{});save();[LBK,PRE,'assets-v1-bak','assets-v1-broken',LKK].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});location.reload()}
+$('lock').addEventListener('click',function(e){var b=e.target.closest('[data-n]');if(b&&!b.disabled)lkKey(b.dataset.n)});
+document.addEventListener('keydown',function(e){if(!LK.mode)return;if(e.key==='Escape'){e.stopPropagation();if(LK.mode!=='open')lkClose();return}if(e.ctrlKey||e.metaKey||e.altKey)return;if(/^[0-9]$/.test(e.key))lkKey(e.key);else if(e.key==='Backspace'){e.preventDefault();lkKey('b')}},true);
+// 다른 앱으로 나가면 화면을 가리고, 1분 넘게 지나서 돌아오면 다시 물어봐요
+document.addEventListener('visibilitychange',function(){var H=document.documentElement.classList;if(!lkGet()||LK.mode==='open')return;if(document.hidden){LK.at=Date.now();H.add('cover');return}
+ if(LK.at&&Date.now()-LK.at>=6e4)lkOpen('open');else H.remove('cover')});
+function renderLock(){var o=lkGet(),b=null;try{b=localStorage.getItem(LBK)}catch(e){}
+ $('lockbox').innerHTML=!lkOK()&&!o?'<div class="mu">이 브라우저에서는 앱 잠금을 쓸 수 없어요.</div>':
+  '<div class="mu">'+(o?'<b>켜져 있어요.</b> 앱을 열 때, 그리고 1분 넘게 다른 앱을 쓰다 돌아올 때 비밀번호를 물어봐요.':'앱을 열 때 숫자 4자리를 물어봐요. 폰을 잠깐 빌려줘도 자산이 보이지 않아요.')+'</div>'+
+  '<div class="lkn"><b>비밀번호를 잊으면 찾을 수 없어요.</b> 앱을 초기화하고 백업 파일로 되살려야 하니, '+(b?'백업을 가끔 새로 해 두세요. (마지막 백업 '+esc(b)+')':'먼저 백업해 두세요.')+' 백업 파일에는 비밀번호가 걸리지 않아요.</div>'+
+  (o&&(o.b||BIO)?'<div class="mu" style="margin-bottom:12px">'+(o.b?'<b>얼굴·지문으로도 열려요.</b> ':'')+'얼굴·지문이 안 되면 휴대폰 화면 잠금 비밀번호로도 열릴 수 있어요. 얼굴·지문 정보는 앱에 저장되지 않아요.</div>':!o&&BIO?'<div class="mu" style="margin-bottom:12px">잠금을 켜면 얼굴이나 지문으로도 열 수 있어요.</div>':'')+
+  '<div class="bt">'+(o?(o.b?'<button type="button" class="btn" data-lk="bioff">얼굴·지문으로 열기 끄기</button>':BIO?'<button type="button" class="btn p" data-lk="bion">얼굴·지문으로 열기 켜기</button>':'')+'<button type="button" class="btn" data-lk="change">비밀번호 바꾸기</button><button type="button" class="btn" data-lk="off">잠금 끄기</button>':'<button type="button" class="btn p" data-lk="new">잠금 켜기</button>')+(b?'':'<button type="button" class="btn" data-go="bkout">백업하러 가기</button>')+'</div>'}
+$('lockbox').addEventListener('click',function(e){var b=e.target.closest('[data-lk]');if(!b)return;var k=b.dataset.lk;if(k==='bion'){lkBioSet(b);return}if(k==='bioff'){var o=lkGet();if(o){o.b='';lkPut(o)}renderLock();toast('이제 비밀번호로만 열려요');return}lkOpen(k)});
 // ===== 휴대폰 뒤로 가기(버튼·화면 밀기) =====
 // 지나온 화면을 순서대로 쌓아요. 예: 홈 → 설정 → 매달 알림. 화면을 밀면 폰이 '바로 전 화면' 그림을 먼저 보여 주기 때문에,
 // 브라우저 기록 한 칸이 앱 화면 하나와 꼭 맞아야 엉뚱한 화면이 보이거나 멈칫하지 않아요. 뒤로 가는 중에는 새 기록을 쌓지 않아요
@@ -1012,7 +1199,7 @@ function navTo(t){if(!NAV||t===NAV.cur)return;var from=NAV.cur;
   if(!isSub(t))NAV.stack=t==='home'?['home']:['home',t];
   else if(k>0)NAV.stack.length=k+1;else NAV.stack.push(t);
   if(t==='tips')NAV.tf=from}
- if(t==='add'&&from!=='tips'){NAV.warn=0;setTimeout(function(){NAV.form=formSnap()},0)}NAV.cur=t}
+ if(t==='add'&&from!=='tips'){NAV.warn=0;if(NAV.keep)NAV.keep=0;else setTimeout(function(){NAV.form=formSnap()},0)}NAV.cur=t}
 function formSnap(){return[].map.call(document.querySelectorAll('.w>.c[data-tab="add"] input,.w>.c[data-tab="add"] select'),function(i){return i.type==='checkbox'?i.checked:i.value}).join('|')}
 // 앱이 직접 기록을 옮길 때. 도착하면 popstate에서 navSync가 다시 맞춰요
 function navGo(n){var id=NAV.pend=Date.now()+Math.random();history.go(n);setTimeout(function(){if(NAV.pend===id){NAV.pend=0;navSync()}},800)}
@@ -1026,6 +1213,8 @@ window.addEventListener('popstate',function(){
  // 앞으로 밀기: 바로 다음 화면만 다시 열어요
  if(i>top){var f=history.state.t;if(i>top+1||!f||f==='#chk'){navGo(top-i);return}NAV.stack.push(f)}
  else{
+  // 비밀번호를 정하던 중이면 그 화면만 닫고, 잠긴 상태면 그대로 있어요
+  if(LK.mode){if(LK.mode!=='open')lkClose();navGo(top-i);return}
   // 열린 창부터 닫아요. 화면은 그대로 두고 기록만 제자리로 돌려요
   if(!$('chkp').hidden){tryCloseChk();if($('chkp').hidden)navSync();else navGo(top-i);return}
   if(m=$('pmodal')||$('rpop')||$('ipop')||$('clrpop')){m.remove();navGo(top-i);return}
@@ -1048,7 +1237,8 @@ function tabOf(t){if(t==='add')return'assets';if(t.indexOf('s-')===0)return'set'
 function setMenu(){var b=null;try{b=localStorage.getItem(LBK)}catch(e){}
  $('smv-disp').textContent=S.tax?'세후 금액':'세전 금액';
  $('smv-push').textContent=S.push?'매달 '+S.push.day+'일':'꺼짐';
- $('smv-bk').textContent=b?b+' 백업':'아직 안 했어요';$('smv-bk').classList.toggle('warn',!b);
+ $('smv-lock').textContent=lkGet()?'켜짐':'꺼짐';
+ $('smv-bk').textContent=b?dotK(b):'아직 안 했어요';$('smv-bk').classList.toggle('warn',!b);
 }
 document.addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(b)showTab(b.dataset.s)});
 document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b)goSet(b.dataset.go)});// ===== 매달 알림(푸시) =====
@@ -1085,7 +1275,7 @@ $('pushbox').addEventListener('click',function(e){var b=e.target.closest('button
 $('pushbox').addEventListener('change',function(e){if(e.target.id!=='pday'||!S.push)return;var day=+e.target.value;pushBusy(true);
  getSub().then(function(sub){return pushSave(day,sub)}).then(function(){pushMsg('알림 날짜를 매달 '+day+'일로 바꿨어요.');renderPush()}).catch(function(){pushMsg(PUSH_NET);renderPush()})});
 renderPush();$('bkout').onclick=function(){var tk=todayKey(),fn='asset-backup-'+tk+'.json',o={app:'asset-manager',format:1,exportedAt:new Date().toISOString(),data:S},
- txt=JSON.stringify(o,null,2),done=function(m){try{localStorage.setItem(LBK,fmtD(new Date()))}catch(e){}bkInfo();$('bkmsg').textContent=m};
+ txt=JSON.stringify(o,null,2),done=function(m){try{localStorage.setItem(LBK,fmtS(new Date()))}catch(e){}bkInfo();$('bkmsg').textContent=m};
  // 홈 화면 앱으로 열었을 때는 휴대폰의 공유 창으로 파일을 저장해요(아이폰 앱 모드에서는 일반 다운로드가 안 될 수 있어서)
  var file=null;try{file=new File([txt],fn,{type:'application/json'})}catch(e){}
  if(isApp()&&file&&navigator.canShare&&navigator.canShare({files:[file]})){
@@ -1118,7 +1308,7 @@ $('bkundo').onclick=function(){var p=null;try{p=JSON.parse(localStorage.getItem(
 //   본문이 비어 있으면 "내용 준비 중"으로 보여요.
 // 꿀팁 글 조각: 요약(tSum), 나란히 두 칸(tPair), 막대 비교(tBars), 항목 줄(tRows), 꿀팁(tHint), 확인할 점(tNote)
 // 글자 크기는 큰 글씨·본문·작은 글씨 세 가지만 써요
-function tSum(x){return'<p class="tsum">'+x+'</p>'}
+function tSum(x){return'<p class="tsum"><small>한 줄 요약</small>'+x+'</p>'}
 function tPair(r){return'<div class="tpair">'+r.map(function(x){return'<div>'+(x[3]||'')+'<span>'+x[0]+'</span><strong>'+x[1]+'</strong><span>'+x[2]+'</span></div>'}).join('')+'</div>'}
 function tBars(r){return'<div class="tbars">'+r.map(function(x){return'<div><span>'+x[0]+'</span><strong>'+x[1]+'</strong><i aria-hidden="true"><b style="width:'+x[2]+'%;background:var('+x[3]+')"></b></i></div>'}).join('')+'</div>'}
 function tRows(r){return'<dl class="trows">'+r.map(function(x){return'<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>'}).join('')+'</dl>'}
@@ -1128,40 +1318,40 @@ function tNote(x){return'<p class="tnote">'+x+'</p>'}
 var T_DEP='<svg viewBox="0 0 96 48" aria-hidden="true"><rect x="8" y="4" width="80" height="44" rx="5" fill="var(--c-dep)"/></svg>',
  T_SAV='<svg viewBox="0 0 96 48" aria-hidden="true">'+[0,1,2,3,4].map(function(i){return'<rect x="'+(8+i*17)+'" y="'+(39-i*8.75)+'" width="12" height="'+(9+i*8.75)+'" rx="3" fill="var(--c-sav)"/>'}).join('')+'</svg>';
 var TIPS=[
- {c:'기초',t:'예금 vs 적금, 뭐가 다를까?',d:'2026.12',b:
+ {c:'기초',t:'예금 vs 적금, 뭐가 다를까?',d:'2026년 12월',b:
   tSum('목돈이 있으면 예금,<br>지금부터 모으면 적금')+
   tPair([['예금','한 번에','목돈을 넣어 둬요',T_DEP],['적금','매달 조금씩','모아서 목돈을 만들어요',T_SAV]])+
-  '<h3>금리가 같아도 이자는 달라요</h3><p>1,200만 원을 연 4%로 1년 넣었을 때,<br>세금 떼기 전 이자예요.</p>'+
-  tBars([['예금','48만 원',100,'--c-dep'],['적금 (매달 100만 원)','26만 원',54,'--c-sav']])+
+  '<h3>금리가 같아도 이자는 달라요</h3><p>1,200만원을 연 4%로 1년 넣었을 때,<br>세금 떼기 전 이자예요.</p>'+
+  tBars([['예금','48만원',100,'--c-dep'],['적금 (매달 100만원)','26만원',54,'--c-sav']])+
   tHint('적금은 마지막 달에 넣은 돈에 이자가 거의 안 붙어요. 그래서 예금의 <b>절반쯤</b>이에요.')},
- {c:'세금',t:'예·적금 이자, 세금 줄이고 싶다면?',d:'2026.12',b:
+ {c:'세금',t:'예·적금 이자, 세금 줄이고 싶다면?',d:'2026년 12월',b:
   tSum('조합원이 되면<br>이자 세금이 확 줄어요')+
-  '<h3>이자 10만 원에서 떼는 세금</h3>'+
+  '<h3>이자 10만원에서 떼는 세금</h3>'+
   tBars([['일반 은행 15.4%','1만 5,400원',100,'--c-cash'],['조합원 1.4%','1,400원',9.1,'--ac']])+
   '<h3>조합원, 이렇게 해요</h3>'+
-  tRows([['어디서','농협·수협·신협·새마을금고'],['방법','창구에서 출자금을 내고 가입해요 (금액은 조합마다 달라요)'],['한도','한 사람당 예·적금 합쳐 <b>3천만 원</b>까지. 넘는 돈은 15.4%예요'],['주의','소득이 높으면 세율이 조금 더 붙을 수 있어요']])+
+  tRows([['어디서','농협·수협·신협·새마을금고'],['방법','창구에서 출자금을 내고 가입해요 (금액은 조합마다 달라요)'],['한도','한 사람당 예·적금 합쳐 <b>3천만원</b>까지. 넘는 돈은 15.4%예요'],['주의','소득이 높으면 세율이 조금 더 붙을 수 있어요']])+
   tHint('자산을 추가할 때 <b>조합원 저율과세</b>에 체크하면 줄어든 세금으로 계산해 줘요.')+
   tNote('조건은 바뀔 수 있으니 가입 전에 창구에서 꼭 확인하세요.')},
- {c:'세금',t:'ISA·연금저축, 왜 다들 하라는 걸까?',d:'2026.12',b:
+ {c:'세금',t:'ISA·연금저축, 왜 다들 하라는 걸까?',d:'2026년 12월',b:
   tSum('돈을 오래 묶어 두면<br>세금을 아껴 줘요')+
-  tPair([['ISA','세금 0원','번 돈 200만 원까지'],['연금저축','최대 99만 원','600만 원 넣으면 환급']])+
+  tPair([['ISA','세금 0원','번 돈 200만원까지'],['연금저축','최대 99만원','600만원 넣으면 환급']])+
   '<h3>ISA</h3><p>예금·펀드·ETF를 한 바구니에 담는 계좌예요.</p>'+
-  tRows([['기간','<b>3년</b>은 유지해야 혜택을 받아요'],['한도','1년에 2천만 원까지 넣어요'],['세금','번 돈 200만 원(서민형 400만 원)까지 <b>0원</b>. 넘으면 9.9%만 내요 (보통은 15.4%)']])+
+  tRows([['기간','<b>3년</b>은 유지해야 혜택을 받아요'],['한도','1년에 2천만원까지 넣어요'],['세금','번 돈 200만원(서민형 400만원)까지 <b>0원</b>. 넘으면 9.9%만 내요 (보통은 15.4%)']])+
   '<h3>연금저축·IRP</h3><p>노후를 위해 모으는 계좌예요.</p>'+
-  tRows([['혜택','넣은 돈의 <b>13.2~16.5%</b>를 연말정산 때 돌려받아요'],['한도','연금저축 1년 600만 원, IRP와 합쳐 900만 원까지'],['기간','<b>55세 이후</b>에 연금으로 받아요'],['주의','중간에 깨면 돌려받은 세금을 토해 낼 수 있어요']])+
+  tRows([['혜택','넣은 돈의 <b>13.2~16.5%</b>를 연말정산 때 돌려받아요'],['한도','연금저축 1년 600만원, IRP와 합쳐 900만원까지'],['기간','<b>55세 이후</b>에 연금으로 받아요'],['주의','중간에 깨면 돌려받은 세금을 토해 낼 수 있어요']])+
   tHint('종류를 <b>ISA·연금</b>으로 추가하면 돌려받을 세금도 계산해 줘요 (연금저축·IRP).')+
   tNote('한도와 세율은 바뀔 수 있으니 가입 전 금융사에서 꼭 확인하세요.')},
- {c:'세금',t:'이자소득, 왜 꼭 확인해야 할까?',d:'2026.12',b:
-  tSum('1년 이자가 2천만 원 넘으면<br>세금이 더 붙을 수 있어요')+
-  '<h3>이자 100만 원, 실제로는</h3>'+
-  tBars([['은행이 말한 이자','100만 원',100,'--c-cash'],['세금 15.4% 떼고 받는 돈','84만 6천 원',84.6,'--ac']])+
+ {c:'세금',t:'이자소득, 왜 꼭 확인해야 할까?',d:'2026년 12월',b:
+  tSum('1년 이자가 2천만원 넘으면<br>세금이 더 붙을 수 있어요')+
+  '<h3>이자 100만원, 실제로는</h3>'+
+  tBars([['은행이 말한 이자','100만원',100,'--c-cash'],['세금 15.4% 떼고 받는 돈','84만 6천원',84.6,'--ac']])+
   '<h3>이자는 받은 해에 몰려요</h3>'+
   tPair([['가입','2025년','이자 0원'],['만기','2027년','이자를 한꺼번에 받아요']])+
   '<p>이 이자는 모두 <b>2027년 소득</b>이에요. 만기가 한 해에 몰리면 그해 이자만 확 커져요.</p>'+
-  '<h3>1년에 2천만 원을 넘으면</h3>'+
-  tRows([['세금','이자·배당에서 넘는 부분을 다른 소득과 합쳐 다시 계산해요 (금융소득종합과세). 소득이 많을수록 세율이 높아요'],['건보료','오르거나 피부양자 자격에 영향을 줄 수 있어요'],['안심','연 3% 예금이 <b>6억 원</b>쯤 있어야 넘는 금액이에요. 처음 모으는 단계라면 걱정하지 않아도 돼요']])+
-  '<h3>가까워지면 앱이 먼저 알려 드릴게요</h3><p>한 해 이자가 <b>1천만 원</b>을 넘으면 이자 탭의 그해 줄 아래에 막대가 나타나요. 막대가 안 보이면 아직 한참 멀었다는 뜻이니 마음 놓으세요.</p>'+
-  tHint('큰 예금이 여러 개라면 만기를 <b>여러 해로 나누세요.</b> 비과세·저율과세 상품의 이자는 2천만 원 계산에서 빠져요.')+
+  '<h3>1년에 2천만원을 넘으면</h3>'+
+  tRows([['세금','이자·배당에서 넘는 부분을 다른 소득과 합쳐 다시 계산해요 (금융소득종합과세). 소득이 많을수록 세율이 높아요'],['건보료','오르거나 피부양자 자격에 영향을 줄 수 있어요'],['안심','연 3% 예금이 <b>6억원</b>쯤 있어야 넘는 금액이에요. 처음 모으는 단계라면 걱정하지 않아도 돼요']])+
+  '<h3>가까워지면 앱이 먼저 알려 드릴게요</h3><p>한 해 이자가 <b>1천만원</b>을 넘으면 이자 탭의 그해 줄 아래에 막대가 나타나요. 막대가 안 보이면 아직 한참 멀었다는 뜻이니 마음 놓으세요.</p>'+
+  tHint('큰 예금이 여러 개라면 만기를 <b>여러 해로 나누세요.</b> 비과세·저율과세 상품의 이자는 2천만원 계산에서 빠져요.')+
   tNote('세율과 기준은 바뀔 수 있으니 정확한 건 국세청이나 금융기관에서 확인하세요.')},
  {c:'정책',t:'새로 나온 정부 지원 저축 상품',d:'',b:''}
 ];
@@ -1171,21 +1361,44 @@ function renderTips(){var TP=TIPS.filter(function(x){return x.b}),few=TP.length<
  var cs=['전체'].concat(TP.map(function(x){return x.c}).filter(function(v,i,a){return a.indexOf(v)===i}));
  $('tcat').style.display=few?'none':'';$('tcat').innerHTML=cs.map(function(c){return'<button type="button" data-tc="'+esc(c)+'" class="'+(c===TIP_C?'on':'')+'" aria-pressed="'+(c===TIP_C)+'">'+esc(c)+'</button>'}).join('');
  var L=TP.filter(function(x){return TIP_C==='전체'||x.c===TIP_C});
- var tl=$('tiplist');if(tl)tl.innerHTML=TP.map(function(x){return'<button type="button" class="tipr" data-tip="'+esc(x.t)+'"><span class="tg">'+esc(x.c)+'</span><span>'+esc(x.t)+'</span><i aria-hidden="true">›</i></button>'}).join('');
-  $('tips').innerHTML=L.map(function(x){return'<details class="tip"><summary><span><span class="tg">'+esc(x.c)+'</span>'+esc(x.t)+'</span></summary><div class="tb">'+(x.b||'<p class="mu">내용 준비 중이에요. 곧 채워질 예정이에요 ✍️</p>')+(x.d?'<div class="mu">'+esc(x.d)+' 기준</div>':'')+'</div></details>'}).join('')}
+  $('tips').innerHTML=L.map(function(x){return'<details class="tip"><summary><h2>'+esc(x.t)+'</h2></summary><div class="tb">'+(x.b||'<p class="mu">내용 준비 중이에요. 곧 채워질 예정이에요 ✍️</p>')+(x.d?'<div class="mu">'+esc(x.d)+' 기준</div>':'')+'</div></details>'}).join('')}
 // 펼친 글이 화면에 다 들어가면 꿀팁 카드 제목부터 보이게, 길면 글 제목이 화면 위에서 조금 떨어져 보이게 올려요
 function tipScroll(d){var c=d.closest('.c'),y=window.scrollY,ct=c.getBoundingClientRect().top+y,dt=d.getBoundingClientRect().top+y,db=d.getBoundingClientRect().bottom+y,vh=window.innerHeight-90;window.scrollTo(0,Math.max(0,db-ct+16<=vh?ct-16:dt-56))}
 // 꿀팁 바로가기: 꿀팁 탭으로 가서 그 글을 펼쳐 보여 줘요(쓰던 입력 내용은 그대로 남아요)
 document.addEventListener('click',function(e){var b=e.target.closest('[data-tip]');if(!b)return;TIP_C='전체';renderTips();showTab('tips');var d=[].filter.call($('tips').querySelectorAll('details'),function(x){return x.querySelector('summary').textContent.indexOf(b.dataset.tip)>=0})[0];if(d){d.open=true;setTimeout(function(){tipScroll(d);d.querySelector('summary').focus({preventScroll:true})},0)}});
 $('tcat').onclick=function(e){var b=e.target.closest('[data-tc]');if(b){TIP_C=b.dataset.tc;renderTips()}};
 renderTips();
-var TABMAP=['home','home','home','int','assets','assets','assets','add','tips','set','s-disp','s-push','s-bk','x','set'];
+var TABMAP=['home','home','home','int','assets','assets','assets','add','tips','set','s-disp','s-push','s-lock','s-bk','set'];
 Array.prototype.forEach.call(document.querySelectorAll('.w>.c'),function(c,i){c.dataset.tab=TABMAP[i]});
 // 탭마다 맨 위 제목이 바뀌어서 지금 어느 화면인지 알 수 있어요
-var TTL={home:'시드로그',assets:'내 자산',add:'내 자산',int:'이자',tips:'재테크 꿀팁',set:'설정','s-disp':'표시 설정','s-push':'매달 알림','s-bk':'백업·복원'};
-function showTab(t){navTo(t);if(t==='set')setMenu();$('ttl').textContent=TTL[t]||TTL.home;$('logo').style.display=TTL[t]&&t!=='home'?'none':'';$('bkr').classList.toggle('offtab',t!=='home');$('chkr').classList.toggle('offtab',t!=='home');$('ttlbk').hidden=!(t==='tips'||t.indexOf('s-')===0);Array.prototype.forEach.call(document.querySelectorAll('.w>.c'),function(c){c.style.display=c.dataset.tab===t?'':'none'});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){var on=b.dataset.t===tabOf(t);b.className=on?'on':'';b.setAttribute('aria-current',on?'page':'false')});window.scrollTo(0,0);navSync()}
-(function(){var nav=document.createElement('nav');nav.id='tabs';nav.setAttribute('aria-label','화면 이동');nav.innerHTML=[['home','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg>','홈'],['assets','<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="18" height="13" rx="2.5"/><path d="M8.5 6.5V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5"/><path d="M3 12h18"/></svg>','내 자산'],['int','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg>','이자'],['set','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>','설정']].map(function(x){return'<button data-t="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join('');nav.onclick=function(e){var b=e.target.closest('button');if(b)showTab(b.dataset.t)};document.body.appendChild(nav)})();
-reset();render();showTab('home');
+var TTL={home:'시드로그',assets:'내 자산',add:'내 자산',int:'이자',tips:'재테크 꿀팁',set:'설정','s-disp':'표시 설정','s-push':'매달 알림','s-lock':'앱 잠금','s-bk':'백업·복원'};
+function showTab(t){navTo(t);if(t==='set')setMenu();if(t==='s-lock')renderLock();$('ttl').textContent=t==='add'?$('ft').textContent:TTL[t]||TTL.home;$('logo').style.display=TTL[t]&&t!=='home'?'none':'';$('bkr').classList.toggle('offtab',t!=='home');$('chkr').classList.toggle('offtab',t!=='home');$('ttlbk').hidden=!isSub(t);Array.prototype.forEach.call(document.querySelectorAll('.w>.c'),function(c){c.style.display=c.dataset.tab===t?'':'none'});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){var on=b.dataset.t===tabOf(t);b.className=on?'on':'';b.setAttribute('aria-current',on?'page':'false')});window.scrollTo(0,0);navSync()}
+(function(){var nav=document.createElement('nav');nav.id='tabs';nav.setAttribute('aria-label','화면 이동');nav.innerHTML=[['home','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg>','홈'],['assets','<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="18" height="13" rx="2.5"/><path d="M8.5 6.5V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5"/><path d="M3 12h18"/></svg>','내 자산'],['int','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg>','이자'],['set','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>','설정']].map(function(x){return'<button data-t="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join('');nav.onclick=function(e){var b=e.target.closest('button');if(!b)return;
+ // 자산을 고치던 중이면 바로 나가지 않고 한 번 알려 줘요
+ if(NAV.cur==='add'&&(edit||roll)&&formSnap()!==NAV.form&&Date.now()-NAV.warn>4000){NAV.warn=Date.now();toast('저장하지 않은 내용이 있어요. 한 번 더 누르면 저장하지 않고 나가요');return}
+ showTab(b.dataset.t)};document.body.appendChild(nav)})();
+// ===== 읽던 위치(포커스) 관리 =====
+// 화면을 옮기면 제목으로, 뒤로 오면 눌렀던 버튼으로 돌아가요. 탭을 누른 경우는 탭에 그대로 있어요
+function seenEl(e){return!!(e&&e.isConnected&&e!==document.body&&e.getClientRects().length&&!e.closest('[inert]'))}
+var FOC={},showTab0=showTab;
+showTab=function(t){var from=NAV&&NAV.cur,pop=NAV&&NAV.pop;if(from&&from!==t&&!pop)FOC[from]=MD.last&&!MD.last.closest('#tabs')&&seenEl(MD.last)?MD.last:null;
+ showTab0(t);
+ if(from&&from!==t&&(document.activeElement===$('ttl')||!seenEl(document.activeElement))){var b=pop&&FOC[t];(seenEl(b)?b:$('ttl')).focus({preventScroll:true})}};
+// 창이 떠 있는 동안 뒤쪽은 누르거나 읽을 수 없게 하고, 닫으면 원래 자리로 돌아가요
+var MD={cur:null,off:[],last:null};
+function mdTop(){if(document.documentElement.classList.contains('locked'))return $('lock');var c=document.querySelectorAll('.cel');if(c.length)return c[c.length-1];return $('chkp').hidden?null:$('chkp')}
+function mdSync(){var m=mdTop();if(m===MD.cur)return;
+ MD.off.forEach(function(e){e.inert=false});MD.off=[];
+ var had=MD.cur;MD.cur=m;
+ if(m){for(var n=m;n&&n!==document.body;n=n.parentElement)[].forEach.call(n.parentElement.children,function(e){if(e!==n&&!/^(SCRIPT|STYLE)$/.test(e.tagName)&&e.id!=='toast'&&e.id!=='splash'&&!e.inert){e.inert=true;MD.off.push(e)}});
+  if(!m.contains(document.activeElement)){var f=m.querySelector('button,[tabindex]');if(f)f.focus({preventScroll:true})}}
+ else if(had&&!seenEl(document.activeElement))(seenEl(MD.last)?MD.last:$('ttl')).focus({preventScroll:true})}
+// 아이폰은 버튼을 눌러도 포커스가 가지 않아서, 누른 버튼도 함께 기억해요
+function mdMark(e){var b=e.target.closest&&e.target.closest('button,a,input,select,summary,[tabindex]');if(b&&b.id!=='ttl'&&!b.closest('.cel,#chkp,#lock,#toast'))MD.last=b}
+document.addEventListener('focusin',mdMark);document.addEventListener('click',mdMark,true);
+if(window.MutationObserver){var mdo=new MutationObserver(mdSync);mdo.observe(document.body,{childList:true});mdo.observe($('chkp'),{attributes:true,attributeFilter:['hidden']});mdo.observe(document.documentElement,{attributes:true,attributeFilter:['class']})}
+reset();render();showTab('home');mdSync();
+if(LOADBAD)setTimeout(function(){toast('저장된 기록을 읽지 못했어요. 백업 파일이 있으면 설정에서 불러와 주세요')},1800);
 // 설치형 앱(PWA): 서비스 워커 등록과 "앱으로 설치" 버튼
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 var instEv=null;window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();instEv=e;$('inst').style.display=''});
@@ -1195,10 +1408,10 @@ if(IOS&&!isApp()){$('inst').innerHTML='<svg class="hi" viewBox="0 0 24 24" aria-
 function iosGuide(){var o=document.createElement('div');o.className='cel';o.id='ipop';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','홈 화면에 추가하는 방법');
  o.innerHTML='<div class="cb" style="width:100%;max-width:380px;text-align:left"><div class="ce" style="text-align:center">📲</div><b style="display:block;text-align:center">홈 화면에 앱으로 추가하기</b>'+
   '<ol style="padding-left:20px;margin:12px 0;line-height:1.7;font-size:.875rem"><li><b>공유 버튼</b>(네모에 위쪽 화살표 ⬆)을 눌러요.<div class="mu">안 보이면 주소창 옆 <b>•••</b> 버튼을 누른 뒤 <b>공유</b>를 골라요.</div></li>'+
-  '<li>목록을 아래로 내려 <b>홈 화면에 추가</b>를 눌러요.</li><li><b>웹 앱으로 열기</b>가 보이면 켜 두고, 오른쪽 위 <b>추가</b>를 눌러요.</li><li>홈 화면의 <b>내 자산</b> 아이콘으로 열어요.</li></ol>'+
-  '<div class="mu" style="margin-bottom:12px">홈 화면 앱은 지금 이 브라우저와 데이터가 따로 저장돼요. 여기서 입력한 내용이 있다면 먼저 <b>내 자산 → 백업 파일 저장</b>을 한 뒤, 홈 화면 앱에서 불러오세요.</div>'+
-  '<button type="button" class="btn p" style="width:100%">알겠어요</button></div>';
- o.onclick=function(e){if(e.target===o||e.target.tagName==='BUTTON')o.remove()};document.body.appendChild(o);o.querySelector('button').focus()}
+  '<li>목록을 아래로 내려 <b>홈 화면에 추가</b>를 눌러요.</li><li><b>웹 앱으로 열기</b>가 보이면 켜 두고, 오른쪽 위 <b>추가</b>를 눌러요.</li><li>홈 화면의 <b>시드로그</b> 아이콘으로 열어요.</li></ol>'+
+  '<div class="mu" style="margin-bottom:12px">홈 화면 앱은 지금 이 브라우저와 데이터가 따로 저장돼요. 여기서 입력한 내용이 있다면 먼저 <b>설정 → 백업·복원</b>에서 백업 파일을 저장한 뒤, 홈 화면 앱에서 불러오세요.</div>'+
+  '<button type="button" class="btn p" style="width:100%">알겠어요</button>'+(S.assets.length?'<button type="button" class="btn" data-bk="1" style="width:100%;margin-top:8px">먼저 백업하러 가기</button>':'')+'</div>';
+ o.onclick=function(e){if(e.target===o||e.target.tagName==='BUTTON'){o.remove();if(e.target.dataset.bk)goSet('bkout')}};document.body.appendChild(o);o.querySelector('button').focus()}
 $('inst').onclick=function(){if(IOS&&!instEv){iosGuide();return}if(!instEv)return;instEv.prompt();instEv.userChoice.then(function(){instEv=null;$('inst').style.display='none'})};
 window.addEventListener('appinstalled',function(){instEv=null;$('inst').style.display='none'});
 checkMat();setInterval(checkMat,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)checkMat()});
@@ -1214,6 +1427,7 @@ checkMat();setInterval(checkMat,60000);document.addEventListener('visibilitychan
  el.style.display='';
  $('iabcp').onclick=function(){var b=this,ok=function(){b.textContent='복사됐어요 ✓'};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(ok,function(){prompt('이 주소를 복사해 주세요',url)})}else{prompt('이 주소를 복사해 주세요',url)}};
  $('iabx').onclick=function(){el.style.display='none'}})();
+if(lkGet())lkOpen('open');else document.documentElement.classList.remove('locked');
 // 시작 화면 닫기: 1.3초 뒤 스르륵 사라지고, 누르면 바로 닫혀요
 (function(){var sp=$('splash');if(!sp)return;var done=false;
  function hide(){if(done)return;done=true;sp.classList.add('out');setTimeout(function(){sp.remove()},450)}
