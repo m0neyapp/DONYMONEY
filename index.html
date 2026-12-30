@@ -57,11 +57,6 @@ input[type=date]::-webkit-datetime-edit{padding:0}
 .cmph{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}.cmph .mu{font-size:.75rem}
 .crow{display:flex;align-items:center;gap:8px;padding:7px 0 2px;font-size:.875rem}.cdot{width:10px;height:10px;border-radius:3px;flex:none}.cn{flex:1;min-width:0}.crow b{min-width:52px;text-align:right}
 .csub{padding:0 0 8px 18px;font-size:.75rem}
-.tcat{display:flex;flex-wrap:wrap;margin:0 0 6px}.tcat button{border-radius:999px;cursor:pointer}
-.tip{border-top:1px solid var(--bd)}.tip:first-child{border-top:0}
-.tip summary{list-style:none;cursor:pointer;padding:13px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;font-size:1rem}
-.tip summary::-webkit-details-marker{display:none}
-.tip summary h2{margin:0;font:inherit;letter-spacing:inherit}.tip summary::after{content:'';font-size:.75rem;color:var(--mu);flex:none}
 .tg{display:inline-block;font-size:.75rem;color:var(--ac);background:var(--ac2);margin-right:6px;vertical-align:1px}
 .tb{padding:0 0 14px}.tb p{margin:0 0 8px}/* 꿀팁 글: 글자 크기는 한 줄 요약 1.125rem · 소제목과 예시 금액 1rem · 본문 .875rem · 작은 글씨 .75rem(본문·작은 글씨는 앱 전체와 같은 크기) */
 .tb{--tl:1.125rem;--tm:.875rem;--ts:.75rem;font-size:var(--tm);line-height:1.6;word-break:keep-all}.tb .mu{font-size:var(--ts)}
@@ -139,7 +134,7 @@ h2{font-size:1.125rem;font-weight:600;letter-spacing:-.02em;margin-bottom:12px}
 .big{font-size:1.5rem;font-weight:600;letter-spacing:-.03em}
 /* 버튼 */
 .btn,.yb button{border:0;background:var(--nw);border-radius:10px;padding:0 14px;min-height:44px;font-size:1rem;font-weight:600;transition:background-color .15s,transform .1s}
-.btn:active,.yb button:active,.tcat button:active,.pc:active{transform:scale(.97)}
+.btn:active,.yb button:active,.pc:active{transform:scale(.97)}
 .btn:hover,.yb button:hover{background:var(--nwp)}
 .btn.p{background:var(--ac);color:var(--onac)}
 .btn.p{min-height:52px;font-size:1rem;font-weight:600;border-radius:12px}
@@ -151,10 +146,8 @@ h2{font-size:1.125rem;font-weight:600;letter-spacing:-.02em;margin-bottom:12px}
 .yb button:hover{background:none;color:var(--tx)}
 .gex .yb{background:var(--card)}
 /* 꿀팁 분류: Chip */
-.tcat{gap:8px;margin-bottom:8px}
-.tcat button{border:1px solid var(--bd);background:var(--card);min-height:34px;padding:0 14px;font-size:.875rem;font-weight:400}
 /* 선택 표시는 두 가지로 통일: 작은 선택 버튼(분류·기간·카드)은 초록 테두리+연한 초록 바탕, 실행 버튼은 초록 채움 */
-.tcat button.on,.yb button.on,:root .yb button.on,:root:not([data-theme="light"]) .yb button.on{background:var(--ac2);border-color:var(--ac);color:var(--tx);font-weight:600;box-shadow:inset 0 0 0 1px var(--ac)}
+.yb button.on,:root .yb button.on,:root:not([data-theme="light"]) .yb button.on{background:var(--ac2);border-color:var(--ac);color:var(--tx);font-weight:600;box-shadow:inset 0 0 0 1px var(--ac)}
 /* 입력칸 */
 input:not([type=checkbox]),select{background:var(--nw);border:1px solid var(--ib);border-radius:10px;padding:0 12px;height:48px;transition:border-color .15s,background-color .15s}
 input:not([type=checkbox]):focus,select:focus{outline:none;border-color:var(--fc);background:var(--card);box-shadow:0 0 0 3px var(--nw)}
@@ -233,7 +226,7 @@ body{font-variant-numeric:tabular-nums}
 .irn b,.irv b{font-size:.875rem}.irn span,.irv span{font-size:.75rem;color:var(--mu)}
 /* 7) 손가락으로 누르기: 체크박스는 좁은 화면에서도 찌그러지지 않게, 버튼은 높이 44px 이상 */
 input[type=checkbox]{flex:none;width:20px;min-width:20px;height:20px;margin:0}
-.c .yb button,.c .tcat button{min-height:44px}
+.c .yb button{min-height:44px}
 #gdt{min-height:44px}
 .bkr .btn,.bkr button{min-height:44px}
 .eye{min-height:44px}
@@ -419,10 +412,10 @@ h2.earnh{font-size:.875rem;font-weight:400;letter-spacing:0;color:var(--mu);marg
 .w,.cb,.chks{overflow-wrap:anywhere}
 #ttl:focus{outline:none}
 /* 펼침 표시: 앱 전체에서 같은 화살표 */
-.tip summary::after,.iyv::after,.adv summary::after,.gh>i,.gdt>i,.gxa{box-sizing:border-box;display:inline-block;flex:none;width:8px;height:8px;min-width:0;border:solid var(--mu);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.iyv::after,.adv summary::after,.gh>i,.gdt>i,.gxa{box-sizing:border-box;display:inline-block;flex:none;width:8px;height:8px;min-width:0;border:solid var(--mu);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
 .gh>i{width:8px;min-width:8px;align-self:center;justify-self:center}
 .gdt>i{margin-left:8px}
-.tip[open] summary::after,.iy details[open] .iyv::after,.adv[open] summary::after,.gh[aria-expanded="true"]>i,.gdt[aria-expanded="true"]>i,.gxa.up{transform:translateY(2px) rotate(-135deg)}
+.iy details[open] .iyv::after,.adv[open] summary::after,.gh[aria-expanded="true"]>i,.gdt[aria-expanded="true"]>i,.gxa.up{transform:translateY(2px) rotate(-135deg)}
 /* 그래프 숫자: 휴대폰 글자 크기를 따르고, 좁은 화면에서도 작아지지 않아요 */
 .cvl{position:relative}
 .cvl span{position:absolute;transform:translate(-50%,-100%);font-size:min(.9375rem,5.2cqi);font-weight:700;letter-spacing:-.03em;line-height:1.15;color:var(--tx);white-space:nowrap;pointer-events:none}
@@ -431,6 +424,10 @@ h2.earnh{font-size:.875rem;font-weight:400;letter-spacing:0;color:var(--mu);marg
 .hidv::selection{color:transparent;background:transparent}
 /* 제목은 화면 맨 위에 나와요 */
 #ft{display:none}
+/* 꿀팁: 글 제목이 길어서 화면 제목을 조금 작게 */
+#ttl.tt{font-size:1.25rem;line-height:1.35;word-break:keep-all}
+#tips .tsum{margin-top:0;border-top:0;padding-top:0}
+#tips .tb{padding-bottom:0}
 </style>
 </head>
 <body>
@@ -540,7 +537,6 @@ h2.earnh{font-size:.875rem;font-weight:400;letter-spacing:0;color:var(--mu);marg
   <p class="mu" style="margin-bottom:0">예상 금액은 단순 계산이라 실제와 다를 수 있어요.</p>
 </div>
 <div class="c">
-  <div class="tcat" id="tcat"></div>
   <div id="tips"></div>
   <p class="mu" style="margin-bottom:0">일반적인 정보를 쉽게 정리한 글이에요.</p>
 </div>
@@ -1355,24 +1351,17 @@ var TIPS=[
   tNote('세율과 기준은 바뀔 수 있으니 정확한 건 국세청이나 금융기관에서 확인하세요.')},
  {c:'정책',t:'새로 나온 정부 지원 저축 상품',d:'',b:''}
 ];
-var TIP_C='전체';
-// 본문이 아직 없는 글은 숨겨요(데이터에는 남겨 둬서 나중에 b만 채우면 나타나요). 글이 5개 이하면 분류 버튼 없이 전부 보여요
-function renderTips(){var TP=TIPS.filter(function(x){return x.b}),few=TP.length<=5;if(few)TIP_C='전체';
- var cs=['전체'].concat(TP.map(function(x){return x.c}).filter(function(v,i,a){return a.indexOf(v)===i}));
- $('tcat').style.display=few?'none':'';$('tcat').innerHTML=cs.map(function(c){return'<button type="button" data-tc="'+esc(c)+'" class="'+(c===TIP_C?'on':'')+'" aria-pressed="'+(c===TIP_C)+'">'+esc(c)+'</button>'}).join('');
- var L=TP.filter(function(x){return TIP_C==='전체'||x.c===TIP_C});
-  $('tips').innerHTML=L.map(function(x){return'<details class="tip"><summary><h2>'+esc(x.t)+'</h2></summary><div class="tb">'+(x.b||'<p class="mu">내용 준비 중이에요. 곧 채워질 예정이에요 ✍️</p>')+(x.d?'<div class="mu">'+esc(x.d)+' 기준</div>':'')+'</div></details>'}).join('')}
-// 펼친 글이 화면에 다 들어가면 꿀팁 카드 제목부터 보이게, 길면 글 제목이 화면 위에서 조금 떨어져 보이게 올려요
-function tipScroll(d){var c=d.closest('.c'),y=window.scrollY,ct=c.getBoundingClientRect().top+y,dt=d.getBoundingClientRect().top+y,db=d.getBoundingClientRect().bottom+y,vh=window.innerHeight-90;window.scrollTo(0,Math.max(0,db-ct+16<=vh?ct-16:dt-56))}
+var TIP_ON=null;
+// 꿀팁 화면: 누른 글 하나만 보여 줘요. 글 제목은 화면 제목 자리에 나와요
+function renderTip(k){TIP_ON=TIPS.filter(function(x){return x.b&&x.t.indexOf(k)>=0})[0]||TIP_ON;
+ if(TIP_ON)$('tips').innerHTML='<div class="tb">'+TIP_ON.b+(TIP_ON.d?'<div class="mu">'+esc(TIP_ON.d)+' 기준</div>':'')+'</div>'}
 // 꿀팁 바로가기: 꿀팁 탭으로 가서 그 글을 펼쳐 보여 줘요(쓰던 입력 내용은 그대로 남아요)
-document.addEventListener('click',function(e){var b=e.target.closest('[data-tip]');if(!b)return;TIP_C='전체';renderTips();showTab('tips');var d=[].filter.call($('tips').querySelectorAll('details'),function(x){return x.querySelector('summary').textContent.indexOf(b.dataset.tip)>=0})[0];if(d){d.open=true;setTimeout(function(){tipScroll(d);d.querySelector('summary').focus({preventScroll:true})},0)}});
-$('tcat').onclick=function(e){var b=e.target.closest('[data-tc]');if(b){TIP_C=b.dataset.tc;renderTips()}};
-renderTips();
+document.addEventListener('click',function(e){var b=e.target.closest('[data-tip]');if(!b)return;renderTip(b.dataset.tip);showTab('tips');$('ttl').focus({preventScroll:true})});
 var TABMAP=['home','home','home','int','assets','assets','assets','add','tips','set','s-disp','s-push','s-lock','s-bk','set'];
 Array.prototype.forEach.call(document.querySelectorAll('.w>.c'),function(c,i){c.dataset.tab=TABMAP[i]});
 // 탭마다 맨 위 제목이 바뀌어서 지금 어느 화면인지 알 수 있어요
 var TTL={home:'시드로그',assets:'내 자산',add:'내 자산',int:'이자',tips:'재테크 꿀팁',set:'설정','s-disp':'표시 설정','s-push':'매달 알림','s-lock':'앱 잠금','s-bk':'백업·복원'};
-function showTab(t){navTo(t);if(t==='set')setMenu();if(t==='s-lock')renderLock();$('ttl').textContent=t==='add'?$('ft').textContent:TTL[t]||TTL.home;$('logo').style.display=TTL[t]&&t!=='home'?'none':'';$('bkr').classList.toggle('offtab',t!=='home');$('chkr').classList.toggle('offtab',t!=='home');$('ttlbk').hidden=!isSub(t);Array.prototype.forEach.call(document.querySelectorAll('.w>.c'),function(c){c.style.display=c.dataset.tab===t?'':'none'});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){var on=b.dataset.t===tabOf(t);b.className=on?'on':'';b.setAttribute('aria-current',on?'page':'false')});window.scrollTo(0,0);navSync()}
+function showTab(t){navTo(t);if(t==='set')setMenu();if(t==='s-lock')renderLock();$('ttl').textContent=t==='add'?$('ft').textContent:t==='tips'&&TIP_ON?TIP_ON.t:TTL[t]||TTL.home;$('ttl').classList.toggle('tt',t==='tips');$('logo').style.display=TTL[t]&&t!=='home'?'none':'';$('bkr').classList.toggle('offtab',t!=='home');$('chkr').classList.toggle('offtab',t!=='home');$('ttlbk').hidden=!isSub(t);Array.prototype.forEach.call(document.querySelectorAll('.w>.c'),function(c){c.style.display=c.dataset.tab===t?'':'none'});Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b){var on=b.dataset.t===tabOf(t);b.className=on?'on':'';b.setAttribute('aria-current',on?'page':'false')});window.scrollTo(0,0);navSync()}
 (function(){var nav=document.createElement('nav');nav.id='tabs';nav.setAttribute('aria-label','화면 이동');nav.innerHTML=[['home','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg>','홈'],['assets','<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="18" height="13" rx="2.5"/><path d="M8.5 6.5V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5"/><path d="M3 12h18"/></svg>','내 자산'],['int','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg>','이자'],['set','<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>','설정']].map(function(x){return'<button data-t="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join('');nav.onclick=function(e){var b=e.target.closest('button');if(!b)return;
  // 자산을 고치던 중이면 바로 나가지 않고 한 번 알려 줘요
  if(NAV.cur==='add'&&(edit||roll)&&formSnap()!==NAV.form&&Date.now()-NAV.warn>4000){NAV.warn=Date.now();toast('저장하지 않은 내용이 있어요. 한 번 더 누르면 저장하지 않고 나가요');return}
