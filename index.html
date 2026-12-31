@@ -81,7 +81,7 @@ label{display:block;font-size:.875rem;color:var(--mu);margin:0 0 4px}
 .as .m{flex:1;min-width:0}
 .as b{font-size:1rem}
 .sm{background:none;border:0;color:var(--mu);cursor:pointer;font-size:.875rem}
-.sm:hover{color:var(--tx)}
+@media(hover:hover){.sm:hover{color:var(--tx)}}
 .chart{overflow-x:auto}
 .leg:empty{display:none}.chcap{margin-top:10px;font-size:.875rem;line-height:1.55;color:var(--mu);word-break:keep-all}.chcap p{margin:0}.chcap p+p{margin-top:4px}.chcap b{color:var(--tx);font-weight:600}.capd{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:1px}.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:.75rem;color:var(--mu);margin-top:6px}
 .leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
@@ -126,7 +126,7 @@ label{display:block;font-size:.875rem;color:var(--mu);margin:0 0 4px}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--ib:#66776d;--nw:#222c27;--nwp:#2c3832;--sh:none}}
 :root[data-theme="dark"]{--ib:#66776d;--nw:#222c27;--nwp:#2c3832;--sh:none}
 body{letter-spacing:-.01em;-webkit-tap-highlight-color:transparent}
-h1{font-size:1.5rem;letter-spacing:-.02em}.ttlw{display:flex;align-items:center;gap:6px}.sm0{padding:4px 16px}.smr{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:6px 0;border:0;border-top:1px solid var(--bd);background:none;color:var(--tx);font:inherit;font-size:1rem;font-weight:600;text-align:left;cursor:pointer}.smr:first-child{border-top:0}.smr svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--act);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.smt{flex:1}.smv{font-size:.875rem;font-weight:400;color:var(--mu);white-space:nowrap}.smv.warn{color:var(--err)}.smr i{font-style:normal;color:var(--mu);font-size:1.25rem;margin-left:2px}.smr:hover .smt{text-decoration:underline;text-underline-offset:3px}.c[data-tab^="s-"]>h2{display:none}.ttlbk{flex:none;width:44px;height:44px;margin:0 -6px 0 -14px;display:grid;place-items:center;border:0;border-radius:12px;background:none;color:var(--tx);cursor:pointer}.ttlbk[hidden]{display:none}.ttlbk:hover{background:var(--nw)}.ttlbk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#logo{flex:none;margin-top:-4px}#logo .lgs{fill:var(--lgs)}#logo .lgt{stroke:var(--lgs);stroke-width:4;stroke-linecap:round;fill:none}:root{--lg2:#1f6a4f;--lgs:#3f9a5a}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--lg2:#9cc9ad;--lgs:#9fd07a}}:root[data-theme="dark"]{--lg2:#9cc9ad;--lgs:#9fd07a}
+h1{font-size:1.5rem;letter-spacing:-.02em}.ttlw{display:flex;align-items:center;gap:6px}.sm0{padding:4px 16px}.smr{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:6px 0;border:0;border-top:1px solid var(--bd);background:none;color:var(--tx);font:inherit;font-size:1rem;font-weight:600;text-align:left;cursor:pointer}.smr:first-child{border-top:0}.smr svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--act);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.smt{flex:1}.smv{font-size:.875rem;font-weight:400;color:var(--mu);white-space:nowrap}.smv.warn{color:var(--err)}.smr i{font-style:normal;color:var(--mu);font-size:1.25rem;margin-left:2px}.c[data-tab^="s-"]>h2{display:none}.ttlbk{flex:none;width:44px;height:44px;margin:0 -6px 0 -14px;display:grid;place-items:center;border:0;border-radius:12px;background:none;color:var(--tx);cursor:pointer}.ttlbk[hidden]{display:none}@media(hover:hover){.ttlbk:hover{background:var(--nw)}}.ttlbk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#logo{flex:none;margin-top:-4px}#logo .lgs{fill:var(--lgs)}#logo .lgt{stroke:var(--lgs);stroke-width:4;stroke-linecap:round;fill:none}:root{--lg2:#1f6a4f;--lgs:#3f9a5a}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--lg2:#9cc9ad;--lgs:#9fd07a}}:root[data-theme="dark"]{--lg2:#9cc9ad;--lgs:#9fd07a}
 h2{font-size:1.125rem;font-weight:600;letter-spacing:-.02em;margin-bottom:12px}
 .c{border-radius:20px;padding:20px 18px;margin-bottom:12px;box-shadow:none}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .c{border-color:var(--bd)}}
@@ -135,15 +135,15 @@ h2{font-size:1.125rem;font-weight:600;letter-spacing:-.02em;margin-bottom:12px}
 /* 버튼 */
 .btn,.yb button{border:0;background:var(--nw);border-radius:10px;padding:0 14px;min-height:44px;font-size:1rem;font-weight:600;transition:background-color .15s,transform .1s}
 .btn:active,.yb button:active,.pc:active{transform:scale(.97)}
-.btn:hover,.yb button:hover{background:var(--nwp)}
+@media(hover:hover){.btn:hover,.yb button:hover{background:var(--nwp)}}
 .btn.p{background:var(--ac);color:var(--onac)}
 .btn.p{min-height:52px;font-size:1rem;font-weight:600;border-radius:12px}
-.btn.p:hover{filter:brightness(.95);background:var(--ac)}
+@media(hover:hover){.btn.p:hover{filter:brightness(.95);background:var(--ac)}}
 .gx .btn{min-height:34px;padding:0 12px;font-size:.875rem;border-radius:8px}
 /* 기간 선택(1년·3년…)·구성 비율 시점: Segmented Control */
 .yb{background:var(--nw);border-radius:12px;padding:3px;gap:2px;flex-wrap:nowrap}
 .yb button{flex:1;background:none;border:0;border-radius:9px;min-height:34px;padding:0 2px;font-size:.875rem;font-weight:400;color:var(--mu);white-space:nowrap}
-.yb button:hover{background:none;color:var(--tx)}
+@media(hover:hover){.yb button:hover{background:none;color:var(--tx)}}
 .gex .yb{background:var(--card)}
 /* 꿀팁 분류: Chip */
 /* 선택 표시는 두 가지로 통일: 작은 선택 버튼(분류·기간·카드)은 초록 테두리+연한 초록 바탕, 실행 버튼은 초록 채움 */
@@ -160,7 +160,7 @@ input[type=checkbox]{accent-color:var(--ac)}
 /* 목록·태그 */
 .as{padding:14px 0}
 .tg{border-radius:4px;font-weight:600;padding:2px 6px}
-.sm{border-radius:6px;padding:4px 8px}.sm:hover{background:var(--nw)}
+.sm{border-radius:6px;padding:4px 8px}@media(hover:hover){.sm:hover{background:var(--nw)}}
 .gex{border:0;border-radius:14px;background:var(--nw)}
 .sv{border:0;border-radius:16px}
 .sbc{padding:0;overflow:hidden}.sbc.none{display:none!important}.sv1{display:flex;gap:10px;align-items:center;padding:12px 16px;font-size:1rem;line-height:1.5;word-break:keep-all}.sv1 b{color:var(--act)}.sv1 .mu{font-size:.875rem}.sv1e{font-size:1.25rem;flex:none}.sbc .sv{margin:0;border-radius:inherit;padding:22px 16px}
@@ -244,7 +244,7 @@ input[type=checkbox]{flex:none;width:20px;min-width:20px;height:20px;margin:0}
 .priv{display:flex;align-items:center;gap:6px;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--bd);font-size:.75rem;color:var(--mu);word-break:keep-all}
 .priv svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* 10) 백업 알림은 목표보다 약하게: 채운 버튼 대신 옅은 버튼 */
-#bkr .bkrb .btn.s{background:var(--nw);color:var(--act);font-weight:600}#bkr .bkrb .btn.s:hover{background:var(--nw);color:var(--act);box-shadow:inset 0 0 0 1px var(--act)}
+#bkr .bkrb .btn.s{background:var(--nw);color:var(--act);font-weight:600}@media(hover:hover){#bkr .bkrb .btn.s:hover{background:var(--nw);color:var(--act);box-shadow:inset 0 0 0 1px var(--act)}}
 /* 11) 그래프 하나로: 연도 버튼이 막대 바로 아래 같은 칸에 붙어 있어요 */
 /* 막대를 누르면 아래 구성 제목이 잠깐 옅게 반짝여서, 어디가 바뀌었는지 알려 줘요 */
 @keyframes cfl{from{background:var(--nw)}to{background:transparent}}.cmph.cfx{animation:cfl 1.2s ease-out;border-radius:8px}@media (prefers-reduced-motion:reduce){.cmph.cfx{animation:none}}
@@ -254,7 +254,7 @@ input[type=checkbox]{flex:none;width:20px;min-width:20px;height:20px;margin:0}
 .cyr button b{font-size:.875rem;font-weight:600}.cyr button span{font-size:.75rem;color:var(--mu);font-weight:400;white-space:nowrap;letter-spacing:-.03em}
 .cwrap{container-type:inline-size}@container (max-width:300px){.cyr button span{font-size:.75rem;letter-spacing:-.04em}}
 .cyr button.on{background:var(--nw);color:var(--tx)}.cyr button.on b{font-weight:600}
-.cyr button:hover{color:var(--tx)}
+@media(hover:hover){.cyr button:hover{color:var(--tx)}}
 /* 12) 한국어 줄바꿈: 단어 중간(예: '2,027/만원', '업데/이트')에서 끊지 않고 띄어쓰기에서만 줄을 바꿔요. 아주 긴 단어만 예외로 끊어요 */
 body{line-break:strict}
 /* 4) 카드 안 상자 줄이기: 안쪽 묶음은 배경 상자 대신 간격·구분선으로. 강조할 "만기 시 예상" 상자만 남겨요 */
@@ -267,7 +267,7 @@ input.hidv{color:transparent;caret-color:var(--tx);background:var(--nw) linear-g
 .geta{text-align:center;font-size:.875rem;margin:10px 0 2px}.geta b{color:var(--tx)}
 .glate{display:block;margin-top:2px}
 /* 위험한 버튼(전체 지우기): 진한 글씨·테두리로 구분해요. 빨강은 늘어난 금액에만 써요 */
-.btn.dz{background:none;border:1.5px solid var(--dg);color:var(--dg)}.btn.dz:hover{background:var(--dg2)}.dzz{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:20px 0 -8px;padding-top:8px;border-top:1px solid var(--bd)}.dzl{background:none;border:0;padding:0;min-height:44px;color:var(--mu);font:inherit;font-size:.875rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.dzl:hover{color:var(--dg)}.clrb{text-align:left}.clrb>b{display:block;font-size:1.125rem;margin-bottom:6px}.clrb p{margin:0 0 14px;line-height:1.55;word-break:keep-all}
+.btn.dz{background:none;border:1.5px solid var(--dg);color:var(--dg)}@media(hover:hover){.btn.dz:hover{background:var(--dg2)}}.dzz{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:20px 0 -8px;padding-top:8px;border-top:1px solid var(--bd)}.dzl{background:none;border:0;padding:0;min-height:44px;color:var(--mu);font:inherit;font-size:.875rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}@media(hover:hover){.dzl:hover{color:var(--dg)}}.clrb{text-align:left}.clrb>b{display:block;font-size:1.125rem;margin-bottom:6px}.clrb p{margin:0 0 14px;line-height:1.55;word-break:keep-all}
 .adv{border:1px solid var(--bd);border-radius:12px;padding:0 12px;margin:4px 0 12px}.adv summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;font-weight:600;font-size:.875rem;list-style:none}.adv summary::-webkit-details-marker{display:none}
 .adv summary::after{content:"";margin-left:auto;font-size:.75rem;color:var(--mu)}.adv[open]{padding-bottom:12px}.adv summary .mu{font-weight:400;font-size:.75rem}
 .taxs{background:var(--nw);border-radius:12px;padding:10px 12px;margin:0 0 14px}.taxs label{display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:600;min-height:44px}
@@ -284,7 +284,7 @@ label:has(>#low){min-height:44px}
 .bkr{display:flex;align-items:center;gap:10px 8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 10px 10px 18px;margin:0 0 12px;font-size:.875rem}
 .bkr>div:first-child{flex:1 1 150px;min-width:0;line-height:1.4}.bkr>div:first-child .mu{font-size:.75rem}
 .bkr .bkrb{flex:none;gap:4px;margin-left:auto}.bkr .bkrb .btn{flex:none;min-height:44px;padding:0 12px;font-size:.875rem;border-radius:10px}
-.bkr .bkrb .btn:not(.p){background:none;color:var(--mu)}.bkr .bkrb .btn:not(.p):hover{color:var(--tx)}
+.bkr .bkrb .btn:not(.p){background:none;color:var(--mu)}@media(hover:hover){.bkr .bkrb .btn:not(.p):hover{color:var(--tx)}}
 .bkrb{display:flex;gap:8px}.bkrb .btn{flex:1;min-height:44px;font-size:.875rem}.bkrb .btn.p{min-height:44px;font-size:.875rem;border-radius:10px}
 .bkrb .btn:not(.p){background:var(--card)}
 .iab{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1.5px solid var(--ac);border-radius:16px;padding:14px 16px;margin-bottom:12px;font-size:.875rem}
@@ -308,16 +308,16 @@ span.bad{color:var(--err)}/* 그래프 가정 안내, 적금 카드 "매달 ○�
 /* 수정·삭제: 손가락으로 누르기 쉬운 크기(44px)와 간격 */
 .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
 .acts .sm{min-height:44px;min-width:52px;padding:0 10px;border-radius:10px;font-size:.875rem}
-.acts .sm[data-d]:hover,.acts .sm[data-d]:focus-visible{color:var(--dg)}
+.acts .sm[data-d]:focus-visible{color:var(--dg)}@media(hover:hover){.acts .sm[data-d]:hover{color:var(--dg)}}
 /* 입력 오류 안내 */
 .ferr{display:flex;align-items:flex-start;gap:5px;color:var(--err);font-size:.875rem;font-weight:600;margin-top:6px}.ferr svg{flex:none;width:16px;height:16px;margin-top:2px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .f.bad input,.f.bad select{border-color:var(--err)!important;box-shadow:0 0 0 1px var(--err)!important;background:var(--err2)}
 /* 되돌리기 알림: 아래 탭 바로 위에 잠깐 떠요 */
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:70;width:calc(100% - 32px);max-width:480px;display:flex;align-items:center;gap:12px;background:var(--tx);color:var(--bg);border-radius:14px;padding:10px 10px 10px 16px;font-size:.875rem;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 /* 덜 중요한(되돌릴 수 있는) 동작은 상자 없는 글자 버튼으로 작게 */
-#gbtn .btn.lnk{flex:0 0 auto;margin-left:auto;background:none;border:0;color:var(--mu);font-weight:400;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 6px}#gbtn .btn.lnk:hover{color:var(--dg)}
+#gbtn .btn.lnk{flex:0 0 auto;margin-left:auto;background:none;border:0;color:var(--mu);font-weight:400;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 6px}@media(hover:hover){#gbtn .btn.lnk:hover{color:var(--dg)}}
 @media (max-width:360px){#chkbtn .hi{display:none}}
-.toast[hidden]{display:none}body.tst .w{padding-bottom:180px}.tlk{display:inline-flex;align-items:center;gap:6px;width:auto;min-height:44px;margin:8px 0 0;padding:8px 14px 8px 12px;border:0;border-radius:999px;background:var(--ac2);color:var(--tx);font:inherit;font-size:.875rem;font-weight:600;text-align:left;cursor:pointer}.tlk::after{content:"›";font-size:1.125rem;line-height:1;color:var(--act);margin-left:2px}.tlk .hi{stroke:var(--act);margin:0}.tlk:hover{background:var(--nwp)}.hdr{display:flex;align-items:center;gap:6px;margin-bottom:12px}.taxnow{margin:0 0 8px}
+.toast[hidden]{display:none}body.tst .w{padding-bottom:180px}.tlk{display:inline-flex;align-items:center;gap:6px;width:auto;min-height:44px;margin:8px 0 0;padding:8px 14px 8px 12px;border:0;border-radius:999px;background:var(--ac2);color:var(--tx);font:inherit;font-size:.875rem;font-weight:600;text-align:left;cursor:pointer}.tlk::after{content:"›";font-size:1.125rem;line-height:1;color:var(--act);margin-left:2px}.tlk .hi{stroke:var(--act);margin:0}@media(hover:hover){.tlk:hover{background:var(--nwp)}}.hdr{display:flex;align-items:center;gap:6px;margin-bottom:12px}.taxnow{margin:0 0 8px}
 #earn+.taxs{padding-bottom:20px;margin-bottom:22px}
 /* 마지막 줄 아래 여백이 카드 여백과 겹쳐 비어 보이지 않게 */
 #list,#dbox{margin-bottom:-8px}
@@ -349,9 +349,9 @@ span.bad{color:var(--err)}/* 그래프 가정 안내, 적금 카드 "매달 ○�
 .cb{border-radius:20px;padding:26px 22px 20px}
 /* 차분하게: 굵은 글씨·회색 상자·겹치는 점을 줄여서 금액이 먼저 보이게 */
 b,strong{font-weight:600}
-.eye:not([aria-pressed="true"]){background:none;padding:0 6px;margin-right:-6px}.eye:not([aria-pressed="true"]):hover{color:var(--tx)}
+.eye:not([aria-pressed="true"]){background:none;padding:0 6px;margin-right:-6px}@media(hover:hover){.eye:not([aria-pressed="true"]):hover{color:var(--tx)}}
 /* 자산 목록: 종류마다 회색 상자 대신 얇은 선. 색 점은 종류 줄에만 두고, 상품은 그 아래로 들여 써요 */
-.gh{background:none;border-top:1px solid var(--bd);border-radius:0;padding:16px 0;margin:0}#list>.gh:first-child{border-top:0}.gh:hover .ghn{text-decoration:underline;text-underline-offset:3px}
+.gh{background:none;border-top:1px solid var(--bd);border-radius:0;padding:16px 0;margin:0}#list>.gh:first-child{border-top:0}
 .as[data-id]>.dot{display:none}#list .as{padding:12px 0 12px 20px;border-top:0}.as[data-id] .ax b{font-weight:500}
 /* 총자산은 옆 사람 눈에 띄지 않게 작게. 강조는 금액이 드러나지 않는 달성률에만 */
 #now{font-size:1.25rem;font-weight:600}
